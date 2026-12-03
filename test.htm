@@ -125,6 +125,12 @@
     const isTestEnv = /\/test\.html?$/i.test(window.location.pathname);
     const firestoreRoomsCollection = isTestEnv ? "rooms_test" : "rooms";
     const storagePrefix = isTestEnv ? "test_" : "";
+    const baseManifestFile = isTestEnv ? "manifest_test.json" : "manifest.json";
+
+    const initialManifestLink = document.querySelector('link[rel="manifest"]');
+    if (initialManifestLink && isTestEnv) {
+      initialManifestLink.setAttribute('href', 'manifest_test.json');
+    }
 
     let refreshing = false;
     if ('serviceWorker' in navigator) {
@@ -134,24 +140,35 @@
           refreshing = true;
         }
       });
-      window.addEventListener('load', () => {
+      window.addEventListener('load', async () => {
         const params = new URLSearchParams(window.location.search);
         const roomId = params.get("room");
         const manifestTag = document.querySelector('link[rel="manifest"]');
         
-        if (roomId && manifestTag) {
-          const dynamicManifest = {
-            "name": `TenniMatch - ${roomId}${isTestEnv ? " (試験)" : ""}`,
-            "short_name": roomId,
-            "start_url": window.location.href,
-            "display": "standalone",
-            "icons": [
-              { "src": "icon-192.png", "sizes": "192x192", "type": "image/png" },
-              { "src": "icon-512.png", "sizes": "512x512", "type": "image/png" }
-            ]
-          };
-          const blob = new Blob([JSON.stringify(dynamicManifest)], {type: 'application/json'});
-          manifestTag.setAttribute('href', URL.createObjectURL(blob));
+        if (manifestTag) {
+          if (roomId) {
+            try {
+              const res = await fetch(baseManifestFile);
+              const baseManifest = res.ok ? await res.json() : {};
+              const dynamicManifest = {
+                ...baseManifest,
+                "name": `TenniMatch - ${roomId}${isTestEnv ? " (試験)" : ""}`,
+                "short_name": roomId,
+                "start_url": window.location.href,
+                "display": baseManifest.display || "standalone",
+                "icons": baseManifest.icons || [
+                  { "src": "icon-192.png", "sizes": "192x192", "type": "image/png" },
+                  { "src": "icon-512.png", "sizes": "512x512", "type": "image/png" }
+                ]
+              };
+              const blob = new Blob([JSON.stringify(dynamicManifest)], {type: 'application/json'});
+              manifestTag.setAttribute('href', URL.createObjectURL(blob));
+            } catch (e) {
+              manifestTag.setAttribute('href', baseManifestFile);
+            }
+          } else {
+            manifestTag.setAttribute('href', baseManifestFile);
+          }
         }
 
         navigator.serviceWorker.register('sw.js')
