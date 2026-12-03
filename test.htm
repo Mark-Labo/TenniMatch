@@ -2,7 +2,7 @@
 <html lang="ja">
 <head>
   <meta charset="utf-8" />
-  <title>🎾TenniMatch v4.8.10 </title>
+  <title>🎾TenniMatch v4.8.11 </title>
   <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no" />
 
   <link rel="manifest" href="manifest.json">
@@ -77,15 +77,15 @@
     .slot-item.empty { width: calc(33.333% - 6px);
       color: #aaa; background: #f8f9fa; font-weight: bold; }
     .slot-item.filled { background: #e8f0fe; color: var(--primary); border-color: var(--primary); font-weight: 600;
-      padding: 8px 12px; }
+      padding: 8px 12px; max-width: 100%; min-width: 0; height: auto; min-height: 36px; line-height: 1.35; overflow-wrap: anywhere; word-break: normal; }
     
     .member-pool { display: flex; flex-wrap: wrap; gap: 8px; }
-    .member-btn { background: #eef2f7; border: 1px solid var(--border); border-radius: 20px; padding: 10px 16px; font-size: 14px;
-      color: #333; font-weight: 500; }
+    .member-btn { background: #eef2f7; border: 1px solid var(--border); border-radius: 20px; padding: 10px 14px; font-size: 14px;
+      color: #333; font-weight: 500; max-width: 100%; overflow-wrap: anywhere; word-break: normal; line-height: 1.35; }
     .member-btn.assigned { background: var(--primary); color: #fff; border-color: var(--primary); }
     .match-card { border-radius: 16px; padding: 16px 10px; margin-bottom: 16px; border-left: 6px solid var(--primary); position: relative; }
-    .match-flex { display: flex; justify-content: space-between; align-items: center; gap: 4px; }
-    .team-box { flex: 1; text-align: center; font-weight: 600; font-size: 13px; line-height: 1.4; word-break: break-all; }
+    .match-flex { display: flex; justify-content: space-between; align-items: center; gap: 6px; }
+    .team-box { flex: 1 1 0; min-width: 0; text-align: center; font-weight: 600; font-size: 13px; line-height: 1.45; overflow-wrap: anywhere; word-break: normal; }
     .score-container { flex: 0 0 auto; display: flex; align-items: center; justify-content: center; gap: 4px; white-space: nowrap; }
     .score-input { width: 50px !important; height: 50px !important; text-align: center; font-size: 22px !important; padding: 0 !important;
       margin: 0 !important; border-radius: 8px !important; }
@@ -173,7 +173,7 @@
 
         navigator.serviceWorker.register('sw.js')
           .then(reg => {
-            console.log('v4.8.10 PWA Registered!');
+            console.log('v4.8.11 PWA Registered!');
             reg.addEventListener('updatefound', () => {
               const installingWorker = reg.installing;
               installingWorker.addEventListener('statechange', () => {
@@ -192,7 +192,7 @@
     window.addEventListener('DOMContentLoaded', () => {
       const headerTitle = document.getElementById('headerTitle');
       if (headerTitle && isTestEnv) {
-        headerTitle.innerHTML = '🎾TenniMatch v4.8.10 <span class="env-badge">試験環境</span>';
+        headerTitle.innerHTML = '🎾TenniMatch v4.8.11 <span class="env-badge">試験環境</span>';
       }
     });
   </script>
@@ -200,7 +200,7 @@
 <body>
 
 <header>
-  <div id="headerTitle">🎾TenniMatch v4.8.10</div>
+  <div id="headerTitle">🎾TenniMatch v4.8.11</div>
   <div id="roomInfo" style="display:none;">
     <span>部屋: <strong id="roomIdDisplay">---</strong></span>
     <button class="small outline" onclick="openShareModal()">🔗URLの共有</button>
@@ -1128,9 +1128,9 @@
     const list = document.getElementById('memberList');
     if(!list) return;
     list.innerHTML = allMembers.map((m, i) => `
-      <div style="display:flex; justify-content:space-between; align-items:center; background:#fff; padding:8px 12px; border-radius:12px; border:1px solid #ddd;">
-        <span style="font-weight:bold;">${m}</span>
-        <div style="display:flex; gap:5px;">
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; background:#fff; padding:8px 12px; border-radius:12px; border:1px solid #ddd;">
+        <span style="font-weight:bold; flex:1; min-width:0; overflow-wrap:anywhere; word-break:normal; line-height:1.4;">${m}</span>
+        <div style="display:flex; gap:5px; flex-shrink:0;">
           <button class="small outline" onclick="editMemberName(${i})">修正</button>
           <button class="small danger" onclick="if(confirm('${m}を削除?')){allMembers.splice(${i},1);renderMemberList();saveData();}">削除</button>
         </div>
@@ -1505,7 +1505,7 @@
         else if(sortMode === 'attendanceRate') tdHtml = `<td>${p.joinedDays}</td><td>${totalDays}</td><td>${(p.attendanceRate*100).toFixed(1)}%</td>`;
         else tdHtml = `<td>${p.games}</td><td>${p.avg.toFixed(2)}</td>`;
 
-        return `<tr><td>${currentRank}</td><td style="text-align:left;">${nameDisplay}</td>${tdHtml}<td>${p.m}</td></tr>`;
+        return `<tr><td>${currentRank}</td><td style="text-align:left; overflow-wrap:anywhere; word-break:normal; line-height:1.35;">${nameDisplay}</td>${tdHtml}<td>${p.m}</td></tr>`;
       }).join('')}</table>`;
   }
 
