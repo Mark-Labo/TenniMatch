@@ -28,6 +28,18 @@
       box-shadow: 0 2px 4px rgba(0,0,0,0.05); position: sticky; top: 0; z-index: 100; }
     #headerTitle { font-size: 18px;
       font-weight: 700; color: var(--primary); margin-bottom: 4px; }
+    .env-badge {
+      display: inline-block;
+      background: #fef3c7;
+      color: #92400e;
+      border: 1px solid #f59e0b;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      margin-left: 6px;
+      vertical-align: middle;
+    }
     #roomInfo { font-size: 12px; color: var(--text-muted); display: flex; justify-content: center;
       align-items: center; gap: 8px; }
     .screen { display: none; animation: fadeIn 0.3s ease; padding: 12px; max-width: 600px;
@@ -110,6 +122,10 @@
     .drawing-confirm-buttons button { flex:1; }
   </style>
   <script>
+    const isTestEnv = /\/test\.html?$/i.test(window.location.pathname);
+    const firestoreRoomsCollection = isTestEnv ? "rooms_test" : "rooms";
+    const storagePrefix = isTestEnv ? "test_" : "";
+
     let refreshing = false;
     if ('serviceWorker' in navigator) {
       navigator.serviceWorker.addEventListener('controllerchange', () => {
@@ -125,7 +141,7 @@
         
         if (roomId && manifestTag) {
           const dynamicManifest = {
-            "name": `TenniMatch - ${roomId}`,
+            "name": `TenniMatch - ${roomId}${isTestEnv ? " (試験)" : ""}`,
             "short_name": roomId,
             "start_url": window.location.href,
             "display": "standalone",
@@ -155,6 +171,13 @@
           .catch(err => console.error('PWA Registration failed:', err));
       });
     }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      const headerTitle = document.getElementById('headerTitle');
+      if (headerTitle && isTestEnv) {
+        headerTitle.innerHTML = '🎾TenniMatch v4.8.08 <span class="env-badge">試験環境</span>';
+      }
+    });
   </script>
 </head>
 <body>
@@ -525,7 +548,7 @@
         </div>
       `;
     } else if (drawingState.status === 'drawing') {
-      if (drawingState.drawer === localStorage.getItem('myTenniMatchName_drawing')) {
+      if (drawingState.drawer === localStorage.getItem(storagePrefix + 'myTenniMatchName_drawing')) {
         content.innerHTML = `
           ${scoreHtml}
           <div style="text-align:center;">
@@ -600,7 +623,7 @@
   };
 
   window.becomeDrawer = function(name) {
-    localStorage.setItem('myTenniMatchName_drawing', name);
+    localStorage.setItem(storagePrefix + 'myTenniMatchName_drawing', name);
     const randomItem = drawingThemes[Math.floor(Math.random() * drawingThemes.length)];
     drawingState = {
       ...defaultDrawingState,
@@ -699,7 +722,7 @@
       return;
     }
 
-    localStorage.setItem('myTenniMatchName_drawing', name);
+    localStorage.setItem(storagePrefix + 'myTenniMatchName_drawing', name);
     drawingState.status = 'drawing';
     saveData();
     renderDrawingUI();
@@ -881,7 +904,7 @@
       document.getElementById("joinRoomId").value = urlRoom;
       await checkLocalMemory(urlRoom);
     } else {
-      const localRoom = localStorage.getItem("lastTenniMatchRoom");
+      const localRoom = localStorage.getItem(storagePrefix + "lastTenniMatchRoom");
       if (localRoom) {
         await checkLocalMemory(localRoom);
       } else {
@@ -891,7 +914,7 @@
   };
 
   async function checkLocalMemory(targetRoomId) {
-    const savedPw = localStorage.getItem("pw_" + targetRoomId);
+    const savedPw = localStorage.getItem(storagePrefix + "pw_" + targetRoomId);
     if (savedPw) {
       document.getElementById("joinRoomId").value = targetRoomId;
       document.getElementById("joinRoomPw").value = savedPw;
@@ -942,8 +965,8 @@
   function enterRoomSuccess(rId, pw) {
     roomId = rId;
     
-    localStorage.setItem("lastTenniMatchRoom", rId);
-    localStorage.setItem("pw_" + rId, pw);
+    localStorage.setItem(storagePrefix + "lastTenniMatchRoom", rId);
+    localStorage.setItem(storagePrefix + "pw_" + rId, pw);
 
     document.getElementById('roomIdDisplay').textContent = roomId;
     document.getElementById('roomInfo').style.display = 'flex';
@@ -958,7 +981,7 @@
 
   function logoutRoom() {
     if(confirm("部屋から退出してロビーに戻りますか？")) {
-      localStorage.removeItem("lastTenniMatchRoom");
+      localStorage.removeItem(storagePrefix + "lastTenniMatchRoom");
       window.location.href = window.location.origin + window.location.pathname + "?t=" + new Date().getTime();
     }
   }
@@ -1854,7 +1877,7 @@
   };
 
   window.executeShare = function(type) {
-    const BASE_URL = "https://mark-labo.github.io/TenniMatch/";
+    const BASE_URL = window.location.origin + window.location.pathname;
     let urlToCopy = "";
     let urlForQR = "";
 
@@ -1961,18 +1984,18 @@
   let unsubscribe = null;
   let roomRef = null;
   window.checkRoomAuth = async (rId, pw) => {
-    const snap = await getDoc(doc(db, "rooms", rId));
+    const snap = await getDoc(doc(db, firestoreRoomsCollection, rId));
     if(!snap.exists()) return "NOT_FOUND";
     if(snap.data().password !== pw) return "WRONG_PW";
     return "OK";
   };
 
   window.createNewRoomAuth = async (rId, pw) => {
-    const snap = await getDoc(doc(db, "rooms", rId));
+    const snap = await getDoc(doc(db, firestoreRoomsCollection, rId));
     if (snap.exists() && snap.data().password) {
       return "EXISTS";
     }
-    await setDoc(doc(db, "rooms", rId), { 
+    await setDoc(doc(db, firestoreRoomsCollection, rId), { 
       password: pw, 
       createdAt: new Date().toISOString() 
     }, { merge: true });
@@ -1980,7 +2003,7 @@
   };
 
   window.startRoomSync = (rId) => {
-    roomRef = doc(db, "rooms", rId);
+    roomRef = doc(db, firestoreRoomsCollection, rId);
     window.fbSave = (data) => setDoc(roomRef, data, { merge: true });
     
     if(unsubscribe) unsubscribe();
