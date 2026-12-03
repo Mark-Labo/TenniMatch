@@ -2,7 +2,7 @@
 <html lang="ja">
 <head>
   <meta charset="utf-8" />
-  <title>🎾TenniMatch v4.8.11 </title>
+  <title>🎾TenniMatch v4.9.00 </title>
   <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no" />
 
   <link rel="manifest" href="manifest.json">
@@ -120,6 +120,219 @@
     .drawing-confirm-card { width:100%; max-width:340px; background:#fff; border-radius:16px; padding:20px; box-shadow:0 8px 30px rgba(0,0,0,0.2); text-align:center; }
     .drawing-confirm-buttons { display:flex; gap:10px; margin-top:18px; }
     .drawing-confirm-buttons button { flex:1; }
+
+    /* === v4.9.00 スケジュール・出欠・コート管理用CSS === */
+    button.success { background: var(--success); color: #fff; }
+    .surface-badge {
+      display: inline-block; font-size: 11px; font-weight: 700; padding: 2px 8px;
+      border-radius: 999px; white-space: nowrap; vertical-align: middle; line-height: 1.4;
+    }
+    .surface-omni { background: #e6f4ea; color: #137333; border: 1px solid #a8dab5; }
+    .surface-hard { background: #e8f0fe; color: #1967d2; border: 1px solid #aecbfa; }
+    .surface-clay { background: #fef3e6; color: #b05a00; border: 1px solid #f7c588; }
+    .surface-other { background: #f1f3f4; color: #5f6368; border: 1px solid #dadce0; }
+
+    .chip-group { display: flex; flex-wrap: wrap; gap: 8px; }
+    .chip-btn {
+      background: #f1f3f4; color: var(--text-main); border: 1.5px solid var(--border);
+      border-radius: 18px; padding: 8px 12px; font-size: 13px; font-weight: 600;
+      cursor: pointer; line-height: 1.35; max-width: 100%; overflow-wrap: anywhere;
+      word-break: normal; text-align: center; box-sizing: border-box;
+    }
+    .chip-btn.selected {
+      background: var(--primary); color: #fff; border-color: var(--primary);
+    }
+    .chip-btn.surface-sel-omni.selected { background: #1e8e3e; border-color: #1e8e3e; color: #fff; }
+    .chip-btn.surface-sel-hard.selected { background: #1a73e8; border-color: #1a73e8; color: #fff; }
+    .chip-btn.surface-sel-clay.selected { background: #d97706; border-color: #d97706; color: #fff; }
+    .chip-btn.surface-sel-other.selected { background: #5f6368; border-color: #5f6368; color: #fff; }
+
+    .event-card {
+      background: #fff; border: 1px solid var(--border); border-left: 5px solid var(--primary);
+      border-radius: 14px; padding: 14px; margin-bottom: 12px;
+      box-shadow: 0 1px 6px rgba(0,0,0,0.04); box-sizing: border-box;
+    }
+    .event-card.is-today { border-left-color: var(--success); background: #f8fff9; }
+    .event-card.is-past { border-left-color: #9aa0a6; opacity: 0.85; background: #fafafa; }
+    .event-header-row {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start;
+      gap: 8px; cursor: pointer;
+    }
+    .event-date-main {
+      font-size: 16px; font-weight: 700; color: var(--text-main); line-height: 1.35;
+      overflow-wrap: anywhere; word-break: normal;
+    }
+    .dow-sat { color: #1a73e8; }
+    .dow-sun { color: #d93025; }
+    .event-meta-line {
+      font-size: 13px; color: var(--text-muted); margin-top: 4px; line-height: 1.45;
+      display: flex; flex-wrap: wrap; align-items: center; gap: 6px;
+      overflow-wrap: anywhere; word-break: normal;
+    }
+    .event-memo-box {
+      margin-top: 6px; font-size: 12px; color: #444; background: #f8f9fa;
+      padding: 6px 10px; border-radius: 8px; line-height: 1.45;
+      overflow-wrap: anywhere; word-break: normal;
+    }
+    .att-summary-row {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 8px; margin-top: 10px; padding-top: 10px; border-top: 1px dashed var(--border);
+    }
+    .att-counts { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+    .att-pill {
+      display: inline-flex; align-items: center; gap: 3px; font-size: 12px; font-weight: 700;
+      padding: 3px 9px; border-radius: 999px; white-space: nowrap;
+    }
+    .att-pill.ok { background: #e6f4ea; color: #137333; }
+    .att-pill.maybe { background: #fef7e0; color: #b06000; }
+    .att-pill.ng { background: #fce8e6; color: #c5221f; }
+    .att-pill.none { background: #f1f3f4; color: #5f6368; }
+
+    .event-detail-panel {
+      margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--border);
+      font-size: 13px; line-height: 1.5;
+    }
+    .att-detail-group { margin-bottom: 8px; }
+    .att-detail-title { font-weight: 700; font-size: 12px; margin-bottom: 4px; }
+    .att-member-tags { display: flex; flex-wrap: wrap; gap: 5px; }
+    .att-member-tag {
+      display: inline-block; padding: 3px 8px; border-radius: 8px; font-size: 12px;
+      background: #f1f3f4; color: var(--text-main); max-width: 100%;
+      overflow-wrap: anywhere; word-break: normal; line-height: 1.35;
+    }
+    .att-member-tag.ok { background: #e6f4ea; color: #137333; }
+    .att-member-tag.maybe { background: #fef7e0; color: #9a5700; }
+    .att-member-tag.ng { background: #fce8e6; color: #b3261e; }
+
+    /* モーダル共通（スマホ文字大設定でもスクロール可能＆見切れ防止） */
+    .tm-modal-overlay {
+      position: fixed; inset: 0; background: rgba(0,0,0,0.58); z-index: 1100;
+      display: none; align-items: center; justify-content: center;
+      padding: 12px; box-sizing: border-box;
+    }
+    .tm-modal-card {
+      width: 100%; max-width: 520px; max-height: 90vh; overflow-y: auto;
+      background: #fff; border-radius: 16px; padding: 18px 16px;
+      box-shadow: 0 8px 30px rgba(0,0,0,0.22); position: relative;
+      box-sizing: border-box; text-align: left;
+    }
+    .tm-modal-header {
+      display: flex; justify-content: space-between; align-items: center; gap: 8px;
+      margin-bottom: 12px; padding-bottom: 8px; border-bottom: 1px solid var(--border);
+    }
+    .tm-modal-title {
+      margin: 0; font-size: 16px; font-weight: 700; color: var(--primary);
+      flex: 1; min-width: 0; overflow-wrap: anywhere; line-height: 1.35;
+    }
+    .tm-modal-close {
+      background: transparent; color: var(--text-muted); border: none;
+      font-size: 24px; padding: 0 6px; line-height: 1; flex-shrink: 0;
+    }
+
+    /* ステップインジケータ */
+    .wizard-steps {
+      display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 4px; margin-bottom: 12px;
+    }
+    .wizard-step-tab {
+      background: #f1f3f4; color: var(--text-muted); border: 1px solid var(--border);
+      border-radius: 10px; padding: 7px 4px; font-size: 11px; font-weight: 700;
+      text-align: center; cursor: pointer; line-height: 1.25;
+      overflow-wrap: anywhere; word-break: normal; box-sizing: border-box;
+    }
+    .wizard-step-tab.active {
+      background: var(--primary); color: #fff; border-color: var(--primary);
+    }
+    .wizard-step-tab.done {
+      background: #e8f0fe; color: var(--primary); border-color: #aecbfa;
+    }
+    .wizard-preview-bar {
+      background: #f8f9fa; border: 1px solid var(--border); border-radius: 10px;
+      padding: 8px 10px; margin-bottom: 12px; font-size: 12px; line-height: 1.45;
+      color: var(--text-main); overflow-wrap: anywhere; word-break: normal;
+    }
+
+    /* ミニカレンダー */
+    .cal-header {
+      display: flex; justify-content: space-between; align-items: center;
+      gap: 6px; margin-bottom: 8px;
+    }
+    .cal-grid {
+      display: grid; grid-template-columns: repeat(7, minmax(0, 1fr));
+      gap: 4px; text-align: center;
+    }
+    .cal-dow { font-size: 11px; font-weight: 700; padding: 4px 0; color: var(--text-muted); }
+    .cal-cell {
+      background: #f8f9fa; color: var(--text-main); border: 1px solid transparent;
+      border-radius: 8px; padding: 7px 2px; font-size: 13px; font-weight: 600;
+      cursor: pointer; position: relative; min-height: 36px;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      box-sizing: border-box; line-height: 1.2;
+    }
+    .cal-cell.empty { background: transparent; cursor: default; }
+    .cal-cell.sat { color: #1a73e8; background: #f0f6ff; }
+    .cal-cell.sun { color: #d93025; background: #fff4f3; }
+    .cal-cell.today { border-color: var(--success); }
+    .cal-cell.selected {
+      background: var(--primary) !important; color: #fff !important;
+      border-color: var(--primary-dark) !important;
+    }
+    .cal-dot {
+      width: 5px; height: 5px; border-radius: 50%; background: var(--success);
+      margin-top: 2px;
+    }
+    .cal-cell.selected .cal-dot { background: #fff; }
+
+    /* 時間プリセット・コート番号グリッド */
+    .time-preset-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(112px, 1fr));
+      gap: 8px; margin-bottom: 12px;
+    }
+    .court-num-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(52px, 1fr));
+      gap: 6px; margin-top: 6px;
+    }
+    .court-num-btn {
+      background: #f1f3f4; color: var(--text-main); border: 1.5px solid var(--border);
+      border-radius: 10px; padding: 9px 4px; font-size: 13px; font-weight: 700;
+      cursor: pointer; text-align: center; line-height: 1.2; box-sizing: border-box;
+    }
+    .court-num-btn.selected {
+      background: var(--primary); color: #fff; border-color: var(--primary);
+    }
+
+    /* 出欠入力行 */
+    .att-input-row {
+      background: #f8f9fa; border: 1px solid var(--border); border-radius: 12px;
+      padding: 12px; margin-bottom: 10px; box-sizing: border-box;
+    }
+    .att-choice-group {
+      display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 8px;
+    }
+    .att-choice-btn {
+      flex: 1 1 64px; min-width: 56px; padding: 10px 8px; border-radius: 12px;
+      font-size: 18px; font-weight: 800; border: 2px solid var(--border);
+      background: #fff; color: var(--text-muted); cursor: pointer; line-height: 1.2;
+    }
+    .att-choice-btn.sel-ok { background: #34a853; border-color: #34a853; color: #fff; }
+    .att-choice-btn.sel-maybe { background: #f59e0b; border-color: #f59e0b; color: #fff; }
+    .att-choice-btn.sel-ng { background: #ea4335; border-color: #ea4335; color: #fff; }
+
+    /* フォロー用テキストエリア */
+    .followup-textarea {
+      width: 100%; box-sizing: border-box; border: 2px solid var(--border);
+      border-radius: 10px; padding: 12px; font-size: 14px; line-height: 1.55;
+      font-family: 'Noto Sans JP', sans-serif; min-height: 200px; resize: vertical;
+      background: #fafafa; color: var(--text-main);
+    }
+
+    /* 本日出欠自動反映バナー */
+    .today-setup-banner {
+      background: #e6f4ea; border: 1.5px solid #34a853; border-radius: 12px;
+      padding: 10px 12px; margin-bottom: 14px; font-size: 12px; color: #137333;
+      line-height: 1.45; overflow-wrap: anywhere; word-break: normal;
+    }
+
   </style>
   <script>
     const isTestEnv = /\/test\.html?$/i.test(window.location.pathname);
@@ -173,7 +386,7 @@
 
         navigator.serviceWorker.register('sw.js')
           .then(reg => {
-            console.log('v4.8.11 PWA Registered!');
+            console.log('v4.9.00 PWA Registered!');
             reg.addEventListener('updatefound', () => {
               const installingWorker = reg.installing;
               installingWorker.addEventListener('statechange', () => {
@@ -192,7 +405,7 @@
     window.addEventListener('DOMContentLoaded', () => {
       const headerTitle = document.getElementById('headerTitle');
       if (headerTitle && isTestEnv) {
-        headerTitle.innerHTML = '🎾TenniMatch v4.8.11 <span class="env-badge">試験環境</span>';
+        headerTitle.innerHTML = '🎾TenniMatch v4.9.00 <span class="env-badge">試験環境</span>';
       }
     });
   </script>
@@ -200,7 +413,7 @@
 <body>
 
 <header>
-  <div id="headerTitle">🎾TenniMatch v4.8.11</div>
+  <div id="headerTitle">🎾TenniMatch v4.9.00</div>
   <div id="roomInfo" style="display:none;">
     <span>部屋: <strong id="roomIdDisplay">---</strong></span>
     <button class="small outline" onclick="openShareModal()">🔗URLの共有</button>
@@ -237,8 +450,10 @@
     <h2>メインメニュー</h2>
     <div style="display: flex; flex-direction: column; gap: 12px; margin-top: 20px;">
       <button onclick="goToSetupOrMatch()">✨ 組合せを作る・確認する</button>
+      <button onclick="showScreen('schedule')" class="success">📅 スケジュール登録</button>
       <button onclick="showScreen('stats')" class="secondary">📊 総合実績確認</button>
       <button onclick="showScreen('register')" class="outline">👥 メンバーを登録・編集</button>
+      <button onclick="showScreen('courts')" class="outline">🏟️ コートを登録・編集</button>
       <button onclick="logoutRoom()" class="muted small">🚪 ロビーに戻る（退出）</button>
     </div>
   </div>
@@ -256,9 +471,52 @@
   </div>
 </div>
 
+<div id="screen-courts" class="screen">
+  <div class="card">
+    <h3 style="margin-top:0;">🏟️ コート登録・編集</h3>
+    <p style="font-size:12px; color:var(--text-muted); margin-top:-6px; margin-bottom:12px;">よく使うコートと種別を登録しておくと、スケジュール作成時にワンタップで選べます。</p>
+    <input id="newCourtName" type="text" placeholder="コート名を入力（例: 東雲、春日丘）">
+    <div style="margin-bottom:12px;">
+      <div style="font-size:12px; font-weight:700; color:var(--text-muted); margin-bottom:6px;">コート種別を選択:</div>
+      <div id="newCourtSurfaceChips" class="chip-group">
+        <button type="button" class="chip-btn surface-sel-omni selected" onclick="selectNewCourtSurface('オムニ')">オムニ</button>
+        <button type="button" class="chip-btn surface-sel-hard" onclick="selectNewCourtSurface('ハード')">ハード</button>
+        <button type="button" class="chip-btn surface-sel-clay" onclick="selectNewCourtSurface('クレイ')">クレイ</button>
+        <button type="button" class="chip-btn surface-sel-other" onclick="selectNewCourtSurface('その他')">その他</button>
+      </div>
+    </div>
+    <button onclick="addCourt()" style="width:100%;">➕ コートを追加</button>
+    <div id="courtList" style="margin-top:16px; display:flex; flex-direction:column; gap:8px;"></div>
+    <button onclick="showScreen('menu')" class="outline" style="width:100%; margin-top:20px;">🔙 メニューに戻る</button>
+  </div>
+</div>
+
+<div id="screen-schedule" class="screen">
+  <div class="card">
+    <h3 style="margin:0 0 12px 0; color:var(--primary);">📅 スケジュール・出欠確認</h3>
+    <div style="display:flex; flex-direction:column; gap:10px; margin-bottom:16px;">
+      <button onclick="openAttendanceModal()" class="success" style="width:100%;">✋ 自分の出欠を入力する</button>
+      <div style="display:flex; flex-wrap:wrap; gap:8px;">
+        <button onclick="openEventWizard()" style="flex:1 1 135px; font-size:13px; padding:12px 10px;">➕ 開催日を登録</button>
+        <button onclick="openFollowUpModal()" class="secondary" style="flex:1 1 135px; font-size:13px; padding:12px 10px;">📣 参加者フォロー</button>
+      </div>
+    </div>
+
+    <div id="upcomingEventsArea"></div>
+
+    <div id="pastEventsWrapper" style="margin-top:16px; display:none;">
+      <button id="btnTogglePastEvents" class="muted small" onclick="togglePastEvents()" style="width:100%;">📁 過去の開催日を見る</button>
+      <div id="pastEventsArea" style="display:none; margin-top:10px;"></div>
+    </div>
+
+    <button onclick="showScreen('menu')" class="outline" style="width:100%; margin-top:20px;">🔙 メニューに戻る</button>
+  </div>
+</div>
+
 <div id="screen-setup" class="screen">
   <div class="card">
     <h3>参加メンバー選択</h3>
+    <div id="todayScheduleBanner" class="today-setup-banner" style="display:none;"></div>
     <div style="display: flex; gap: 10px; margin-bottom: 15px;">
       <div style="flex:1;"><label>コート</label><select id="courtCount" onchange="updateCourtLimit(true)"><option value="1">1面</option><option value="2">2面</option></select></div>
       <div style="flex:1.5;"><label>人数</label><select id="playerCount" onchange="initSetup(true)"></select></div>
@@ -396,6 +654,87 @@
   </div>
 </div>
 
+<!-- 開催日登録・編集 ウィザードモーダル -->
+<div id="eventWizardModal" class="tm-modal-overlay">
+  <div class="tm-modal-card">
+    <div class="tm-modal-header">
+      <h3 id="eventWizardTitle" class="tm-modal-title">📅 開催日を登録</h3>
+      <button type="button" class="tm-modal-close" onclick="closeEventWizard()">×</button>
+    </div>
+    <div id="eventWizardSteps" class="wizard-steps"></div>
+    <div id="eventWizardPreview" class="wizard-preview-bar"></div>
+    <div id="eventWizardBody"></div>
+  </div>
+</div>
+
+<!-- 出欠入力モーダル（ログイン不要） -->
+<div id="attendanceModal" class="tm-modal-overlay">
+  <div class="tm-modal-card">
+    <div class="tm-modal-header">
+      <h3 id="attendanceModalTitle" class="tm-modal-title">✋ 出欠を入力</h3>
+      <button type="button" class="tm-modal-close" onclick="closeAttendanceModal()">×</button>
+    </div>
+    <div id="attendanceModalBody"></div>
+  </div>
+</div>
+
+<!-- 参加者フォロー（LINEコピー用）モーダル -->
+<div id="followUpModal" class="tm-modal-overlay">
+  <div class="tm-modal-card">
+    <div class="tm-modal-header">
+      <h3 class="tm-modal-title">📣 参加者フォロー（LINE用）</h3>
+      <button type="button" class="tm-modal-close" onclick="closeFollowUpModal()">×</button>
+    </div>
+    <div style="font-size:12px; font-weight:700; color:var(--text-muted); margin-bottom:6px;">対象期間を選択:</div>
+    <div id="followUpPeriodChips" class="chip-group" style="margin-bottom:10px;"></div>
+    <div id="followUpCustomRange" style="display:none; margin-bottom:10px; background:#f8f9fa; padding:10px; border-radius:10px; border:1px solid var(--border);">
+      <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center;">
+        <div style="flex:1 1 120px;">
+          <label style="font-size:11px; color:var(--text-muted); display:block; margin-bottom:3px;">開始日</label>
+          <input type="date" id="followUpStartDate" onchange="generateFollowUpText()" style="width:100%; box-sizing:border-box; padding:8px; border:1.5px solid var(--border); border-radius:8px; font-size:14px;">
+        </div>
+        <div style="flex:1 1 120px;">
+          <label style="font-size:11px; color:var(--text-muted); display:block; margin-bottom:3px;">終了日</label>
+          <input type="date" id="followUpEndDate" onchange="generateFollowUpText()" style="width:100%; box-sizing:border-box; padding:8px; border:1.5px solid var(--border); border-radius:8px; font-size:14px;">
+        </div>
+      </div>
+    </div>
+    <div style="display:flex; flex-wrap:wrap; gap:12px; margin-bottom:10px; font-size:12px;">
+      <label style="display:inline-flex; align-items:center; gap:5px; cursor:pointer;">
+        <input type="checkbox" id="followUpIncludeNames" checked onchange="generateFollowUpText()"> ◯△のメンバー名を表示
+      </label>
+      <label style="display:inline-flex; align-items:center; gap:5px; cursor:pointer;">
+        <input type="checkbox" id="followUpIncludeMemo" checked onchange="generateFollowUpText()"> メモを表示
+      </label>
+    </div>
+    <div style="font-size:11px; color:var(--text-muted); margin-bottom:4px;">※送信前に天気や連絡事項などを自由に書き足せます</div>
+    <textarea id="followUpTextarea" class="followup-textarea"></textarea>
+    <div style="display:flex; flex-direction:column; gap:8px; margin-top:12px;">
+      <button id="btnCopyFollowUp" onclick="copyFollowUpText()" class="success" style="width:100%;">📋 コピーする（LINE貼付用）</button>
+      <button onclick="closeFollowUpModal()" class="outline" style="width:100%;">閉じる</button>
+    </div>
+  </div>
+</div>
+
+<!-- コート編集モーダル -->
+<div id="courtEditModal" class="tm-modal-overlay">
+  <div class="tm-modal-card" style="max-width:400px;">
+    <div class="tm-modal-header">
+      <h3 class="tm-modal-title">🏟️ コート情報を修正</h3>
+      <button type="button" class="tm-modal-close" onclick="closeCourtEditModal()">×</button>
+    </div>
+    <input id="editCourtNameInput" type="text" placeholder="コート名を入力">
+    <div style="margin-bottom:14px;">
+      <div style="font-size:12px; font-weight:700; color:var(--text-muted); margin-bottom:6px;">コート種別:</div>
+      <div id="editCourtSurfaceChips" class="chip-group"></div>
+    </div>
+    <div style="display:flex; gap:8px;">
+      <button onclick="saveCourtEdit()" style="flex:1;">✅ 保存</button>
+      <button onclick="closeCourtEditModal()" class="outline" style="flex:1;">キャンセル</button>
+    </div>
+  </div>
+</div>
+
 <script>
   let allMembers = [], currentSlots = [], schedule = [], showingRounds = 5;
   let historyData = {}; 
@@ -408,6 +747,54 @@
 
   let roomId = "";
   window.backupSetupState = null;
+
+  // --- v4.9.00 コート・スケジュール・出欠管理用の状態 ---
+  const COURT_SURFACES = ["オムニ", "ハード", "クレイ", "その他"];
+  const TIME_PRESETS = [
+    ["7:00", "9:00"], ["9:00", "11:00"], ["11:00", "13:00"], ["13:00", "15:00"],
+    ["15:00", "17:00"], ["17:00", "19:00"], ["19:00", "21:00"],
+    ["8:00", "10:00"], ["10:00", "12:00"], ["7:00", "11:00"], ["9:00", "13:00"], ["13:00", "17:00"]
+  ];
+  const DOW_LABELS = ["日", "月", "火", "水", "木", "金", "土"];
+
+  let allCourts = [];
+  let eventSchedules = [];
+  let activeMatchCourtMeta = null;
+  let activeTodayEventId = "";
+  let newCourtSurface = "オムニ";
+  let editingCourtIdx = -1;
+  let editingCourtSurface = "オムニ";
+  let expandedEventIds = {};
+  let showPastEvents = false;
+  let lastSyncedSlotsJson = "";
+
+  // ウィザード状態
+  let eventWizardState = {
+    mode: "create",
+    editEventId: null,
+    step: 1,
+    calYear: new Date().getFullYear(),
+    calMonth: new Date().getMonth(),
+    date: "",
+    startTime: "7:00",
+    endTime: "9:00",
+    courtId: "",
+    courtName: "",
+    courtSurface: "",
+    courtNumber: "",
+    memo: ""
+  };
+
+  // 出欠入力モーダル状態
+  let attendanceModalState = {
+    step: "member",
+    memberName: "",
+    draft: {},
+    openComments: {}
+  };
+
+  // 参加者フォロー期間状態
+  let followUpPeriod = "1week";
 
   // --- お絵描きミニゲーム用の状態と関数群 ---
   // テニス関連50個 ＋ 一般50個 のお題リスト
@@ -1004,8 +1391,12 @@
   }
 
   function goToSetupOrMatch() {
-    if (schedule.length > 0) { showScreen('match'); } 
-    else { showScreen('setup'); }
+    if (schedule.length > 0) {
+      showScreen('match');
+    } else {
+      applyTodayAttendanceToSetup(false);
+      showScreen('setup');
+    }
   }
 
   window.enterSetupFromMatch = function() {
@@ -1070,7 +1461,14 @@
       const hasSchedule = schedule.length > 0;
       document.getElementById('btnContinueGenerate').style.display = hasSchedule ? 'block' : 'none';
       document.getElementById('btnCancelSetup').style.display = hasSchedule ? 'block' : 'none';
+      renderTodayScheduleBanner();
       renderSlots();
+    }
+    if(id === 'courts') {
+      renderCourtList();
+    }
+    if(id === 'schedule') {
+      renderScheduleScreen();
     }
     if(id === 'match') {
         renderMatches();
@@ -1117,8 +1515,15 @@
         m.team2.forEach(p => { if(p.name === oldName) p.name = newName; });
       });
     });
+    eventSchedules.forEach(ev => {
+      if (ev.responses && Object.prototype.hasOwnProperty.call(ev.responses, oldName)) {
+        ev.responses[newName] = ev.responses[oldName];
+        delete ev.responses[oldName];
+      }
+    });
     renderMemberList();
     if(schedule.length > 0) renderMatches();
+    if(document.getElementById('screen-schedule').classList.contains('active')) renderScheduleScreen();
     if(document.getElementById('screen-stats').classList.contains('active')) renderStats();
     if(document.getElementById('screen-history-edit').classList.contains('active')) renderHistoryMatches();
     saveData();
@@ -1232,6 +1637,7 @@
   function resetAllMatches() {
     if(confirm("【注意】この日のスコアは実績に保存されずに消去されます。\n本当にリセットしますか？")) { 
       schedule=[]; showingRounds=5; window.editMode={}; matchDateStr="";
+      activeMatchCourtMeta = null; activeTodayEventId = "";
       currentSlots = []; initSetup(false); saveData(); 
       document.getElementById('post-reset-nav').style.display = 'block';
       document.getElementById('match-control-btns').style.display = 'none';
@@ -1247,10 +1653,24 @@
     if(confirm(`入力済みの ${scoredMatches.length} 試合を総合実績に保存し、本日の組合せをリセットしますか？`)) {
       const d = new Date();
       const dateKey = `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+      const resolvedCourt = resolveCourtMetaForHistory(dateKey);
+      const matchesToSave = scoredMatches.map(m => {
+        if (resolvedCourt && (resolvedCourt.courtName || resolvedCourt.courtSurface)) {
+          return {
+            ...m,
+            courtId: resolvedCourt.courtId || "",
+            courtName: resolvedCourt.courtName || "",
+            courtSurface: resolvedCourt.courtSurface || "",
+            courtNumber: resolvedCourt.courtNumber || ""
+          };
+        }
+        return m;
+      });
       if(!historyData[dateKey]) historyData[dateKey] = [];
-      historyData[dateKey] = historyData[dateKey].concat(scoredMatches);
+      historyData[dateKey] = historyData[dateKey].concat(matchesToSave);
       
       schedule=[]; showingRounds=5; window.editMode={}; matchDateStr="";
+      activeMatchCourtMeta = null; activeTodayEventId = "";
       currentSlots = []; initSetup(false); saveData();
       alert("実績を保存しました！お疲れ様でした🎾");
       
@@ -1305,6 +1725,7 @@
       finalNames = shuffleArray(finalNames); 
       currentSlots = [...finalNames];
       matchDateStr = new Date().toLocaleDateString('ja-JP');
+      activeMatchCourtMeta = getActiveTodayCourtMeta();
     }
     const count = finalNames.length;
     const courts = parseInt(document.getElementById('courtCount').value);
@@ -1937,8 +2358,1290 @@
     executeShare('tool');
   };
   
+  // =========================================================================
+  // v4.9.00 コート管理・スケジュール登録・出欠確認・参加者フォロー機能
+  // =========================================================================
+
+  function escapeHtml(value) {
+    return String(value ?? '').replace(/[&<>'"]/g, ch => ({
+      '&': '&amp;', '<': '&lt;', '>': '&gt;', "'": '&#39;', '"': '&quot;'
+    }[ch]));
+  }
+
+  function getTodayDateKey() {
+    const d = new Date();
+    return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+  }
+
+  function formatDateKeyToDate(dateKey) {
+    const parts = String(dateKey || '').split('-').map(Number);
+    if (parts.length !== 3 || parts.some(isNaN)) return null;
+    return new Date(parts[0], parts[1] - 1, parts[2]);
+  }
+
+  function dateObjToKey(d) {
+    return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+  }
+
+  function formatDisplayDate(dateKey, includeYear = false) {
+    const d = formatDateKeyToDate(dateKey);
+    if (!d) return dateKey || '';
+    const dow = DOW_LABELS[d.getDay()];
+    const md = `${d.getMonth() + 1}/${d.getDate()}(${dow})`;
+    return includeYear ? `${d.getFullYear()}/${md}` : md;
+  }
+
+  function getDowClass(dateKey) {
+    const d = formatDateKeyToDate(dateKey);
+    if (!d) return '';
+    if (d.getDay() === 6) return 'dow-sat';
+    if (d.getDay() === 0) return 'dow-sun';
+    return '';
+  }
+
+  function getSurfaceBadgeHtml(surface) {
+    if (!surface) return '';
+    let cls = 'surface-other';
+    if (surface === 'オムニ') cls = 'surface-omni';
+    else if (surface === 'ハード') cls = 'surface-hard';
+    else if (surface === 'クレイ') cls = 'surface-clay';
+    return `<span class="surface-badge ${cls}">${escapeHtml(surface)}</span>`;
+  }
+
+  function formatCourtLabel(ev) {
+    const name = (ev.courtName || '').trim();
+    const numStr = String(ev.courtNumber || '').trim();
+    const numInt = parseInt(numStr, 10);
+    const circled = (numInt >= 1 && numInt <= 15) ? circledNums[numInt - 1] : (numStr ? numStr : '');
+    if (name && circled) return `${name}${circled}`;
+    if (name) return name;
+    if (circled) return `コート${circled}`;
+    return '場所未定';
+  }
+
+  function formatTimeLabel(ev) {
+    const st = (ev.startTime || '').trim();
+    const et = (ev.endTime || '').trim();
+    if (st && et) return `${st}〜${et}`;
+    if (st) return `${st}〜`;
+    return '';
+  }
+
+  function timeToMinutes(t) {
+    const parts = String(t || '0:00').split(':').map(Number);
+    if (parts.length < 2 || isNaN(parts[0]) || isNaN(parts[1])) return 0;
+    return parts[0] * 60 + parts[1];
+  }
+
+  function sortEventsAsc(list) {
+    return [...list].sort((a, b) => {
+      const dc = String(a.date || '').localeCompare(String(b.date || ''));
+      if (dc !== 0) return dc;
+      return timeToMinutes(a.startTime) - timeToMinutes(b.startTime);
+    });
+  }
+
+  function getEventAttendanceBreakdown(ev) {
+    const resp = (ev && ev.responses && typeof ev.responses === 'object') ? ev.responses : {};
+    const ok = [], maybe = [], ng = [], unanswered = [];
+    const seen = new Set();
+
+    allMembers.forEach(name => {
+      seen.add(name);
+      const r = resp[name];
+      const st = r ? r.status : '';
+      const comment = r && r.comment ? String(r.comment).trim() : '';
+      if (st === '○') ok.push({ name, comment });
+      else if (st === '△') maybe.push({ name, comment });
+      else if (st === '×') ng.push({ name, comment });
+      else unanswered.push({ name, comment: '' });
+    });
+
+    Object.keys(resp).forEach(name => {
+      if (seen.has(name)) return;
+      const r = resp[name];
+      const st = r ? r.status : '';
+      const comment = r && r.comment ? String(r.comment).trim() : '';
+      if (st === '○') ok.push({ name, comment });
+      else if (st === '△') maybe.push({ name, comment });
+      else if (st === '×') ng.push({ name, comment });
+    });
+
+    return { ok, maybe, ng, unanswered };
+  }
+
+  // --- コート登録・編集 ---
+  window.selectNewCourtSurface = function(surface) {
+    newCourtSurface = surface;
+    const container = document.getElementById('newCourtSurfaceChips');
+    if (!container) return;
+    const clsMap = { 'オムニ': 'surface-sel-omni', 'ハード': 'surface-sel-hard', 'クレイ': 'surface-sel-clay', 'その他': 'surface-sel-other' };
+    container.innerHTML = COURT_SURFACES.map(s => `
+      <button type="button" class="chip-btn ${clsMap[s]} ${newCourtSurface === s ? 'selected' : ''}" onclick="selectNewCourtSurface('${s}')">${s}</button>
+    `).join('');
+  };
+
+  window.addCourt = function() {
+    const input = document.getElementById('newCourtName');
+    const name = input ? input.value.trim() : '';
+    if (!name) { alert('コート名を入力してください'); return; }
+    if (allCourts.some(c => c.name === name)) {
+      alert('同じ名前のコートが既に登録されています');
+      return;
+    }
+    allCourts.push({
+      id: 'ct_' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6),
+      name: name,
+      surface: newCourtSurface || 'オムニ'
+    });
+    input.value = '';
+    renderCourtList();
+    saveData();
+  };
+
+  window.renderCourtList = function() {
+    const list = document.getElementById('courtList');
+    if (!list) return;
+    if (!allCourts.length) {
+      list.innerHTML = `<div style="text-align:center; color:var(--text-muted); font-size:13px; padding:16px; background:#f8f9fa; border-radius:12px;">まだコートが登録されていません。<br>上のフォームから追加してください。</div>`;
+      return;
+    }
+    list.innerHTML = allCourts.map((c, i) => `
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; background:#fff; padding:10px 12px; border-radius:12px; border:1px solid #ddd;">
+        <div style="flex:1; min-width:0; display:flex; flex-wrap:wrap; align-items:center; gap:6px;">
+          <span style="font-weight:bold; overflow-wrap:anywhere; word-break:normal; line-height:1.4;">${escapeHtml(c.name)}</span>
+          ${getSurfaceBadgeHtml(c.surface)}
+        </div>
+        <div style="display:flex; gap:5px; flex-shrink:0;">
+          <button class="small outline" onclick="openCourtEditModal(${i})">修正</button>
+          <button class="small danger" onclick="deleteCourt(${i})">削除</button>
+        </div>
+      </div>
+    `).join('');
+  };
+
+  window.openCourtEditModal = function(idx) {
+    const c = allCourts[idx];
+    if (!c) return;
+    editingCourtIdx = idx;
+    editingCourtSurface = c.surface || 'オムニ';
+    document.getElementById('editCourtNameInput').value = c.name || '';
+    renderEditCourtSurfaceChips();
+    document.getElementById('courtEditModal').style.display = 'flex';
+  };
+
+  function renderEditCourtSurfaceChips() {
+    const container = document.getElementById('editCourtSurfaceChips');
+    if (!container) return;
+    const clsMap = { 'オムニ': 'surface-sel-omni', 'ハード': 'surface-sel-hard', 'クレイ': 'surface-sel-clay', 'その他': 'surface-sel-other' };
+    container.innerHTML = COURT_SURFACES.map(s => `
+      <button type="button" class="chip-btn ${clsMap[s]} ${editingCourtSurface === s ? 'selected' : ''}" onclick="selectEditCourtSurface('${s}')">${s}</button>
+    `).join('');
+  }
+
+  window.selectEditCourtSurface = function(surface) {
+    editingCourtSurface = surface;
+    renderEditCourtSurfaceChips();
+  };
+
+  window.closeCourtEditModal = function() {
+    editingCourtIdx = -1;
+    document.getElementById('courtEditModal').style.display = 'none';
+  };
+
+  window.saveCourtEdit = function() {
+    if (editingCourtIdx < 0 || !allCourts[editingCourtIdx]) return;
+    const newName = document.getElementById('editCourtNameInput').value.trim();
+    if (!newName) { alert('コート名を入力してください'); return; }
+    if (allCourts.some((c, i) => i !== editingCourtIdx && c.name === newName)) {
+      alert('同じ名前のコートが既に登録されています');
+      return;
+    }
+    const target = allCourts[editingCourtIdx];
+    const oldName = target.name;
+    target.name = newName;
+    target.surface = editingCourtSurface || 'オムニ';
+
+    // 紐づく予定と実績データのコート名・種別も同期更新
+    eventSchedules.forEach(ev => {
+      if (ev.courtId === target.id || (!ev.courtId && ev.courtName === oldName)) {
+        ev.courtId = target.id;
+        ev.courtName = target.name;
+        ev.courtSurface = target.surface;
+      }
+    });
+    Object.keys(historyData).forEach(dateKey => {
+      (historyData[dateKey] || []).forEach(m => {
+        if (m.courtId === target.id) {
+          m.courtName = target.name;
+          m.courtSurface = target.surface;
+        }
+      });
+    });
+
+    closeCourtEditModal();
+    renderCourtList();
+    saveData();
+  };
+
+  window.deleteCourt = function(idx) {
+    const c = allCourts[idx];
+    if (!c) return;
+    if (!confirm(`「${c.name}」を削除しますか？`)) return;
+    allCourts.splice(idx, 1);
+    renderCourtList();
+    saveData();
+  };
+
+  // --- スケジュール一覧画面 ---
+  window.renderScheduleScreen = function() {
+    const upArea = document.getElementById('upcomingEventsArea');
+    const pastWrapper = document.getElementById('pastEventsWrapper');
+    const pastArea = document.getElementById('pastEventsArea');
+    const pastBtn = document.getElementById('btnTogglePastEvents');
+    if (!upArea) return;
+
+    const todayKey = getTodayDateKey();
+    const sorted = sortEventsAsc(eventSchedules);
+    const upcoming = sorted.filter(ev => String(ev.date || '') >= todayKey);
+    const past = sorted.filter(ev => String(ev.date || '') < todayKey).reverse();
+
+    if (!upcoming.length) {
+      upArea.innerHTML = `
+        <div style="text-align:center; padding:22px 14px; background:#f8f9fa; border:1px dashed var(--border); border-radius:12px; color:var(--text-muted); font-size:13px; line-height:1.6;">
+          今後の開催予定はまだ登録されていません。<br>
+          上の「<strong>➕ 開催日を登録</strong>」から日程を追加してください。
+        </div>`;
+    } else {
+      upArea.innerHTML = upcoming.map(ev => renderEventCardHtml(ev, todayKey)).join('');
+    }
+
+    if (past.length > 0 && pastWrapper && pastArea && pastBtn) {
+      pastWrapper.style.display = 'block';
+      pastBtn.textContent = showPastEvents
+        ? `▲ 過去の開催日を閉じる (${past.length}件)`
+        : `📁 過去の開催日を見る (${past.length}件)`;
+      pastArea.style.display = showPastEvents ? 'block' : 'none';
+      if (showPastEvents) {
+        pastArea.innerHTML = past.map(ev => renderEventCardHtml(ev, todayKey)).join('');
+      }
+    } else if (pastWrapper) {
+      pastWrapper.style.display = 'none';
+    }
+  };
+
+  function renderEventCardHtml(ev, todayKey) {
+    const isToday = ev.date === todayKey;
+    const isPast = ev.date < todayKey;
+    const isExpanded = Boolean(expandedEventIds[ev.id]);
+    const bd = getEventAttendanceBreakdown(ev);
+    const dateLabel = formatDisplayDate(ev.date, false);
+    const dowCls = getDowClass(ev.date);
+    const timeLabel = formatTimeLabel(ev);
+    const courtLabel = formatCourtLabel(ev);
+    const surfaceHtml = getSurfaceBadgeHtml(ev.courtSurface);
+
+    const renderTagList = (items, cls) => {
+      if (!items.length) return `<span style="font-size:12px; color:#9aa0a6;">なし</span>`;
+      return items.map(it => {
+        const cm = it.comment ? ` <span style="font-size:11px; opacity:0.85;">(${escapeHtml(it.comment)})</span>` : '';
+        return `<span class="att-member-tag ${cls}">${escapeHtml(it.name)}${cm}</span>`;
+      }).join('');
+    };
+
+    return `
+      <div class="event-card ${isToday ? 'is-today' : ''} ${isPast ? 'is-past' : ''}">
+        <div class="event-header-row" onclick="toggleEventDetail('${ev.id}')">
+          <div style="flex:1; min-width:0;">
+            <div class="event-date-main">
+              <span class="${dowCls}">${escapeHtml(dateLabel)}</span>
+              ${isToday ? '<span style="font-size:11px; background:#34a853; color:#fff; padding:2px 7px; border-radius:999px; margin-left:6px; vertical-align:middle;">本日</span>' : ''}
+            </div>
+            <div class="event-meta-line">
+              ${timeLabel ? `<span>⏰ ${escapeHtml(timeLabel)}</span>` : ''}
+              <span>🏟️ ${escapeHtml(courtLabel)}</span>
+              ${surfaceHtml}
+            </div>
+          </div>
+          <div style="font-size:12px; color:var(--primary); font-weight:700; flex-shrink:0;">${isExpanded ? '▲ 閉じる' : '▼ 詳細'}</div>
+        </div>
+        ${ev.memo ? `<div class="event-memo-box">📝 ${escapeHtml(ev.memo)}</div>` : ''}
+        <div class="att-summary-row">
+          <div class="att-counts" onclick="toggleEventDetail('${ev.id}')" style="cursor:pointer;">
+            <span class="att-pill ok">◯ ${bd.ok.length}</span>
+            <span class="att-pill maybe">△ ${bd.maybe.length}</span>
+            <span class="att-pill ng">× ${bd.ng.length}</span>
+            ${bd.unanswered.length > 0 ? `<span class="att-pill none">未 ${bd.unanswered.length}</span>` : ''}
+          </div>
+          <div style="display:flex; gap:5px; flex-shrink:0;">
+            <button class="small outline" onclick="openEventWizard('${ev.id}')">✏️ 編集</button>
+            <button class="small danger-zone" onclick="deleteEventSchedule('${ev.id}')">🗑 削除</button>
+          </div>
+        </div>
+        ${isExpanded ? `
+          <div class="event-detail-panel">
+            <div class="att-detail-group">
+              <div class="att-detail-title" style="color:#137333;">◯ 参加 (${bd.ok.length}人)</div>
+              <div class="att-member-tags">${renderTagList(bd.ok, 'ok')}</div>
+            </div>
+            <div class="att-detail-group">
+              <div class="att-detail-title" style="color:#9a5700;">△ 調整中 (${bd.maybe.length}人)</div>
+              <div class="att-member-tags">${renderTagList(bd.maybe, 'maybe')}</div>
+            </div>
+            <div class="att-detail-group">
+              <div class="att-detail-title" style="color:#b3261e;">× 不参加 (${bd.ng.length}人)</div>
+              <div class="att-member-tags">${renderTagList(bd.ng, 'ng')}</div>
+            </div>
+            ${bd.unanswered.length > 0 ? `
+              <div class="att-detail-group" style="margin-bottom:0;">
+                <div class="att-detail-title" style="color:#5f6368;">ー 未回答 (${bd.unanswered.length}人)</div>
+                <div class="att-member-tags">${renderTagList(bd.unanswered, '')}</div>
+              </div>
+            ` : ''}
+          </div>
+        ` : ''}
+      </div>
+    `;
+  }
+
+  window.toggleEventDetail = function(eventId) {
+    expandedEventIds[eventId] = !expandedEventIds[eventId];
+    renderScheduleScreen();
+  };
+
+  window.togglePastEvents = function() {
+    showPastEvents = !showPastEvents;
+    renderScheduleScreen();
+  };
+
+  window.deleteEventSchedule = function(eventId) {
+    const idx = eventSchedules.findIndex(e => e.id === eventId);
+    if (idx === -1) return;
+    const ev = eventSchedules[idx];
+    if (!confirm(`${formatDisplayDate(ev.date)} ${formatTimeLabel(ev)} の予定を削除しますか？`)) return;
+    eventSchedules.splice(idx, 1);
+    delete expandedEventIds[eventId];
+    renderScheduleScreen();
+    saveData();
+  };
+
+  // --- 開催日登録・編集 4ステップウィザード ---
+  function getNextWeekendDates() {
+    const today = new Date();
+    today.setHours(0, 0, 0, 0);
+    const dow = today.getDay();
+    const diffSat = (6 - dow + 7) % 7;
+    const diffSun = (7 - dow) % 7;
+
+    const addDays = (base, days) => {
+      const nd = new Date(base.getFullYear(), base.getMonth(), base.getDate() + days);
+      return dateObjToKey(nd);
+    };
+
+    const thisSat = addDays(today, diffSat);
+    const thisSun = addDays(today, diffSun === 0 ? 0 : diffSun);
+    const nextSat = addDays(today, diffSat + 7);
+    const nextSun = addDays(today, (diffSun === 0 ? 0 : diffSun) + 7);
+
+    const raw = [
+      { label: '今週土', key: thisSat },
+      { label: '今週日', key: thisSun },
+      { label: '来週土', key: nextSat },
+      { label: '来週日', key: nextSun }
+    ];
+    raw.sort((a, b) => a.key.localeCompare(b.key));
+    return raw;
+  }
+
+  window.openEventWizard = function(editId = null) {
+    const now = new Date();
+    if (editId) {
+      const ev = eventSchedules.find(e => e.id === editId);
+      if (!ev) return;
+      const d = formatDateKeyToDate(ev.date) || now;
+      eventWizardState = {
+        mode: 'edit',
+        editEventId: ev.id,
+        step: 1,
+        calYear: d.getFullYear(),
+        calMonth: d.getMonth(),
+        date: ev.date || getTodayDateKey(),
+        startTime: ev.startTime || '7:00',
+        endTime: ev.endTime || '9:00',
+        courtId: ev.courtId || '',
+        courtName: ev.courtName || '',
+        courtSurface: ev.courtSurface || '',
+        courtNumber: String(ev.courtNumber || ''),
+        memo: ev.memo || ''
+      };
+      document.getElementById('eventWizardTitle').textContent = '✏️ 開催日を編集';
+    } else {
+      const weekends = getNextWeekendDates();
+      const defaultDate = weekends[0] ? weekends[0].key : getTodayDateKey();
+      const d = formatDateKeyToDate(defaultDate) || now;
+      eventWizardState = {
+        mode: 'create',
+        editEventId: null,
+        step: 1,
+        calYear: d.getFullYear(),
+        calMonth: d.getMonth(),
+        date: defaultDate,
+        startTime: '7:00',
+        endTime: '9:00',
+        courtId: '',
+        courtName: '',
+        courtSurface: '',
+        courtNumber: '',
+        memo: ''
+      };
+      document.getElementById('eventWizardTitle').textContent = '📅 開催日を登録';
+    }
+    renderEventWizard();
+    document.getElementById('eventWizardModal').style.display = 'flex';
+  };
+
+  window.closeEventWizard = function() {
+    document.getElementById('eventWizardModal').style.display = 'none';
+  };
+
+  window.setEventWizardStep = function(stepNum) {
+    if (stepNum > 1 && !eventWizardState.date) {
+      alert('先に日付を選択してください');
+      return;
+    }
+    eventWizardState.step = stepNum;
+    renderEventWizard();
+    const card = document.querySelector('#eventWizardModal .tm-modal-card');
+    if (card) card.scrollTop = 0;
+  };
+
+  function buildTimeOptionsHtml(selectedVal) {
+    const opts = [];
+    for (let h = 6; h <= 22; h++) {
+      for (const m of [0, 30]) {
+        const val = `${h}:${m === 0 ? '00' : '30'}`;
+        opts.push(`<option value="${val}" ${selectedVal === val ? 'selected' : ''}>${val}</option>`);
+      }
+    }
+    return opts.join('');
+  }
+
+  function renderEventWizard() {
+    const st = eventWizardState;
+    const stepLabels = [
+      { n: 1, label: '1.日付' },
+      { n: 2, label: '2.時間' },
+      { n: 3, label: '3.コート' },
+      { n: 4, label: '4.メモ' }
+    ];
+    document.getElementById('eventWizardSteps').innerHTML = stepLabels.map(s => {
+      const cls = st.step === s.n ? 'active' : (st.step > s.n ? 'done' : '');
+      return `<button type="button" class="wizard-step-tab ${cls}" onclick="setEventWizardStep(${s.n})">${s.label}</button>`;
+    }).join('');
+
+    const courtTxt = formatCourtLabel(st);
+    const previewParts = [
+      `📅 <strong>${st.date ? escapeHtml(formatDisplayDate(st.date, true)) : '未選択'}</strong>`,
+      `⏰ ${escapeHtml(formatTimeLabel(st) || '未設定')}`,
+      `🏟️ ${escapeHtml(courtTxt)}${st.courtSurface ? ' (' + escapeHtml(st.courtSurface) + ')' : ''}`
+    ];
+    document.getElementById('eventWizardPreview').innerHTML = previewParts.join(' ／ ');
+
+    const body = document.getElementById('eventWizardBody');
+    if (st.step === 1) {
+      const y = st.calYear, m = st.calMonth;
+      const firstDay = new Date(y, m, 1).getDay();
+      const daysInMonth = new Date(y, m + 1, 0).getDate();
+      const todayKey = getTodayDateKey();
+      const registeredDates = new Set(eventSchedules.map(e => e.date));
+
+      let cellsHtml = DOW_LABELS.map((l, idx) =>
+        `<div class="cal-dow ${idx === 0 ? 'dow-sun' : idx === 6 ? 'dow-sat' : ''}">${l}</div>`
+      ).join('');
+      for (let i = 0; i < firstDay; i++) {
+        cellsHtml += `<div class="cal-cell empty"></div>`;
+      }
+      for (let day = 1; day <= daysInMonth; day++) {
+        const key = `${y}-${String(m + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
+        const dow = new Date(y, m, day).getDay();
+        const clsList = ['cal-cell'];
+        if (dow === 6) clsList.push('sat');
+        if (dow === 0) clsList.push('sun');
+        if (key === todayKey) clsList.push('today');
+        if (key === st.date) clsList.push('selected');
+        const hasEv = registeredDates.has(key);
+        cellsHtml += `<button type="button" class="${clsList.join(' ')}" onclick="selectWizardDate('${key}')"><span>${day}</span>${hasEv ? '<span class="cal-dot"></span>' : ''}</button>`;
+      }
+
+      const weekends = getNextWeekendDates();
+      const quickHtml = weekends.map(w => `
+        <button type="button" class="chip-btn ${st.date === w.key ? 'selected' : ''}" onclick="selectWizardQuickDate('${w.key}')">${w.label} ${formatDisplayDate(w.key)}</button>
+      `).join('');
+
+      body.innerHTML = `
+        <div style="font-size:12px; font-weight:700; color:var(--text-muted); margin-bottom:6px;">週末ワンタップ選択:</div>
+        <div class="chip-group" style="margin-bottom:12px;">${quickHtml}</div>
+        <div class="cal-header">
+          <button type="button" class="small outline" onclick="changeWizardMonth(-1)">◀ 前月</button>
+          <strong style="font-size:15px;">${y}年 ${m + 1}月</strong>
+          <button type="button" class="small outline" onclick="changeWizardMonth(1)">翌月 ▶</button>
+        </div>
+        <div class="cal-grid">${cellsHtml}</div>
+        <div style="font-size:11px; color:var(--text-muted); margin-top:6px;">※緑の点がある日は既に開催登録があります（同日の別時間帯も登録可能）</div>
+        <div style="display:flex; gap:8px; margin-top:16px;">
+          <button type="button" class="outline" style="flex:1;" onclick="closeEventWizard()">キャンセル</button>
+          <button type="button" style="flex:1.6;" onclick="setEventWizardStep(2)">次へ（時間）→</button>
+        </div>
+      `;
+    } else if (st.step === 2) {
+      const presetHtml = TIME_PRESETS.map(([s, e]) => {
+        const isSel = (st.startTime === s && st.endTime === e);
+        return `<button type="button" class="chip-btn ${isSel ? 'selected' : ''}" onclick="selectWizardTimePreset('${s}','${e}')">${s}〜${e}</button>`;
+      }).join('');
+
+      body.innerHTML = `
+        <div style="font-size:12px; font-weight:700; color:var(--text-muted); margin-bottom:6px;">定番の時間帯（ワンタップ選択）:</div>
+        <div class="time-preset-grid">${presetHtml}</div>
+        <div style="background:#f8f9fa; padding:10px; border-radius:10px; border:1px solid var(--border); margin-bottom:14px;">
+          <div style="font-size:12px; font-weight:700; color:var(--text-muted); margin-bottom:6px;">細かい時間を個別調整:</div>
+          <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px;">
+            <select id="wizStartTime" onchange="onWizardCustomTimeChange()" style="flex:1 1 100px; margin-bottom:0; padding:10px;">${buildTimeOptionsHtml(st.startTime)}</select>
+            <span style="font-weight:bold;">〜</span>
+            <select id="wizEndTime" onchange="onWizardCustomTimeChange()" style="flex:1 1 100px; margin-bottom:0; padding:10px;">${buildTimeOptionsHtml(st.endTime)}</select>
+          </div>
+        </div>
+        <div style="display:flex; gap:8px;">
+          <button type="button" class="outline" style="flex:1;" onclick="setEventWizardStep(1)">← 日付へ</button>
+          <button type="button" style="flex:1.6;" onclick="setEventWizardStep(3)">次へ（コート）→</button>
+        </div>
+      `;
+    } else if (st.step === 3) {
+      const isBlankCourt = !st.courtId && !st.courtName;
+      const courtChipsHtml = `
+        <button type="button" class="chip-btn ${isBlankCourt ? 'selected' : ''}" onclick="selectWizardCourt('')">未設定（空白）</button>
+        ${allCourts.map(c => {
+          const isSel = st.courtId === c.id;
+          return `<button type="button" class="chip-btn ${isSel ? 'selected' : ''}" onclick="selectWizardCourt('${c.id}')">${escapeHtml(c.name)} <span style="font-size:11px; opacity:0.85;">(${escapeHtml(c.surface || 'その他')})</span></button>`;
+        }).join('')}
+      `;
+
+      const numButtons = [''].concat(Array.from({ length: 15 }, (_, idx) => String(idx + 1)));
+      const numGridHtml = numButtons.map(num => {
+        const isSel = String(st.courtNumber || '') === num;
+        const label = num === '' ? '空白' : num;
+        return `<button type="button" class="court-num-btn ${isSel ? 'selected' : ''}" onclick="selectWizardCourtNumber('${num}')">${label}</button>`;
+      }).join('');
+
+      body.innerHTML = `
+        <div style="font-size:12px; font-weight:700; color:var(--text-muted); margin-bottom:6px;">登録済みコートから選択:</div>
+        <div class="chip-group" style="margin-bottom:10px;">${courtChipsHtml}</div>
+        ${allCourts.length === 0 ? `<div style="font-size:11px; color:var(--text-muted); margin-bottom:8px;">※よく使うコートはメニューの「🏟️ コートを登録・編集」から登録しておけます。</div>` : ''}
+        <div style="margin-bottom:14px;">
+          <label style="font-size:12px; font-weight:700; color:var(--text-muted); display:block; margin-bottom:4px;">またはその場で手入力（空白可）:</label>
+          <input type="text" id="wizManualCourt" value="${escapeHtml(st.courtName)}" placeholder="例: 東雲、春日丘" oninput="onWizardManualCourtInput(this.value)" style="margin-bottom:0; padding:11px;">
+        </div>
+        <div style="margin-bottom:16px;">
+          <div style="font-size:12px; font-weight:700; color:var(--text-muted); margin-bottom:4px;">コート番号（空白または 1〜15）:</div>
+          <div class="court-num-grid">${numGridHtml}</div>
+        </div>
+        <div style="display:flex; gap:8px;">
+          <button type="button" class="outline" style="flex:1;" onclick="setEventWizardStep(2)">← 時間へ</button>
+          <button type="button" style="flex:1.6;" onclick="setEventWizardStep(4)">次へ（メモ・確認）→</button>
+        </div>
+      `;
+    } else if (st.step === 4) {
+      const memberQuickHtml = allMembers.length > 0 ? `
+        <div style="margin-bottom:14px;">
+          <div style="font-size:11px; font-weight:700; color:var(--text-muted); margin-bottom:6px;">👤 予約担当者名などをワンタップでメモに追記:</div>
+          <div class="chip-group">
+            ${allMembers.map((m, idx) => `<button type="button" class="chip-btn" style="padding:5px 10px; font-size:12px;" onclick="appendMemoMember(${idx})">${escapeHtml(m)}</button>`).join('')}
+          </div>
+        </div>
+      ` : '';
+
+      body.innerHTML = `
+        <div style="background:#e8f0fe; border:1px solid #aecbfa; border-radius:12px; padding:12px; margin-bottom:12px; font-size:13px; line-height:1.6; overflow-wrap:anywhere;">
+          <div><strong>📅 日付:</strong> ${escapeHtml(formatDisplayDate(st.date, true))}</div>
+          <div><strong>⏰ 時間:</strong> ${escapeHtml(formatTimeLabel(st))}</div>
+          <div><strong>🏟️ 場所:</strong> ${escapeHtml(formatCourtLabel(st))} ${getSurfaceBadgeHtml(st.courtSurface)}</div>
+        </div>
+        <div style="margin-bottom:10px;">
+          <label style="font-size:12px; font-weight:700; color:var(--text-muted); display:block; margin-bottom:4px;">メモ（任意）:</label>
+          <input type="text" id="wizMemoInput" value="${escapeHtml(st.memo)}" placeholder="例: 塚田予約、9時スタート注意 など" oninput="onWizardMemoInput(this.value)" style="margin-bottom:0; padding:11px;">
+        </div>
+        ${memberQuickHtml}
+        <div style="display:flex; flex-direction:column; gap:8px;">
+          <button type="button" class="success" style="width:100%;" onclick="saveEventFromWizard(false)">${st.mode === 'edit' ? '✅ 変更を保存する' : '✅ この内容で登録する'}</button>
+          ${st.mode === 'create' ? `<button type="button" class="secondary" style="width:100%;" onclick="saveEventFromWizard(true)">➕ 登録して別の日も続けて追加</button>` : ''}
+          <button type="button" class="outline" style="width:100%;" onclick="setEventWizardStep(3)">← コート選択に戻る</button>
+        </div>
+      `;
+    }
+  }
+
+  window.changeWizardMonth = function(delta) {
+    const d = new Date(eventWizardState.calYear, eventWizardState.calMonth + delta, 1);
+    eventWizardState.calYear = d.getFullYear();
+    eventWizardState.calMonth = d.getMonth();
+    renderEventWizard();
+  };
+
+  window.selectWizardDate = function(dateKey) {
+    eventWizardState.date = dateKey;
+    renderEventWizard();
+  };
+
+  window.selectWizardQuickDate = function(dateKey) {
+    const d = formatDateKeyToDate(dateKey);
+    if (d) {
+      eventWizardState.calYear = d.getFullYear();
+      eventWizardState.calMonth = d.getMonth();
+    }
+    eventWizardState.date = dateKey;
+    renderEventWizard();
+  };
+
+  window.selectWizardTimePreset = function(start, end) {
+    eventWizardState.startTime = start;
+    eventWizardState.endTime = end;
+    renderEventWizard();
+  };
+
+  window.onWizardCustomTimeChange = function() {
+    const sEl = document.getElementById('wizStartTime');
+    const eEl = document.getElementById('wizEndTime');
+    if (sEl) eventWizardState.startTime = sEl.value;
+    if (eEl) eventWizardState.endTime = eEl.value;
+    renderEventWizard();
+  };
+
+  window.selectWizardCourt = function(courtId) {
+    if (!courtId) {
+      eventWizardState.courtId = '';
+      eventWizardState.courtName = '';
+      eventWizardState.courtSurface = '';
+    } else {
+      const c = allCourts.find(ct => ct.id === courtId);
+      if (c) {
+        eventWizardState.courtId = c.id;
+        eventWizardState.courtName = c.name;
+        eventWizardState.courtSurface = c.surface || 'その他';
+      }
+    }
+    renderEventWizard();
+  };
+
+  window.onWizardManualCourtInput = function(val) {
+    const trimmed = val.trim();
+    const matched = allCourts.find(c => c.name === trimmed);
+    eventWizardState.courtName = val;
+    if (matched) {
+      eventWizardState.courtId = matched.id;
+      eventWizardState.courtSurface = matched.surface || 'その他';
+    } else {
+      eventWizardState.courtId = '';
+      eventWizardState.courtSurface = '';
+    }
+    const previewParts = [
+      `📅 <strong>${eventWizardState.date ? escapeHtml(formatDisplayDate(eventWizardState.date, true)) : '未選択'}</strong>`,
+      `⏰ ${escapeHtml(formatTimeLabel(eventWizardState) || '未設定')}`,
+      `🏟️ ${escapeHtml(formatCourtLabel(eventWizardState))}${eventWizardState.courtSurface ? ' (' + escapeHtml(eventWizardState.courtSurface) + ')' : ''}`
+    ];
+    const bar = document.getElementById('eventWizardPreview');
+    if (bar) bar.innerHTML = previewParts.join(' ／ ');
+  };
+
+  window.selectWizardCourtNumber = function(num) {
+    eventWizardState.courtNumber = num;
+    renderEventWizard();
+  };
+
+  window.onWizardMemoInput = function(val) {
+    eventWizardState.memo = val;
+  };
+
+  window.appendMemoMember = function(memberIdx) {
+    const name = allMembers[memberIdx];
+    if (!name) return;
+    const cur = (eventWizardState.memo || '').trim();
+    eventWizardState.memo = cur ? `${cur} ${name}` : name;
+    const input = document.getElementById('wizMemoInput');
+    if (input) input.value = eventWizardState.memo;
+  };
+
+  window.saveEventFromWizard = function(continueAdding) {
+    const st = eventWizardState;
+    if (!st.date) { alert('日付を選択してください'); return; }
+    const cleanCourtName = (st.courtName || '').trim();
+    const matchedCourt = st.courtId
+      ? allCourts.find(c => c.id === st.courtId)
+      : allCourts.find(c => c.name === cleanCourtName);
+
+    if (st.mode === 'edit' && st.editEventId) {
+      const target = eventSchedules.find(e => e.id === st.editEventId);
+      if (target) {
+        target.date = st.date;
+        target.startTime = st.startTime || '7:00';
+        target.endTime = st.endTime || '9:00';
+        target.courtId = matchedCourt ? matchedCourt.id : '';
+        target.courtName = cleanCourtName;
+        target.courtSurface = matchedCourt ? (matchedCourt.surface || '') : '';
+        target.courtNumber = String(st.courtNumber || '');
+        target.memo = (st.memo || '').trim();
+      }
+    } else {
+      eventSchedules.push({
+        id: 'ev_' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6),
+        date: st.date,
+        startTime: st.startTime || '7:00',
+        endTime: st.endTime || '9:00',
+        courtId: matchedCourt ? matchedCourt.id : '',
+        courtName: cleanCourtName,
+        courtSurface: matchedCourt ? (matchedCourt.surface || '') : '',
+        courtNumber: String(st.courtNumber || ''),
+        memo: (st.memo || '').trim(),
+        responses: {},
+        createdAt: new Date().toISOString()
+      });
+    }
+
+    eventSchedules = sortEventsAsc(eventSchedules);
+    saveData();
+    renderScheduleScreen();
+
+    if (continueAdding) {
+      // 連続登録モード：日付選択へ戻し、前回の時間・コートは引き継ぐ（メモと番号はクリア）
+      const prevDate = formatDateKeyToDate(st.date) || new Date();
+      const nextDay = new Date(prevDate.getFullYear(), prevDate.getMonth(), prevDate.getDate() + 1);
+      eventWizardState.mode = 'create';
+      eventWizardState.editEventId = null;
+      eventWizardState.step = 1;
+      eventWizardState.date = dateObjToKey(nextDay);
+      eventWizardState.calYear = nextDay.getFullYear();
+      eventWizardState.calMonth = nextDay.getMonth();
+      eventWizardState.courtNumber = '';
+      eventWizardState.memo = '';
+      alert('登録しました！続けて次の日程を選んでください🎾');
+      renderEventWizard();
+    } else {
+      closeEventWizard();
+    }
+  };
+
+  // --- 出欠入力モーダル（ログイン不要） ---
+  window.openAttendanceModal = function() {
+    attendanceModalState = {
+      step: 'member',
+      memberName: '',
+      draft: {},
+      openComments: {}
+    };
+    renderAttendanceModal();
+    document.getElementById('attendanceModal').style.display = 'flex';
+  };
+
+  window.closeAttendanceModal = function() {
+    document.getElementById('attendanceModal').style.display = 'none';
+  };
+
+  function renderAttendanceModal() {
+    const titleEl = document.getElementById('attendanceModalTitle');
+    const bodyEl = document.getElementById('attendanceModalBody');
+    if (!bodyEl) return;
+
+    if (attendanceModalState.step === 'member') {
+      titleEl.textContent = '✋ 自分の名前をタップ';
+      if (!allMembers.length) {
+        bodyEl.innerHTML = `
+          <div style="text-align:center; padding:16px; color:var(--text-muted); font-size:13px;">
+            メンバーがまだ登録されていません。<br>先に「👥 メンバーを登録・編集」から名前を追加してください。
+          </div>
+          <button class="outline" style="width:100%;" onclick="closeAttendanceModal()">閉じる</button>
+        `;
+        return;
+      }
+
+      const lastPicked = localStorage.getItem(storagePrefix + 'myTenniMatchName_attendance') || '';
+      const lastPickedIdx = lastPicked ? allMembers.indexOf(lastPicked) : -1;
+      const quickLastHtml = lastPickedIdx !== -1 ? `
+        <div style="background:#e6f4ea; border:1px solid #a8dab5; border-radius:12px; padding:10px 12px; margin-bottom:14px;">
+          <div style="font-size:11px; color:#137333; font-weight:700; margin-bottom:6px;">前回選んだ名前（ワンタップ）:</div>
+          <button type="button" class="success" style="width:100%; font-size:14px; padding:10px 12px;" onclick="selectAttendanceMember(${lastPickedIdx})">👤 ${escapeHtml(lastPicked)} として入力する</button>
+        </div>
+      ` : '';
+
+      bodyEl.innerHTML = `
+        ${quickLastHtml}
+        <div style="font-size:12px; font-weight:700; color:var(--text-muted); margin-bottom:8px;">メンバー一覧から名前を選択:</div>
+        <div class="member-pool" style="margin-bottom:16px;">
+          ${allMembers.map((m, i) => `<button type="button" class="member-btn" onclick="selectAttendanceMember(${i})">${escapeHtml(m)}</button>`).join('')}
+        </div>
+        <button type="button" class="outline" style="width:100%;" onclick="closeAttendanceModal()">閉じる</button>
+      `;
+    } else {
+      const mName = attendanceModalState.memberName;
+      titleEl.textContent = `✋ ${mName} さんの出欠`;
+      const todayKey = getTodayDateKey();
+      const upcoming = sortEventsAsc(eventSchedules).filter(ev => String(ev.date || '') >= todayKey);
+
+      if (!upcoming.length) {
+        bodyEl.innerHTML = `
+          <div style="text-align:center; padding:18px; color:var(--text-muted); font-size:13px;">
+            現在、入力できる今後の開催予定はありません。
+          </div>
+          <button type="button" class="outline" style="width:100%;" onclick="closeAttendanceModal()">閉じる</button>
+        `;
+        return;
+      }
+
+      const rowsHtml = upcoming.map(ev => {
+        const dr = attendanceModalState.draft[ev.id] || { status: '', comment: '' };
+        const st = dr.status || '';
+        const commentOpen = Boolean(attendanceModalState.openComments[ev.id] || dr.comment);
+        const dowCls = getDowClass(ev.date);
+        return `
+          <div class="att-input-row">
+            <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:flex-start; gap:6px;">
+              <div style="flex:1; min-width:0;">
+                <div style="font-weight:700; font-size:15px; line-height:1.35;" class="${dowCls}">${escapeHtml(formatDisplayDate(ev.date))}</div>
+                <div style="font-size:12px; color:var(--text-muted); margin-top:2px; overflow-wrap:anywhere; line-height:1.4;">
+                  ${formatTimeLabel(ev) ? '⏰ ' + escapeHtml(formatTimeLabel(ev)) + '　' : ''}🏟️ ${escapeHtml(formatCourtLabel(ev))}
+                </div>
+                ${ev.memo ? `<div style="font-size:11px; color:#555; margin-top:2px; overflow-wrap:anywhere;">📝 ${escapeHtml(ev.memo)}</div>` : ''}
+              </div>
+              <button type="button" class="small muted" style="padding:4px 8px; font-size:11px; flex-shrink:0;" onclick="toggleAttendanceCommentInput('${ev.id}')">💬 メモ</button>
+            </div>
+            <div class="att-choice-group">
+              <button type="button" class="att-choice-btn ${st === '○' ? 'sel-ok' : ''}" onclick="setAttendanceDraftStatus('${ev.id}','○')">◯</button>
+              <button type="button" class="att-choice-btn ${st === '△' ? 'sel-maybe' : ''}" onclick="setAttendanceDraftStatus('${ev.id}','△')">△</button>
+              <button type="button" class="att-choice-btn ${st === '×' ? 'sel-ng' : ''}" onclick="setAttendanceDraftStatus('${ev.id}','×')">×</button>
+            </div>
+            ${commentOpen ? `
+              <input type="text" value="${escapeHtml(dr.comment || '')}" placeholder="例: 8時から参加、途中抜け など（任意）"
+                oninput="updateAttendanceDraftComment('${ev.id}', this.value)"
+                style="margin-top:8px; margin-bottom:0; padding:9px 10px; font-size:13px;">
+            ` : ''}
+          </div>
+        `;
+      }).join('');
+
+      bodyEl.innerHTML = `
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:10px; font-size:12px; color:var(--text-muted);">
+          <span>各日程の ◯ / △ / × をタップ（再タップで解除）</span>
+          <button type="button" class="small outline" style="flex-shrink:0;" onclick="backToAttendanceMemberSelect()">名前を変更</button>
+        </div>
+        ${rowsHtml}
+        <div style="display:flex; flex-direction:column; gap:8px; margin-top:14px;">
+          <button type="button" class="success" style="width:100%;" onclick="saveAttendanceDraft()">💾 出欠を保存する</button>
+          <button type="button" class="outline" style="width:100%;" onclick="closeAttendanceModal()">キャンセル</button>
+        </div>
+      `;
+    }
+  }
+
+  window.selectAttendanceMember = function(memberIdx) {
+    const name = allMembers[memberIdx];
+    if (!name) return;
+    localStorage.setItem(storagePrefix + 'myTenniMatchName_attendance', name);
+    const draft = {};
+    const openComments = {};
+    eventSchedules.forEach(ev => {
+      const existing = ev.responses && ev.responses[name];
+      if (existing) {
+        draft[ev.id] = { status: existing.status || '', comment: existing.comment || '' };
+        if (existing.comment) openComments[ev.id] = true;
+      } else {
+        draft[ev.id] = { status: '', comment: '' };
+      }
+    });
+    attendanceModalState = {
+      step: 'input',
+      memberName: name,
+      draft: draft,
+      openComments: openComments
+    };
+    renderAttendanceModal();
+    const card = document.querySelector('#attendanceModal .tm-modal-card');
+    if (card) card.scrollTop = 0;
+  };
+
+  window.backToAttendanceMemberSelect = function() {
+    attendanceModalState.step = 'member';
+    renderAttendanceModal();
+  };
+
+  window.setAttendanceDraftStatus = function(eventId, status) {
+    if (!attendanceModalState.draft[eventId]) {
+      attendanceModalState.draft[eventId] = { status: '', comment: '' };
+    }
+    const cur = attendanceModalState.draft[eventId].status;
+    attendanceModalState.draft[eventId].status = (cur === status) ? '' : status;
+    renderAttendanceModal();
+  };
+
+  window.toggleAttendanceCommentInput = function(eventId) {
+    attendanceModalState.openComments[eventId] = !attendanceModalState.openComments[eventId];
+    renderAttendanceModal();
+  };
+
+  window.updateAttendanceDraftComment = function(eventId, val) {
+    if (!attendanceModalState.draft[eventId]) {
+      attendanceModalState.draft[eventId] = { status: '', comment: '' };
+    }
+    attendanceModalState.draft[eventId].comment = val;
+  };
+
+  window.saveAttendanceDraft = function() {
+    const name = attendanceModalState.memberName;
+    if (!name) return;
+    const nowIso = new Date().toISOString();
+
+    eventSchedules.forEach(ev => {
+      if (!ev.responses || typeof ev.responses !== 'object') ev.responses = {};
+      const dr = attendanceModalState.draft[ev.id];
+      if (!dr) return;
+      const st = dr.status || '';
+      const cm = (dr.comment || '').trim();
+      if (st) {
+        ev.responses[name] = { status: st, comment: cm, updatedAt: nowIso };
+      } else {
+        delete ev.responses[name];
+      }
+    });
+
+    saveData();
+    renderScheduleScreen();
+    closeAttendanceModal();
+    alert(`${name} さんの出欠を保存しました！`);
+  };
+
+  // --- 参加者フォロー（LINEコピー用テキスト生成） ---
+  window.openFollowUpModal = function() {
+    followUpPeriod = '1week';
+    const today = new Date();
+    const nextWeek = new Date(today.getFullYear(), today.getMonth(), today.getDate() + 7);
+    const sInput = document.getElementById('followUpStartDate');
+    const eInput = document.getElementById('followUpEndDate');
+    if (sInput) sInput.value = dateObjToKey(today);
+    if (eInput) eInput.value = dateObjToKey(nextWeek);
+    renderFollowUpPeriodChips();
+    generateFollowUpText();
+    document.getElementById('followUpModal').style.display = 'flex';
+  };
+
+  window.closeFollowUpModal = function() {
+    document.getElementById('followUpModal').style.display = 'none';
+  };
+
+  function renderFollowUpPeriodChips() {
+    const periods = [
+      { id: '1week', label: '直近1週間分' },
+      { id: '2weeks', label: '直近2週間分' },
+      { id: 'month', label: '今月分' },
+      { id: 'all', label: '今後の予定すべて' },
+      { id: 'custom', label: '期間を指定' }
+    ];
+    const box = document.getElementById('followUpPeriodChips');
+    if (!box) return;
+    box.innerHTML = periods.map(p => `
+      <button type="button" class="chip-btn ${followUpPeriod === p.id ? 'selected' : ''}" onclick="selectFollowUpPeriod('${p.id}')">${p.label}</button>
+    `).join('');
+    const customBox = document.getElementById('followUpCustomRange');
+    if (customBox) customBox.style.display = (followUpPeriod === 'custom') ? 'block' : 'none';
+  }
+
+  window.selectFollowUpPeriod = function(periodId) {
+    followUpPeriod = periodId;
+    renderFollowUpPeriodChips();
+    generateFollowUpText();
+  };
+
+  window.generateFollowUpText = function() {
+    const textarea = document.getElementById('followUpTextarea');
+    if (!textarea) return;
+
+    const today = new Date();
+    today.setHours(0, 0, 0, 0);
+    const todayKey = dateObjToKey(today);
+    let startKey = todayKey;
+    let endKey = '9999-12-31';
+    let headingText = '直近のテニス予定です🎾';
+
+    if (followUpPeriod === '1week') {
+      const endD = new Date(today.getFullYear(), today.getMonth(), today.getDate() + 7);
+      endKey = dateObjToKey(endD);
+      headingText = '直近1週間のテニス予定です🎾';
+    } else if (followUpPeriod === '2weeks') {
+      const endD = new Date(today.getFullYear(), today.getMonth(), today.getDate() + 14);
+      endKey = dateObjToKey(endD);
+      headingText = '直近2週間のテニス予定です🎾';
+    } else if (followUpPeriod === 'month') {
+      const endD = new Date(today.getFullYear(), today.getMonth() + 1, 0);
+      endKey = dateObjToKey(endD);
+      headingText = `${today.getMonth() + 1}月のテニス予定です🎾`;
+    } else if (followUpPeriod === 'all') {
+      headingText = '今後のテニス予定です🎾';
+    } else if (followUpPeriod === 'custom') {
+      startKey = document.getElementById('followUpStartDate')?.value || todayKey;
+      endKey = document.getElementById('followUpEndDate')?.value || '9999-12-31';
+      headingText = 'テニス予定の共有です🎾';
+    }
+
+    const includeNames = document.getElementById('followUpIncludeNames')?.checked !== false;
+    const includeMemo = document.getElementById('followUpIncludeMemo')?.checked !== false;
+
+    const targets = sortEventsAsc(eventSchedules).filter(ev => {
+      const d = String(ev.date || '');
+      return d >= startKey && d <= endKey;
+    });
+
+    if (!targets.length) {
+      textarea.value = '該当期間の開催予定はありません。\n別の期間を選択するか、開催日を登録してください。';
+      return;
+    }
+
+    const lines = ['お疲れ様です！', headingText, ''];
+    targets.forEach(ev => {
+      const dStr = formatDisplayDate(ev.date, false);
+      const tStr = formatTimeLabel(ev);
+      const cStr = formatCourtLabel(ev);
+      const headerParts = [dStr];
+      if (tStr) headerParts.push(tStr);
+      if (cStr && cStr !== '場所未定') headerParts.push(cStr);
+      lines.push(`■ ${headerParts.join(' ')}`);
+
+      if (includeMemo && ev.memo) {
+        lines.push(`メモ：${ev.memo}`);
+      }
+
+      const bd = getEventAttendanceBreakdown(ev);
+      const formatMemberItem = it => it.comment ? `${it.name}(${it.comment})` : it.name;
+
+      if (includeNames) {
+        const okNames = bd.ok.map(formatMemberItem).join('、');
+        const maybeNames = bd.maybe.map(formatMemberItem).join('、');
+        lines.push(`◯ ${bd.ok.length}人${okNames ? '：' + okNames : ''}`);
+        lines.push(`△ ${bd.maybe.length}人${maybeNames ? '：' + maybeNames : ''}`);
+      } else {
+        lines.push(`◯ ${bd.ok.length}人 ／ △ ${bd.maybe.length}人`);
+      }
+      lines.push('');
+    });
+
+    lines.push('追加の参加をお待ちしています！');
+    textarea.value = lines.join('\n');
+  };
+
+  window.copyFollowUpText = function() {
+    const textarea = document.getElementById('followUpTextarea');
+    if (!textarea) return;
+    const text = textarea.value;
+    const btn = document.getElementById('btnCopyFollowUp');
+    const onSuccess = () => {
+      if (btn) {
+        const orig = btn.textContent;
+        btn.textContent = '✅ コピーしました！LINEに貼り付けてください';
+        setTimeout(() => { btn.textContent = orig; }, 2200);
+      } else {
+        alert('コピーしました！LINEに貼り付けてください。');
+      }
+    };
+
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(onSuccess).catch(() => {
+        textarea.select();
+        textarea.setSelectionRange(0, 99999);
+        document.execCommand('copy');
+        onSuccess();
+      });
+    } else {
+      textarea.select();
+      textarea.setSelectionRange(0, 99999);
+      document.execCommand('copy');
+      onSuccess();
+    }
+  };
+
+  // --- 本日の「◯」メンバーを組合せ作成に自動反映 & コート情報引継ぎ ---
+  function getTodayEvents() {
+    const todayKey = getTodayDateKey();
+    return sortEventsAsc(eventSchedules).filter(ev => ev.date === todayKey);
+  }
+
+  function applyEventOkMembersToSlots(ev) {
+    if (!ev) return false;
+    const bd = getEventAttendanceBreakdown(ev);
+    const okNames = bd.ok.map(it => it.name);
+    if (okNames.length === 0) return false;
+
+    const courtSelect = document.getElementById('courtCount');
+    const playerSelect = document.getElementById('playerCount');
+    if (!courtSelect || !playerSelect) return false;
+
+    const targetCourts = okNames.length >= 12 ? '2' : '1';
+    const targetCount = targetCourts === '2'
+      ? Math.min(16, Math.max(8, okNames.length))
+      : Math.min(11, Math.max(4, okNames.length));
+
+    courtSelect.value = targetCourts;
+    playerSelect.innerHTML = '';
+    if (targetCourts === '1') {
+      for (let i = 4; i <= 11; i++) playerSelect.innerHTML += `<option value="${i}">${i}人</option>`;
+    } else {
+      for (let i = 8; i <= 16; i++) playerSelect.innerHTML += `<option value="${i}">${i}人</option>`;
+    }
+    playerSelect.value = String(targetCount);
+
+    const filled = okNames.slice(0, targetCount);
+    while (filled.length < targetCount) filled.push(null);
+    currentSlots = filled;
+    activeTodayEventId = ev.id;
+    return true;
+  }
+
+  function applyTodayAttendanceToSetup(forceReload = false) {
+    if (schedule.length > 0) return;
+    const todayEvents = getTodayEvents();
+    if (!todayEvents.length) {
+      activeTodayEventId = '';
+      return;
+    }
+
+    // 既に手動選択済みのメンバーがある場合は、明示的な再読込以外は上書きしない
+    const hasManualSelection = currentSlots.some(s => s !== null);
+    if (hasManualSelection && !forceReload) {
+      if (!activeTodayEventId) {
+        const preferred = todayEvents.find(ev => getEventAttendanceBreakdown(ev).ok.length > 0) || todayEvents[0];
+        activeTodayEventId = preferred.id;
+      }
+      return;
+    }
+
+    let targetEv = todayEvents.find(ev => ev.id === activeTodayEventId);
+    if (!targetEv || getEventAttendanceBreakdown(targetEv).ok.length === 0) {
+      targetEv = todayEvents.find(ev => getEventAttendanceBreakdown(ev).ok.length > 0) || todayEvents[0];
+    }
+    activeTodayEventId = targetEv.id;
+    applyEventOkMembersToSlots(targetEv);
+  }
+
+  window.selectTodayEventForSetup = function(evId) {
+    const ev = getTodayEvents().find(e => e.id === evId);
+    if (!ev) return;
+    activeTodayEventId = ev.id;
+    applyEventOkMembersToSlots(ev);
+    renderTodayScheduleBanner();
+    renderSlots();
+  };
+
+  window.reloadTodayAttendanceToSetup = function() {
+    applyTodayAttendanceToSetup(true);
+    renderTodayScheduleBanner();
+    renderSlots();
+  };
+
+  function renderTodayScheduleBanner() {
+    const banner = document.getElementById('todayScheduleBanner');
+    if (!banner) return;
+    if (schedule.length > 0) {
+      banner.style.display = 'none';
+      return;
+    }
+    const todayEvents = getTodayEvents();
+    if (!todayEvents.length) {
+      banner.style.display = 'none';
+      return;
+    }
+
+    const activeEv = todayEvents.find(e => e.id === activeTodayEventId) || todayEvents[0];
+    activeTodayEventId = activeEv.id;
+    const bd = getEventAttendanceBreakdown(activeEv);
+    const okCount = bd.ok.length;
+    const label = `${formatTimeLabel(activeEv)} ${formatCourtLabel(activeEv)}`.trim();
+
+    let switcherHtml = '';
+    if (todayEvents.length > 1) {
+      switcherHtml = `
+        <div style="margin-top:6px;">
+          <select onchange="selectTodayEventForSetup(this.value)" style="margin-bottom:0; padding:6px 8px; font-size:12px;">
+            ${todayEvents.map(e => {
+              const cnt = getEventAttendanceBreakdown(e).ok.length;
+              return `<option value="${e.id}" ${e.id === activeEv.id ? 'selected' : ''}>${escapeHtml(formatTimeLabel(e))} ${escapeHtml(formatCourtLabel(e))} (◯${cnt}人)</option>`;
+            }).join('')}
+          </select>
+        </div>
+      `;
+    }
+
+    if (okCount > 0) {
+      const extraNote = okCount > 16 ? `（上限16名まで反映）` : (okCount < 4 ? `（最低4名枠のため空枠あり）` : '');
+      banner.style.display = 'block';
+      banner.innerHTML = `
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:6px;">
+          <div style="flex:1; min-width:0;">
+            📅 <strong>本日の予定（${escapeHtml(label)}）</strong>の「◯」<strong>${okCount}名</strong>を初期入力しました${extraNote}<br>
+            <span style="font-size:11px;">※△は無視しています。タップで自由に修正できます。</span>
+          </div>
+          <button type="button" class="small outline" style="flex-shrink:0; background:#fff;" onclick="reloadTodayAttendanceToSetup()">🔄 ◯を再読込</button>
+        </div>
+        ${switcherHtml}
+      `;
+    } else {
+      banner.style.display = 'block';
+      banner.innerHTML = `
+        <div>📅 本日の予定（${escapeHtml(label)}）は登録されていますが、「◯」の回答がまだ0名です。手動でメンバーを選択してください。</div>
+        ${switcherHtml}
+      `;
+    }
+  }
+
+  function extractCourtMetaFromEvent(ev) {
+    if (!ev) return null;
+    const linked = ev.courtId ? allCourts.find(c => c.id === ev.courtId) : allCourts.find(c => c.name === ev.courtName);
+    const courtName = linked ? linked.name : (ev.courtName || '');
+    const courtSurface = linked ? (linked.surface || '') : (ev.courtSurface || '');
+    const courtId = linked ? linked.id : (ev.courtId || '');
+    const courtNumber = String(ev.courtNumber || '');
+    if (!courtName && !courtSurface) return null;
+    return { courtId, courtName, courtSurface, courtNumber, eventId: ev.id || '' };
+  }
+
+  function getActiveTodayCourtMeta() {
+    const todayEvents = getTodayEvents();
+    if (!todayEvents.length) return null;
+    const ev = todayEvents.find(e => e.id === activeTodayEventId)
+      || todayEvents.find(e => e.courtName || e.courtId)
+      || todayEvents[0];
+    return extractCourtMetaFromEvent(ev);
+  }
+
+  function resolveCourtMetaForHistory(dateKey) {
+    // 1. 組合せ生成時に保持していた本日コート情報（最新のコートマスタで補正）
+    if (activeMatchCourtMeta && (activeMatchCourtMeta.courtName || activeMatchCourtMeta.courtId)) {
+      const linked = activeMatchCourtMeta.courtId
+        ? allCourts.find(c => c.id === activeMatchCourtMeta.courtId)
+        : allCourts.find(c => c.name === activeMatchCourtMeta.courtName);
+      return {
+        courtId: linked ? linked.id : (activeMatchCourtMeta.courtId || ''),
+        courtName: linked ? linked.name : (activeMatchCourtMeta.courtName || ''),
+        courtSurface: linked ? (linked.surface || '') : (activeMatchCourtMeta.courtSurface || ''),
+        courtNumber: activeMatchCourtMeta.courtNumber || ''
+      };
+    }
+    // 2. 保存日（または生成日）のスケジュールから検索
+    const dayEvents = sortEventsAsc(eventSchedules).filter(ev => ev.date === dateKey);
+    const ev = dayEvents.find(e => e.id === activeTodayEventId && (e.courtName || e.courtId))
+      || dayEvents.find(e => e.courtName || e.courtId);
+    if (ev) return extractCourtMetaFromEvent(ev);
+    return null;
+  }
+
   function saveData() { 
-    if(window.fbSave) window.fbSave({allMembers, schedule, showingRounds, currentSlots, historyData, matchDateStr, drawingState, drawingScores, drawingHistory});
+    if(window.fbSave) window.fbSave({
+      allMembers, schedule, showingRounds, currentSlots, historyData, matchDateStr,
+      drawingState, drawingScores, drawingHistory,
+      allCourts, eventSchedules, activeMatchCourtMeta
+    });
   }
   
   function loadData(data) {
@@ -1946,7 +3649,6 @@
     allMembers = data.allMembers || []; 
     schedule = data.schedule || [];
     showingRounds = data.showingRounds || 5; 
-    currentSlots = data.currentSlots || [];
     historyData = data.historyData || {};
     matchDateStr = data.matchDateStr || "";
     drawingState = { ...defaultDrawingState, ...(data.drawingState || {}) };
@@ -1954,15 +3656,31 @@
     drawingState.historyArchived = Boolean(drawingState.historyArchived);
     drawingScores = data.drawingScores || {};
     drawingHistory = Array.isArray(data.drawingHistory) ? data.drawingHistory : [];
+    allCourts = Array.isArray(data.allCourts) ? data.allCourts : [];
+    eventSchedules = Array.isArray(data.eventSchedules) ? data.eventSchedules : [];
+    activeMatchCourtMeta = data.activeMatchCourtMeta || null;
+
+    const isMatchScreen = document.getElementById('screen-match').classList.contains('active');
+    const isSetupScreen = document.getElementById('screen-setup').classList.contains('active');
+    const isScheduleScreen = document.getElementById('screen-schedule').classList.contains('active');
+    const isCourtsScreen = document.getElementById('screen-courts').classList.contains('active');
+
+    const incomingSlots = Array.isArray(data.currentSlots) ? data.currentSlots : [];
+    const incomingSlotsJson = JSON.stringify(incomingSlots);
+    const shouldSyncSlots = !isSetupScreen || schedule.length > 0 || incomingSlotsJson !== lastSyncedSlotsJson;
+    if (shouldSyncSlots) {
+      currentSlots = incomingSlots;
+      lastSyncedSlotsJson = incomingSlotsJson;
+    }
 
     renderMemberList();
+    if (isCourtsScreen) renderCourtList();
+    if (isScheduleScreen) renderScheduleScreen();
     
     if (isDrawingUIVisible) {
       renderDrawingUI();
     }
     
-    const isMatchScreen = document.getElementById('screen-match').classList.contains('active');
-    const isSetupScreen = document.getElementById('screen-setup').classList.contains('active');
     if(schedule.length > 0) {
       if(isMatchScreen) {
         renderMatches();
@@ -1971,9 +3689,12 @@
       }
       if(isSetupScreen) {
         document.getElementById('btnContinueGenerate').style.display = 'block';
+        renderTodayScheduleBanner();
       }
     } else { 
-      initSetup(false);
+      if (shouldSyncSlots) {
+        initSetup(false);
+      }
       if(isMatchScreen) {
         renderMatches();
         document.getElementById('post-reset-nav').style.display = 'block';
@@ -1981,6 +3702,8 @@
       }
       if(isSetupScreen) {
         document.getElementById('btnContinueGenerate').style.display = 'none';
+        renderTodayScheduleBanner();
+        renderSlots();
       }
     }
     
