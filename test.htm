@@ -2,7 +2,7 @@
 <html lang="ja">
 <head>
   <meta charset="utf-8" />
-  <title>🎾TenniMatch v4.9.02 </title>
+  <title>🎾TenniMatch v4.9.03 </title>
   <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no" />
 
   <link rel="manifest" href="manifest.json">
@@ -123,6 +123,30 @@
 
     /* === v4.9.00 スケジュール・出欠・コート管理用CSS === */
     button.success { background: var(--success); color: #fff; }
+    .btn-save-record {
+      flex: 1.8 1 150px;
+      background: linear-gradient(135deg, #34a853, #238c40);
+      color: #fff;
+      font-size: 15px;
+      font-weight: 700;
+      padding: 13px 16px;
+      border-radius: 24px;
+      box-shadow: 0 3px 10px rgba(52, 168, 83, 0.32);
+      line-height: 1.3;
+    }
+    .btn-save-record:active { transform: scale(0.97); box-shadow: 0 1px 4px rgba(52, 168, 83, 0.25); }
+    .btn-discard-record {
+      flex: 0 1 auto;
+      background: #f3f4f6;
+      color: #6b7280;
+      border: 1px solid #d1d5db;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 8px 11px;
+      border-radius: 16px;
+      line-height: 1.3;
+      white-space: nowrap;
+    }
     .surface-badge {
       display: inline-block; font-size: 11px; font-weight: 700; padding: 2px 8px;
       border-radius: 999px; white-space: nowrap; vertical-align: middle; line-height: 1.4;
@@ -472,7 +496,7 @@
 
         navigator.serviceWorker.register('sw.js')
           .then(reg => {
-            console.log('v4.9.02 PWA Registered!');
+            console.log('v4.9.03 PWA Registered!');
             reg.addEventListener('updatefound', () => {
               const installingWorker = reg.installing;
               installingWorker.addEventListener('statechange', () => {
@@ -491,7 +515,7 @@
     window.addEventListener('DOMContentLoaded', () => {
       const headerTitle = document.getElementById('headerTitle');
       if (headerTitle && isTestEnv) {
-        headerTitle.innerHTML = '🎾TenniMatch v4.9.02 <span class="env-badge">試験環境</span>';
+        headerTitle.innerHTML = '🎾TenniMatch v4.9.03 <span class="env-badge">試験環境</span>';
       }
     });
   </script>
@@ -499,7 +523,7 @@
 <body>
 
 <header>
-  <div id="headerTitle">🎾TenniMatch v4.9.02</div>
+  <div id="headerTitle">🎾TenniMatch v4.9.03</div>
   <div id="roomInfo" style="display:none;">
     <span>部屋: <strong id="roomIdDisplay">---</strong></span>
     <button class="small outline" onclick="openShareModal()">🔗URLの共有</button>
@@ -536,8 +560,8 @@
     <h2>メインメニュー</h2>
     <div style="display: flex; flex-direction: column; gap: 12px; margin-top: 20px;">
       <button onclick="goToSetupOrMatch()">✨ 組合せを作る・確認する</button>
-      <button onclick="showScreen('schedule')" class="success">📅 スケジュール登録</button>
       <button onclick="showScreen('stats')" class="secondary">📊 総合実績確認</button>
+      <button onclick="showScreen('schedule')" class="success">📅 スケジュール登録</button>
       <button onclick="showScreen('register')" class="outline">👥 メンバーを登録・編集</button>
       <button onclick="showScreen('courts')" class="outline">🏟️ コートを登録・編集</button>
       <button onclick="logoutRoom()" class="muted small">🚪 ロビーに戻る（退出）</button>
@@ -644,9 +668,9 @@
   <div class="card" style="padding: 15px;">
     <h3 style="margin: 0 0 15px 0; display:flex; align-items:center; gap:8px; color:var(--primary);">📋 試合組合せ＆スコア</h3>
     
-    <div id="match-control-btns" style="display:flex; gap:8px; margin-bottom:15px;">
-      <button onclick="commitHistoryAndReset()" class="danger" style="flex:1.5; font-size:12px;">💾 実績保存＆リセット</button>
-      <button onclick="resetAllMatches()" class="danger-zone" style="flex:1; font-size:12px;">🗑️ 保存せず破棄</button>
+    <div id="match-control-btns" style="display:flex; flex-wrap:wrap; align-items:center; gap:10px; margin-bottom:15px;">
+      <button onclick="commitHistoryAndReset()" class="btn-save-record">💾 実績保存</button>
+      <button onclick="resetAllMatches()" class="btn-discard-record">🗑️ 保存せず破棄</button>
     </div>
 
     <a href="https://room.rakuten.co.jp/mark_lab/1800012623831224" target="_blank" style="display:block; text-align:center; margin-bottom:15px; text-decoration:none;">
