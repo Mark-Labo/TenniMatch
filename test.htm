@@ -2,7 +2,7 @@
 <html lang="ja">
 <head>
   <meta charset="utf-8" />
-  <title>🎾TenniMatch v4.9.00 </title>
+  <title>🎾TenniMatch v4.9.01 </title>
   <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no" />
 
   <link rel="manifest" href="manifest.json">
@@ -147,41 +147,101 @@
     .chip-btn.surface-sel-clay.selected { background: #d97706; border-color: #d97706; color: #fff; }
     .chip-btn.surface-sel-other.selected { background: #5f6368; border-color: #5f6368; color: #fff; }
 
+    /* 月別切り替えタブ */
+    .month-tab-bar {
+      display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px;
+      padding: 6px; background: #f1f4f9; border-radius: 12px; border: 1px solid var(--border);
+    }
+    .month-tab-btn {
+      background: #fff; color: var(--text-main); border: 1.5px solid var(--border);
+      border-radius: 18px; padding: 6px 11px; font-size: 12px; font-weight: 700;
+      cursor: pointer; line-height: 1.25; display: inline-flex; align-items: center; gap: 4px;
+      max-width: 100%; box-sizing: border-box;
+    }
+    .month-tab-btn.active {
+      background: var(--primary); color: #fff; border-color: var(--primary);
+    }
+    .month-tab-badge {
+      font-size: 10px; font-weight: 700; padding: 1px 6px; border-radius: 999px;
+      background: rgba(0,0,0,0.08); color: inherit; white-space: nowrap;
+    }
+    .month-tab-btn.active .month-tab-badge {
+      background: rgba(255,255,255,0.25); color: #fff;
+    }
+    .month-tab-badge.unanswered {
+      background: #fef3c7; color: #b45309;
+    }
+    .month-tab-btn.active .month-tab-badge.unanswered {
+      background: #fde68a; color: #78350f;
+    }
+
+    /* 週末チップの土日色分け */
+    .chip-btn.wk-sat { background: #eff6ff; border-color: #bfdbfe; color: #1d4ed8; }
+    .chip-btn.wk-sun { background: #fef2f2; border-color: #fecaca; color: #b91c1c; }
+    .chip-btn.wk-sat.selected, .chip-btn.wk-sun.selected {
+      background: var(--primary); border-color: var(--primary); color: #fff;
+    }
+
+    /* スケジュール 3行コンパクトカード */
     .event-card {
       background: #fff; border: 1px solid var(--border); border-left: 5px solid var(--primary);
-      border-radius: 14px; padding: 14px; margin-bottom: 12px;
-      box-shadow: 0 1px 6px rgba(0,0,0,0.04); box-sizing: border-box;
+      border-radius: 12px; padding: 9px 10px; margin-bottom: 8px;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.04); box-sizing: border-box;
     }
     .event-card.is-today { border-left-color: var(--success); background: #f8fff9; }
     .event-card.is-past { border-left-color: #9aa0a6; opacity: 0.85; background: #fafafa; }
-    .event-header-row {
-      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start;
-      gap: 8px; cursor: pointer;
+    .event-compact-row {
+      display: flex; align-items: stretch; justify-content: space-between; gap: 8px;
     }
-    .event-date-main {
-      font-size: 16px; font-weight: 700; color: var(--text-main); line-height: 1.35;
+    .event-main-col {
+      flex: 1 1 0; min-width: 0; display: flex; flex-direction: column;
+      justify-content: center; gap: 5px; cursor: pointer;
+    }
+    .event-row-1 {
+      display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 7px;
+      font-size: 15px; font-weight: 700; color: var(--text-main); line-height: 1.3;
       overflow-wrap: anywhere; word-break: normal;
+    }
+    .event-time-main {
+      font-size: 14px; font-weight: 700; color: var(--text-main); white-space: nowrap;
     }
     .dow-sat { color: #1a73e8; }
     .dow-sun { color: #d93025; }
-    .event-meta-line {
-      font-size: 13px; color: var(--text-muted); margin-top: 4px; line-height: 1.45;
-      display: flex; flex-wrap: wrap; align-items: center; gap: 6px;
+    .event-row-2 {
+      font-size: 12.5px; color: var(--text-muted); line-height: 1.35;
+      display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px;
       overflow-wrap: anywhere; word-break: normal;
     }
-    .event-memo-box {
-      margin-top: 6px; font-size: 12px; color: #444; background: #f8f9fa;
-      padding: 6px 10px; border-radius: 8px; line-height: 1.45;
+    .event-memo-inline {
+      font-size: 11.5px; color: #444; background: #f3f4f6;
+      padding: 1px 6px; border-radius: 6px; line-height: 1.35;
       overflow-wrap: anywhere; word-break: normal;
     }
-    .att-summary-row {
-      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
-      gap: 8px; margin-top: 10px; padding-top: 10px; border-top: 1px dashed var(--border);
+    .event-row-3 {
+      display: flex; flex-wrap: wrap; gap: 4px 5px; align-items: center;
     }
-    .att-counts { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+    .event-actions-col {
+      flex: 0 0 auto; display: flex; flex-direction: column; justify-content: space-between;
+      gap: 4px; align-items: stretch;
+    }
+    .ev-act-btn {
+      padding: 4px 8px; border-radius: 8px; font-size: 11px; font-weight: 700;
+      line-height: 1.25; white-space: nowrap; min-width: 58px; box-sizing: border-box;
+      border: 1px solid var(--border); background: #fff; color: var(--text-main);
+    }
+    .ev-act-btn.detail {
+      background: #e8f0fe; border-color: #aecbfa; color: var(--primary);
+    }
+    .ev-act-btn.edit {
+      background: #fff; border-color: var(--primary); color: var(--primary);
+    }
+    .ev-act-btn.del {
+      background: var(--danger-bg); border-color: #f5c2c7; color: var(--danger-text);
+    }
+    .att-counts { display: flex; flex-wrap: wrap; gap: 5px; align-items: center; }
     .att-pill {
-      display: inline-flex; align-items: center; gap: 3px; font-size: 12px; font-weight: 700;
-      padding: 3px 9px; border-radius: 999px; white-space: nowrap;
+      display: inline-flex; align-items: center; gap: 2px; font-size: 11.5px; font-weight: 700;
+      padding: 2px 7px; border-radius: 999px; white-space: nowrap; line-height: 1.3;
     }
     .att-pill.ok { background: #e6f4ea; color: #137333; }
     .att-pill.maybe { background: #fef7e0; color: #b06000; }
@@ -301,17 +361,17 @@
       background: var(--primary); color: #fff; border-color: var(--primary);
     }
 
-    /* 出欠入力行 */
+    /* 出欠入力行（コンパクト） */
     .att-input-row {
       background: #f8f9fa; border: 1px solid var(--border); border-radius: 12px;
-      padding: 12px; margin-bottom: 10px; box-sizing: border-box;
+      padding: 9px 10px; margin-bottom: 8px; box-sizing: border-box;
     }
     .att-choice-group {
-      display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 8px;
+      display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-top: 7px;
     }
     .att-choice-btn {
-      flex: 1 1 64px; min-width: 56px; padding: 10px 8px; border-radius: 12px;
-      font-size: 18px; font-weight: 800; border: 2px solid var(--border);
+      flex: 1 1 60px; min-width: 54px; padding: 7px 6px; border-radius: 10px;
+      font-size: 16px; font-weight: 800; border: 2px solid var(--border);
       background: #fff; color: var(--text-muted); cursor: pointer; line-height: 1.2;
     }
     .att-choice-btn.sel-ok { background: #34a853; border-color: #34a853; color: #fff; }
@@ -386,7 +446,7 @@
 
         navigator.serviceWorker.register('sw.js')
           .then(reg => {
-            console.log('v4.9.00 PWA Registered!');
+            console.log('v4.9.01 PWA Registered!');
             reg.addEventListener('updatefound', () => {
               const installingWorker = reg.installing;
               installingWorker.addEventListener('statechange', () => {
@@ -405,7 +465,7 @@
     window.addEventListener('DOMContentLoaded', () => {
       const headerTitle = document.getElementById('headerTitle');
       if (headerTitle && isTestEnv) {
-        headerTitle.innerHTML = '🎾TenniMatch v4.9.00 <span class="env-badge">試験環境</span>';
+        headerTitle.innerHTML = '🎾TenniMatch v4.9.01 <span class="env-badge">試験環境</span>';
       }
     });
   </script>
@@ -413,7 +473,7 @@
 <body>
 
 <header>
-  <div id="headerTitle">🎾TenniMatch v4.9.00</div>
+  <div id="headerTitle">🎾TenniMatch v4.9.01</div>
   <div id="roomInfo" style="display:none;">
     <span>部屋: <strong id="roomIdDisplay">---</strong></span>
     <button class="small outline" onclick="openShareModal()">🔗URLの共有</button>
@@ -502,11 +562,12 @@
       </div>
     </div>
 
+    <div id="scheduleMonthTabs" class="month-tab-bar" style="display:none;"></div>
     <div id="upcomingEventsArea"></div>
 
-    <div id="pastEventsWrapper" style="margin-top:16px; display:none;">
+    <div id="pastEventsWrapper" style="margin-top:14px; display:none;">
       <button id="btnTogglePastEvents" class="muted small" onclick="togglePastEvents()" style="width:100%;">📁 過去の開催日を見る</button>
-      <div id="pastEventsArea" style="display:none; margin-top:10px;"></div>
+      <div id="pastEventsArea" style="display:none; margin-top:8px;"></div>
     </div>
 
     <button onclick="showScreen('menu')" class="outline" style="width:100%; margin-top:20px;">🔙 メニューに戻る</button>
@@ -756,6 +817,7 @@
     ["8:00", "10:00"], ["10:00", "12:00"], ["7:00", "11:00"], ["9:00", "13:00"], ["13:00", "17:00"]
   ];
   const DOW_LABELS = ["日", "月", "火", "水", "木", "金", "土"];
+  const CAL_DOW_MON_LABELS = ["月", "火", "水", "木", "金", "土", "日"];
 
   let allCourts = [];
   let eventSchedules = [];
@@ -765,6 +827,7 @@
   let editingCourtIdx = -1;
   let editingCourtSurface = "オムニ";
   let expandedEventIds = {};
+  let selectedScheduleMonth = "";
   let showPastEvents = false;
   let lastSyncedSlotsJson = "";
 
@@ -789,6 +852,7 @@
   let attendanceModalState = {
     step: "member",
     memberName: "",
+    selectedMonth: "",
     draft: {},
     openComments: {}
   };
@@ -2593,8 +2657,25 @@
     saveData();
   };
 
-  // --- スケジュール一覧画面 ---
+  // --- スケジュール一覧画面（月別タブ＋3行コンパクトカード） ---
+  function formatMonthTabLabel(ym, allYms) {
+    const parts = String(ym || '').split('-').map(Number);
+    if (parts.length !== 2 || isNaN(parts[0]) || isNaN(parts[1])) return ym;
+    const years = new Set(allYms.map(x => String(x).split('-')[0]));
+    const curYear = new Date().getFullYear();
+    if (years.size > 1 && parts[0] !== curYear) {
+      return `${String(parts[0]).slice(-2)}年${parts[1]}月`;
+    }
+    return `${parts[1]}月`;
+  }
+
+  window.selectScheduleMonth = function(ym) {
+    selectedScheduleMonth = ym;
+    renderScheduleScreen();
+  };
+
   window.renderScheduleScreen = function() {
+    const tabsEl = document.getElementById('scheduleMonthTabs');
     const upArea = document.getElementById('upcomingEventsArea');
     const pastWrapper = document.getElementById('pastEventsWrapper');
     const pastArea = document.getElementById('pastEventsArea');
@@ -2607,13 +2688,58 @@
     const past = sorted.filter(ev => String(ev.date || '') < todayKey).reverse();
 
     if (!upcoming.length) {
+      if (tabsEl) tabsEl.style.display = 'none';
       upArea.innerHTML = `
-        <div style="text-align:center; padding:22px 14px; background:#f8f9fa; border:1px dashed var(--border); border-radius:12px; color:var(--text-muted); font-size:13px; line-height:1.6;">
+        <div style="text-align:center; padding:20px 14px; background:#f8f9fa; border:1px dashed var(--border); border-radius:12px; color:var(--text-muted); font-size:13px; line-height:1.6;">
           今後の開催予定はまだ登録されていません。<br>
           上の「<strong>➕ 開催日を登録</strong>」から日程を追加してください。
         </div>`;
     } else {
-      upArea.innerHTML = upcoming.map(ev => renderEventCardHtml(ev, todayKey)).join('');
+      // 今後の予定がある月一覧（昇順）
+      const monthCounts = {};
+      upcoming.forEach(ev => {
+        const ym = String(ev.date || '').slice(0, 7);
+        if (ym) monthCounts[ym] = (monthCounts[ym] || 0) + 1;
+      });
+      const monthList = Object.keys(monthCounts).sort();
+
+      if (!selectedScheduleMonth || (selectedScheduleMonth !== 'all' && !monthCounts[selectedScheduleMonth])) {
+        selectedScheduleMonth = monthList[0] || 'all';
+      }
+
+      if (tabsEl) {
+        tabsEl.style.display = 'flex';
+        const monthButtonsHtml = monthList.map(ym => {
+          const label = formatMonthTabLabel(ym, monthList);
+          const isAct = selectedScheduleMonth === ym;
+          return `<button type="button" class="month-tab-btn ${isAct ? 'active' : ''}" onclick="selectScheduleMonth('${ym}')">${escapeHtml(label)}<span class="month-tab-badge">${monthCounts[ym]}</span></button>`;
+        }).join('');
+        const allBtnHtml = monthList.length > 1
+          ? `<button type="button" class="month-tab-btn ${selectedScheduleMonth === 'all' ? 'active' : ''}" onclick="selectScheduleMonth('all')">全月<span class="month-tab-badge">${upcoming.length}</span></button>`
+          : '';
+        tabsEl.innerHTML = monthButtonsHtml + allBtnHtml;
+      }
+
+      const displayEvents = selectedScheduleMonth === 'all'
+        ? upcoming
+        : upcoming.filter(ev => String(ev.date || '').slice(0, 7) === selectedScheduleMonth);
+
+      if (selectedScheduleMonth === 'all' && monthList.length > 1) {
+        let html = '';
+        let prevYm = '';
+        displayEvents.forEach(ev => {
+          const ym = String(ev.date || '').slice(0, 7);
+          if (ym !== prevYm) {
+            const [yy, mm] = ym.split('-').map(Number);
+            html += `<div style="font-size:12px; font-weight:700; color:var(--primary); margin:10px 0 6px 2px; padding-bottom:3px; border-bottom:1.5px solid #dbeafe;">📅 ${yy}年${mm}月 (${monthCounts[ym]}件)</div>`;
+            prevYm = ym;
+          }
+          html += renderEventCardHtml(ev, todayKey);
+        });
+        upArea.innerHTML = html;
+      } else {
+        upArea.innerHTML = displayEvents.map(ev => renderEventCardHtml(ev, todayKey)).join('');
+      }
     }
 
     if (past.length > 0 && pastWrapper && pastArea && pastBtn) {
@@ -2623,7 +2749,18 @@
         : `📁 過去の開催日を見る (${past.length}件)`;
       pastArea.style.display = showPastEvents ? 'block' : 'none';
       if (showPastEvents) {
-        pastArea.innerHTML = past.map(ev => renderEventCardHtml(ev, todayKey)).join('');
+        let pastHtml = '';
+        let prevPastYm = '';
+        past.forEach(ev => {
+          const ym = String(ev.date || '').slice(0, 7);
+          if (ym !== prevPastYm) {
+            const [yy, mm] = ym.split('-').map(Number);
+            pastHtml += `<div style="font-size:11.5px; font-weight:700; color:var(--text-muted); margin:8px 0 5px 2px;">${yy}年${mm}月</div>`;
+            prevPastYm = ym;
+          }
+          pastHtml += renderEventCardHtml(ev, todayKey);
+        });
+        pastArea.innerHTML = pastHtml;
       }
     } else if (pastWrapper) {
       pastWrapper.style.display = 'none';
@@ -2651,31 +2788,29 @@
 
     return `
       <div class="event-card ${isToday ? 'is-today' : ''} ${isPast ? 'is-past' : ''}">
-        <div class="event-header-row" onclick="toggleEventDetail('${ev.id}')">
-          <div style="flex:1; min-width:0;">
-            <div class="event-date-main">
+        <div class="event-compact-row">
+          <div class="event-main-col" onclick="toggleEventDetail('${ev.id}')">
+            <div class="event-row-1">
               <span class="${dowCls}">${escapeHtml(dateLabel)}</span>
-              ${isToday ? '<span style="font-size:11px; background:#34a853; color:#fff; padding:2px 7px; border-radius:999px; margin-left:6px; vertical-align:middle;">本日</span>' : ''}
+              ${isToday ? '<span style="font-size:10px; background:#34a853; color:#fff; padding:1px 6px; border-radius:999px; vertical-align:middle;">本日</span>' : ''}
+              ${timeLabel ? `<span class="event-time-main">${escapeHtml(timeLabel)}</span>` : ''}
             </div>
-            <div class="event-meta-line">
-              ${timeLabel ? `<span>⏰ ${escapeHtml(timeLabel)}</span>` : ''}
+            <div class="event-row-2">
               <span>🏟️ ${escapeHtml(courtLabel)}</span>
               ${surfaceHtml}
+              ${ev.memo ? `<span class="event-memo-inline">📝 ${escapeHtml(ev.memo)}</span>` : ''}
+            </div>
+            <div class="event-row-3">
+              <span class="att-pill ok">◯ ${bd.ok.length}</span>
+              <span class="att-pill maybe">△ ${bd.maybe.length}</span>
+              <span class="att-pill ng">× ${bd.ng.length}</span>
+              ${bd.unanswered.length > 0 ? `<span class="att-pill none">未 ${bd.unanswered.length}</span>` : ''}
             </div>
           </div>
-          <div style="font-size:12px; color:var(--primary); font-weight:700; flex-shrink:0;">${isExpanded ? '▲ 閉じる' : '▼ 詳細'}</div>
-        </div>
-        ${ev.memo ? `<div class="event-memo-box">📝 ${escapeHtml(ev.memo)}</div>` : ''}
-        <div class="att-summary-row">
-          <div class="att-counts" onclick="toggleEventDetail('${ev.id}')" style="cursor:pointer;">
-            <span class="att-pill ok">◯ ${bd.ok.length}</span>
-            <span class="att-pill maybe">△ ${bd.maybe.length}</span>
-            <span class="att-pill ng">× ${bd.ng.length}</span>
-            ${bd.unanswered.length > 0 ? `<span class="att-pill none">未 ${bd.unanswered.length}</span>` : ''}
-          </div>
-          <div style="display:flex; gap:5px; flex-shrink:0;">
-            <button class="small outline" onclick="openEventWizard('${ev.id}')">✏️ 編集</button>
-            <button class="small danger-zone" onclick="deleteEventSchedule('${ev.id}')">🗑 削除</button>
+          <div class="event-actions-col">
+            <button type="button" class="ev-act-btn detail" onclick="toggleEventDetail('${ev.id}')">${isExpanded ? '▲ 閉' : '▼ 詳細'}</button>
+            <button type="button" class="ev-act-btn edit" onclick="openEventWizard('${ev.id}')">✏️編集</button>
+            <button type="button" class="ev-act-btn del" onclick="deleteEventSchedule('${ev.id}')">🗑削除</button>
           </div>
         </div>
         ${isExpanded ? `
@@ -2726,31 +2861,103 @@
   };
 
   // --- 開催日登録・編集 4ステップウィザード ---
-  function getNextWeekendDates() {
-    const today = new Date();
-    today.setHours(0, 0, 0, 0);
-    const dow = today.getDay();
-    const diffSat = (6 - dow + 7) % 7;
-    const diffSun = (7 - dow) % 7;
+  function getMonthUnregisteredWeekends(year, month, excludeEventId = null, maxCount = 4) {
+    const now = new Date();
+    const todayKey = getTodayDateKey();
+    const isCurrentMonth = (year === now.getFullYear() && month === now.getMonth());
+    const daysInMonth = new Date(year, month + 1, 0).getDate();
+    const registeredDates = new Set(
+      eventSchedules
+        .filter(e => !excludeEventId || e.id !== excludeEventId)
+        .map(e => e.date)
+    );
 
-    const addDays = (base, days) => {
-      const nd = new Date(base.getFullYear(), base.getMonth(), base.getDate() + days);
-      return dateObjToKey(nd);
+    const results = [];
+    for (let day = 1; day <= daysInMonth; day++) {
+      const d = new Date(year, month, day);
+      const dow = d.getDay();
+      if (dow !== 6 && dow !== 0) continue;
+      const key = dateObjToKey(d);
+      if (isCurrentMonth && key < todayKey) continue;
+      if (registeredDates.has(key)) continue;
+      results.push({ key, dow });
+      if (results.length >= maxCount) break;
+    }
+    return results;
+  }
+
+  function getLastEventDefaultsStorageKey() {
+    return `${storagePrefix}lastEventDefaults_${roomId || 'default'}`;
+  }
+
+  function saveLastEventDefaults(info) {
+    try {
+      localStorage.setItem(getLastEventDefaultsStorageKey(), JSON.stringify({
+        startTime: info.startTime || '7:00',
+        endTime: info.endTime || '9:00',
+        courtId: info.courtId || '',
+        courtName: info.courtName || '',
+        courtSurface: info.courtSurface || ''
+      }));
+    } catch (e) {}
+  }
+
+  function resolveCourtFromDefaults(raw) {
+    const out = {
+      startTime: (raw && raw.startTime) ? raw.startTime : '7:00',
+      endTime: (raw && raw.endTime) ? raw.endTime : '9:00',
+      courtId: '',
+      courtName: '',
+      courtSurface: ''
     };
+    if (!raw) return out;
+    const rawId = raw.courtId || '';
+    const rawName = (raw.courtName || '').trim();
+    const matched = rawId
+      ? allCourts.find(c => c.id === rawId)
+      : (rawName ? allCourts.find(c => c.name === rawName) : null);
+    if (matched) {
+      out.courtId = matched.id;
+      out.courtName = matched.name;
+      out.courtSurface = matched.surface || 'その他';
+    } else if (rawName) {
+      out.courtName = rawName;
+      out.courtSurface = raw.courtSurface || '';
+    }
+    return out;
+  }
 
-    const thisSat = addDays(today, diffSat);
-    const thisSun = addDays(today, diffSun === 0 ? 0 : diffSun);
-    const nextSat = addDays(today, diffSat + 7);
-    const nextSun = addDays(today, (diffSun === 0 ? 0 : diffSun) + 7);
+  function getDefaultEventTimeAndCourt() {
+    // 1. ローカルに保存された前回登録内容
+    try {
+      const saved = localStorage.getItem(getLastEventDefaultsStorageKey());
+      if (saved) {
+        const parsed = JSON.parse(saved);
+        if (parsed && (parsed.startTime || parsed.courtName || parsed.courtId)) {
+          return resolveCourtFromDefaults(parsed);
+        }
+      }
+    } catch (e) {}
 
-    const raw = [
-      { label: '今週土', key: thisSat },
-      { label: '今週日', key: thisSun },
-      { label: '来週土', key: nextSat },
-      { label: '来週日', key: nextSun }
-    ];
-    raw.sort((a, b) => a.key.localeCompare(b.key));
-    return raw;
+    // 2. 既存の開催日のうち、最も新しく登録された（または直近の）予定から取得
+    if (eventSchedules.length > 0) {
+      const sortedLatest = [...eventSchedules].sort((a, b) => {
+        const ca = String(a.createdAt || '');
+        const cb = String(b.createdAt || '');
+        if (ca && cb && ca !== cb) return cb.localeCompare(ca);
+        return String(b.date || '').localeCompare(String(a.date || ''));
+      });
+      return resolveCourtFromDefaults(sortedLatest[0]);
+    }
+
+    // 3. 初回デフォルト
+    return {
+      startTime: '7:00',
+      endTime: '9:00',
+      courtId: '',
+      courtName: '',
+      courtSurface: ''
+    };
   }
 
   window.openEventWizard = function(editId = null) {
@@ -2776,21 +2983,49 @@
       };
       document.getElementById('eventWizardTitle').textContent = '✏️ 開催日を編集';
     } else {
-      const weekends = getNextWeekendDates();
-      const defaultDate = weekends[0] ? weekends[0].key : getTodayDateKey();
-      const d = formatDateKeyToDate(defaultDate) || now;
+      // 現在スケジュール画面で開いている月があればその月を初期表示
+      let initYear = now.getFullYear();
+      let initMonth = now.getMonth();
+      if (selectedScheduleMonth && selectedScheduleMonth !== 'all') {
+        const ymParts = selectedScheduleMonth.split('-').map(Number);
+        if (ymParts.length === 2 && !isNaN(ymParts[0]) && !isNaN(ymParts[1])) {
+          const tabDate = new Date(ymParts[0], ymParts[1] - 1, 1);
+          const curMonthStart = new Date(now.getFullYear(), now.getMonth(), 1);
+          if (tabDate >= curMonthStart) {
+            initYear = ymParts[0];
+            initMonth = ymParts[1] - 1;
+          }
+        }
+      }
+
+      let weekends = getMonthUnregisteredWeekends(initYear, initMonth, null, 4);
+      let defaultDate = weekends[0] ? weekends[0].key : '';
+      if (!defaultDate) {
+        // 表示月の週末が全部登録済みなら翌月の未登録週末を候補に
+        const nextM = new Date(initYear, initMonth + 1, 1);
+        const nextWeekends = getMonthUnregisteredWeekends(nextM.getFullYear(), nextM.getMonth(), null, 4);
+        if (nextWeekends[0]) {
+          initYear = nextM.getFullYear();
+          initMonth = nextM.getMonth();
+          defaultDate = nextWeekends[0].key;
+        } else {
+          defaultDate = getTodayDateKey();
+        }
+      }
+
+      const defaults = getDefaultEventTimeAndCourt();
       eventWizardState = {
         mode: 'create',
         editEventId: null,
         step: 1,
-        calYear: d.getFullYear(),
-        calMonth: d.getMonth(),
+        calYear: initYear,
+        calMonth: initMonth,
         date: defaultDate,
-        startTime: '7:00',
-        endTime: '9:00',
-        courtId: '',
-        courtName: '',
-        courtSurface: '',
+        startTime: defaults.startTime,
+        endTime: defaults.endTime,
+        courtId: defaults.courtId,
+        courtName: defaults.courtName,
+        courtSurface: defaults.courtSurface,
         courtNumber: '',
         memo: ''
       };
@@ -2850,15 +3085,16 @@
     const body = document.getElementById('eventWizardBody');
     if (st.step === 1) {
       const y = st.calYear, m = st.calMonth;
-      const firstDay = new Date(y, m, 1).getDay();
+      // 月曜始まり（月=0, 火=1, ..., 土=5, 日=6）
+      const firstDayMon = (new Date(y, m, 1).getDay() + 6) % 7;
       const daysInMonth = new Date(y, m + 1, 0).getDate();
       const todayKey = getTodayDateKey();
       const registeredDates = new Set(eventSchedules.map(e => e.date));
 
-      let cellsHtml = DOW_LABELS.map((l, idx) =>
-        `<div class="cal-dow ${idx === 0 ? 'dow-sun' : idx === 6 ? 'dow-sat' : ''}">${l}</div>`
+      let cellsHtml = CAL_DOW_MON_LABELS.map((l, idx) =>
+        `<div class="cal-dow ${idx === 5 ? 'dow-sat' : idx === 6 ? 'dow-sun' : ''}">${l}</div>`
       ).join('');
-      for (let i = 0; i < firstDay; i++) {
+      for (let i = 0; i < firstDayMon; i++) {
         cellsHtml += `<div class="cal-cell empty"></div>`;
       }
       for (let day = 1; day <= daysInMonth; day++) {
@@ -2873,13 +3109,17 @@
         cellsHtml += `<button type="button" class="${clsList.join(' ')}" onclick="selectWizardDate('${key}')"><span>${day}</span>${hasEv ? '<span class="cal-dot"></span>' : ''}</button>`;
       }
 
-      const weekends = getNextWeekendDates();
-      const quickHtml = weekends.map(w => `
-        <button type="button" class="chip-btn ${st.date === w.key ? 'selected' : ''}" onclick="selectWizardQuickDate('${w.key}')">${w.label} ${formatDisplayDate(w.key)}</button>
-      `).join('');
+      const excludeId = st.mode === 'edit' ? st.editEventId : null;
+      const weekends = getMonthUnregisteredWeekends(y, m, excludeId, 4);
+      const quickHtml = weekends.length > 0
+        ? weekends.map(w => {
+            const wkCls = w.dow === 6 ? 'wk-sat' : 'wk-sun';
+            return `<button type="button" class="chip-btn ${wkCls} ${st.date === w.key ? 'selected' : ''}" onclick="selectWizardQuickDate('${w.key}')">${formatDisplayDate(w.key)}</button>`;
+          }).join('')
+        : `<div style="font-size:12px; color:var(--text-muted); padding:4px 2px;">${m + 1}月の週末はすべて登録済みです（カレンダーから選択可）</div>`;
 
       body.innerHTML = `
-        <div style="font-size:12px; font-weight:700; color:var(--text-muted); margin-bottom:6px;">週末ワンタップ選択:</div>
+        <div style="font-size:12px; font-weight:700; color:var(--text-muted); margin-bottom:6px;">${m + 1}月の週末ワンタップ選択（未登録）:</div>
         <div class="chip-group" style="margin-bottom:12px;">${quickHtml}</div>
         <div class="cal-header">
           <button type="button" class="small outline" onclick="changeWizardMonth(-1)">◀ 前月</button>
@@ -3077,15 +3317,20 @@
       ? allCourts.find(c => c.id === st.courtId)
       : allCourts.find(c => c.name === cleanCourtName);
 
+    const resolvedCourtId = matchedCourt ? matchedCourt.id : '';
+    const resolvedSurface = matchedCourt ? (matchedCourt.surface || '') : '';
+    const resolvedStart = st.startTime || '7:00';
+    const resolvedEnd = st.endTime || '9:00';
+
     if (st.mode === 'edit' && st.editEventId) {
       const target = eventSchedules.find(e => e.id === st.editEventId);
       if (target) {
         target.date = st.date;
-        target.startTime = st.startTime || '7:00';
-        target.endTime = st.endTime || '9:00';
-        target.courtId = matchedCourt ? matchedCourt.id : '';
+        target.startTime = resolvedStart;
+        target.endTime = resolvedEnd;
+        target.courtId = resolvedCourtId;
         target.courtName = cleanCourtName;
-        target.courtSurface = matchedCourt ? (matchedCourt.surface || '') : '';
+        target.courtSurface = resolvedSurface;
         target.courtNumber = String(st.courtNumber || '');
         target.memo = (st.memo || '').trim();
       }
@@ -3093,11 +3338,11 @@
       eventSchedules.push({
         id: 'ev_' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6),
         date: st.date,
-        startTime: st.startTime || '7:00',
-        endTime: st.endTime || '9:00',
-        courtId: matchedCourt ? matchedCourt.id : '',
+        startTime: resolvedStart,
+        endTime: resolvedEnd,
+        courtId: resolvedCourtId,
         courtName: cleanCourtName,
-        courtSurface: matchedCourt ? (matchedCourt.surface || '') : '',
+        courtSurface: resolvedSurface,
         courtNumber: String(st.courtNumber || ''),
         memo: (st.memo || '').trim(),
         responses: {},
@@ -3105,20 +3350,51 @@
       });
     }
 
+    // 次回登録時の初期値として時間・コートを記憶
+    saveLastEventDefaults({
+      startTime: resolvedStart,
+      endTime: resolvedEnd,
+      courtId: resolvedCourtId,
+      courtName: cleanCourtName,
+      courtSurface: resolvedSurface
+    });
+
+    // 登録した月をスケジュール一覧でも表示対象に合わせる
+    const savedYm = String(st.date || '').slice(0, 7);
+    if (savedYm && st.date >= getTodayDateKey() && selectedScheduleMonth !== 'all') {
+      selectedScheduleMonth = savedYm;
+    }
+
     eventSchedules = sortEventsAsc(eventSchedules);
     saveData();
     renderScheduleScreen();
 
     if (continueAdding) {
-      // 連続登録モード：日付選択へ戻し、前回の時間・コートは引き継ぐ（メモと番号はクリア）
+      // 連続登録モード：表示月の未登録週末の次を自動選択（同月になければ翌月へ）
       const prevDate = formatDateKeyToDate(st.date) || new Date();
-      const nextDay = new Date(prevDate.getFullYear(), prevDate.getMonth(), prevDate.getDate() + 1);
+      let nextYear = prevDate.getFullYear();
+      let nextMonth = prevDate.getMonth();
+      let nextWeekends = getMonthUnregisteredWeekends(nextYear, nextMonth, null, 4);
+      let nextDateKey = nextWeekends[0] ? nextWeekends[0].key : '';
+      if (!nextDateKey) {
+        const nextM = new Date(nextYear, nextMonth + 1, 1);
+        nextYear = nextM.getFullYear();
+        nextMonth = nextM.getMonth();
+        const nmWeekends = getMonthUnregisteredWeekends(nextYear, nextMonth, null, 4);
+        nextDateKey = nmWeekends[0] ? nmWeekends[0].key : dateObjToKey(nextM);
+      }
+
       eventWizardState.mode = 'create';
       eventWizardState.editEventId = null;
       eventWizardState.step = 1;
-      eventWizardState.date = dateObjToKey(nextDay);
-      eventWizardState.calYear = nextDay.getFullYear();
-      eventWizardState.calMonth = nextDay.getMonth();
+      eventWizardState.date = nextDateKey;
+      eventWizardState.calYear = nextYear;
+      eventWizardState.calMonth = nextMonth;
+      eventWizardState.startTime = resolvedStart;
+      eventWizardState.endTime = resolvedEnd;
+      eventWizardState.courtId = resolvedCourtId;
+      eventWizardState.courtName = cleanCourtName;
+      eventWizardState.courtSurface = resolvedSurface;
       eventWizardState.courtNumber = '';
       eventWizardState.memo = '';
       alert('登録しました！続けて次の日程を選んでください🎾');
@@ -3128,11 +3404,12 @@
     }
   };
 
-  // --- 出欠入力モーダル（ログイン不要） ---
+  // --- 出欠入力モーダル（ログイン不要・月別タブ対応） ---
   window.openAttendanceModal = function() {
     attendanceModalState = {
       step: 'member',
       memberName: '',
+      selectedMonth: '',
       draft: {},
       openComments: {}
     };
@@ -3142,6 +3419,13 @@
 
   window.closeAttendanceModal = function() {
     document.getElementById('attendanceModal').style.display = 'none';
+  };
+
+  window.selectAttendanceMonth = function(ym) {
+    attendanceModalState.selectedMonth = ym;
+    renderAttendanceModal();
+    const card = document.querySelector('#attendanceModal .tm-modal-card');
+    if (card) card.scrollTop = 0;
   };
 
   function renderAttendanceModal() {
@@ -3194,22 +3478,65 @@
         return;
       }
 
-      const rowsHtml = upcoming.map(ev => {
+      // 月別の件数と未回答件数を集計
+      const monthStats = {};
+      upcoming.forEach(ev => {
+        const ym = String(ev.date || '').slice(0, 7);
+        if (!ym) return;
+        if (!monthStats[ym]) monthStats[ym] = { total: 0, unanswered: 0 };
+        monthStats[ym].total++;
+        const dr = attendanceModalState.draft[ev.id];
+        if (!dr || !dr.status) monthStats[ym].unanswered++;
+      });
+      const monthList = Object.keys(monthStats).sort();
+
+      if (!attendanceModalState.selectedMonth || (attendanceModalState.selectedMonth !== 'all' && !monthStats[attendanceModalState.selectedMonth])) {
+        if (selectedScheduleMonth && monthStats[selectedScheduleMonth]) {
+          attendanceModalState.selectedMonth = selectedScheduleMonth;
+        } else {
+          attendanceModalState.selectedMonth = monthList[0] || 'all';
+        }
+      }
+
+      const monthTabsHtml = monthList.length > 0 ? `
+        <div class="month-tab-bar" style="margin-bottom:10px;">
+          ${monthList.map(ym => {
+            const label = formatMonthTabLabel(ym, monthList);
+            const stInfo = monthStats[ym];
+            const isAct = attendanceModalState.selectedMonth === ym;
+            const badgeHtml = stInfo.unanswered > 0
+              ? `<span class="month-tab-badge unanswered">未${stInfo.unanswered}</span>`
+              : `<span class="month-tab-badge">✓</span>`;
+            return `<button type="button" class="month-tab-btn ${isAct ? 'active' : ''}" onclick="selectAttendanceMonth('${ym}')">${escapeHtml(label)}${badgeHtml}</button>`;
+          }).join('')}
+          ${monthList.length > 1 ? `<button type="button" class="month-tab-btn ${attendanceModalState.selectedMonth === 'all' ? 'active' : ''}" onclick="selectAttendanceMonth('all')">全月<span class="month-tab-badge">${upcoming.length}</span></button>` : ''}
+        </div>
+      ` : '';
+
+      const targetEvents = attendanceModalState.selectedMonth === 'all'
+        ? upcoming
+        : upcoming.filter(ev => String(ev.date || '').slice(0, 7) === attendanceModalState.selectedMonth);
+
+      const rowsHtml = targetEvents.map(ev => {
         const dr = attendanceModalState.draft[ev.id] || { status: '', comment: '' };
         const st = dr.status || '';
         const commentOpen = Boolean(attendanceModalState.openComments[ev.id] || dr.comment);
         const dowCls = getDowClass(ev.date);
+        const timeLabel = formatTimeLabel(ev);
         return `
           <div class="att-input-row">
-            <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:flex-start; gap:6px;">
+            <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:6px;">
               <div style="flex:1; min-width:0;">
-                <div style="font-weight:700; font-size:15px; line-height:1.35;" class="${dowCls}">${escapeHtml(formatDisplayDate(ev.date))}</div>
-                <div style="font-size:12px; color:var(--text-muted); margin-top:2px; overflow-wrap:anywhere; line-height:1.4;">
-                  ${formatTimeLabel(ev) ? '⏰ ' + escapeHtml(formatTimeLabel(ev)) + '　' : ''}🏟️ ${escapeHtml(formatCourtLabel(ev))}
+                <div style="display:flex; flex-wrap:wrap; align-items:baseline; gap:4px 7px; font-weight:700; font-size:14.5px; line-height:1.3;">
+                  <span class="${dowCls}">${escapeHtml(formatDisplayDate(ev.date))}</span>
+                  ${timeLabel ? `<span style="font-size:13.5px; color:var(--text-main);">${escapeHtml(timeLabel)}</span>` : ''}
                 </div>
-                ${ev.memo ? `<div style="font-size:11px; color:#555; margin-top:2px; overflow-wrap:anywhere;">📝 ${escapeHtml(ev.memo)}</div>` : ''}
+                <div style="font-size:12px; color:var(--text-muted); margin-top:2px; display:flex; flex-wrap:wrap; align-items:center; gap:4px 6px; overflow-wrap:anywhere; line-height:1.35;">
+                  <span>🏟️ ${escapeHtml(formatCourtLabel(ev))}</span>
+                  ${ev.memo ? `<span class="event-memo-inline">📝 ${escapeHtml(ev.memo)}</span>` : ''}
+                </div>
               </div>
-              <button type="button" class="small muted" style="padding:4px 8px; font-size:11px; flex-shrink:0;" onclick="toggleAttendanceCommentInput('${ev.id}')">💬 メモ</button>
+              <button type="button" class="small muted" style="padding:3px 7px; font-size:11px; flex-shrink:0;" onclick="toggleAttendanceCommentInput('${ev.id}')">💬メモ</button>
             </div>
             <div class="att-choice-group">
               <button type="button" class="att-choice-btn ${st === '○' ? 'sel-ok' : ''}" onclick="setAttendanceDraftStatus('${ev.id}','○')">◯</button>
@@ -3219,19 +3546,25 @@
             ${commentOpen ? `
               <input type="text" value="${escapeHtml(dr.comment || '')}" placeholder="例: 8時から参加、途中抜け など（任意）"
                 oninput="updateAttendanceDraftComment('${ev.id}', this.value)"
-                style="margin-top:8px; margin-bottom:0; padding:9px 10px; font-size:13px;">
+                style="margin-top:7px; margin-bottom:0; padding:8px 10px; font-size:13px;">
             ` : ''}
           </div>
         `;
       }).join('');
 
+      const multiMonthHint = monthList.length > 1
+        ? `<div style="font-size:11px; color:var(--text-muted); text-align:center; margin-bottom:6px;">※他の月に切り替えて入力した内容もまとめて一括保存されます</div>`
+        : '';
+
       bodyEl.innerHTML = `
-        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:10px; font-size:12px; color:var(--text-muted);">
-          <span>各日程の ◯ / △ / × をタップ（再タップで解除）</span>
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:8px; font-size:11.5px; color:var(--text-muted);">
+          <span>◯ / △ / × をタップ（再タップで解除）</span>
           <button type="button" class="small outline" style="flex-shrink:0;" onclick="backToAttendanceMemberSelect()">名前を変更</button>
         </div>
+        ${monthTabsHtml}
         ${rowsHtml}
-        <div style="display:flex; flex-direction:column; gap:8px; margin-top:14px;">
+        <div style="display:flex; flex-direction:column; gap:8px; margin-top:12px;">
+          ${multiMonthHint}
           <button type="button" class="success" style="width:100%;" onclick="saveAttendanceDraft()">💾 出欠を保存する</button>
           <button type="button" class="outline" style="width:100%;" onclick="closeAttendanceModal()">キャンセル</button>
         </div>
@@ -3257,6 +3590,7 @@
     attendanceModalState = {
       step: 'input',
       memberName: name,
+      selectedMonth: (selectedScheduleMonth && selectedScheduleMonth !== 'all') ? selectedScheduleMonth : '',
       draft: draft,
       openComments: openComments
     };
