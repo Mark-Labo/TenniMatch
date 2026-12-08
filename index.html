@@ -2,7 +2,7 @@
 <html lang="ja">
 <head>
   <meta charset="utf-8" />
-  <title>🎾TenniMatch v4.9.03 </title>
+  <title>🎾TenniMatch v4.9.04 </title>
   <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no" />
 
   <link rel="manifest" href="manifest.json">
@@ -442,6 +442,72 @@
       padding: 10px 12px; margin-bottom: 14px; font-size: 12px; color: #137333;
       line-height: 1.45; overflow-wrap: anywhere; word-break: normal;
     }
+    .select-disabled {
+      background: #e9ecef !important;
+      color: #9aa0a6 !important;
+      border-color: #d1d5db !important;
+      cursor: not-allowed !important;
+      opacity: 0.72;
+    }
+    .setup-header-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .setup-header-row h3 {
+      margin: 0;
+    }
+    .btn-reset-slots {
+      background: #f3f4f6;
+      color: #4b5563;
+      border: 1px solid #d1d5db;
+      border-radius: 14px;
+      padding: 6px 11px;
+      font-size: 11.5px;
+      font-weight: 700;
+      line-height: 1.25;
+      white-space: nowrap;
+    }
+    .btn-reset-slots:active {
+      background: #e5e7eb;
+    }
+    .stats-filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .stats-filter-row select {
+      width: auto;
+      flex: 1 1 125px;
+      max-width: 210px;
+      padding: 6px 8px;
+      font-size: 12px;
+      margin-bottom: 0;
+    }
+    .affinity-note {
+      font-size: 11px;
+      color: var(--text-muted);
+      background: #fff;
+      border: 1px solid #e5e7eb;
+      border-radius: 8px;
+      padding: 7px 9px;
+      margin-bottom: 10px;
+      line-height: 1.45;
+    }
+    .affinity-sub {
+      display: block;
+      font-size: 10px;
+      color: var(--text-muted);
+      line-height: 1.25;
+      margin-top: 2px;
+      white-space: nowrap;
+    }
 
   </style>
   <script>
@@ -496,7 +562,7 @@
 
         navigator.serviceWorker.register('sw.js')
           .then(reg => {
-            console.log('v4.9.03 PWA Registered!');
+            console.log('v4.9.04 PWA Registered!');
             reg.addEventListener('updatefound', () => {
               const installingWorker = reg.installing;
               installingWorker.addEventListener('statechange', () => {
@@ -515,7 +581,7 @@
     window.addEventListener('DOMContentLoaded', () => {
       const headerTitle = document.getElementById('headerTitle');
       if (headerTitle && isTestEnv) {
-        headerTitle.innerHTML = '🎾TenniMatch v4.9.03 <span class="env-badge">試験環境</span>';
+        headerTitle.innerHTML = '🎾TenniMatch v4.9.04 <span class="env-badge">試験環境</span>';
       }
     });
   </script>
@@ -523,7 +589,7 @@
 <body>
 
 <header>
-  <div id="headerTitle">🎾TenniMatch v4.9.03</div>
+  <div id="headerTitle">🎾TenniMatch v4.9.04</div>
   <div id="roomInfo" style="display:none;">
     <span>部屋: <strong id="roomIdDisplay">---</strong></span>
     <button class="small outline" onclick="openShareModal()">🔗URLの共有</button>
@@ -584,10 +650,10 @@
 <div id="screen-courts" class="screen">
   <div class="card">
     <h3 style="margin-top:0;">🏟️ コート登録・編集</h3>
-    <p style="font-size:12px; color:var(--text-muted); margin-top:-6px; margin-bottom:12px;">よく使うコートと種別を登録しておくと、スケジュール作成時にワンタップで選べます。</p>
+    <p style="font-size:12px; color:var(--text-muted); margin-top:-6px; margin-bottom:12px;">よく使うコートとサーフェイスを登録しておくと、スケジュール作成時にワンタップで選べます。</p>
     <input id="newCourtName" type="text" placeholder="コート名を入力（例: 東雲、春日丘）">
     <div style="margin-bottom:12px;">
-      <div style="font-size:12px; font-weight:700; color:var(--text-muted); margin-bottom:6px;">コート種別を選択:</div>
+      <div style="font-size:12px; font-weight:700; color:var(--text-muted); margin-bottom:6px;">サーフェイスを選択:</div>
       <div id="newCourtSurfaceChips" class="chip-group">
         <button type="button" class="chip-btn surface-sel-omni selected" onclick="selectNewCourtSurface('オムニ')">オムニ</button>
         <button type="button" class="chip-btn surface-sel-hard" onclick="selectNewCourtSurface('ハード')">ハード</button>
@@ -633,7 +699,10 @@
 
 <div id="screen-setup" class="screen">
   <div class="card">
-    <h3>参加メンバー選択</h3>
+    <div class="setup-header-row">
+      <h3>参加メンバー選択</h3>
+      <button type="button" class="btn-reset-slots" onclick="clearAllSlots()">🧹 選択をリセット</button>
+    </div>
     <div id="todayScheduleBanner" class="today-setup-banner" style="display:none;"></div>
     <div style="display: flex; gap: 10px; margin-bottom: 15px;">
       <div style="flex:1;"><label>コート</label><select id="courtCount" onchange="updateCourtLimit(true)"><option value="1">1面</option><option value="2">2面</option></select></div>
@@ -712,7 +781,7 @@
   <div class="card">
     <h3 style="margin-top:0;">📊 総合実績</h3>
     <div style="display:flex; gap:10px; margin-bottom:10px;">
-      <select id="statsYear" onchange="renderStats()" style="margin-bottom:0;"></select>
+      <select id="statsYear" onchange="onStatsYearChange()" style="margin-bottom:0;"></select>
       <select id="statsMonth" onchange="renderStats()" style="margin-bottom:0;">
         <option value="all">年間トータル</option>
         <option value="1">1月</option><option value="2">2月</option><option value="3">3月</option>
@@ -721,8 +790,11 @@
         <option value="10">10月</option><option value="11">11月</option><option value="12">12月</option>
       </select>
     </div>
-    <div style="text-align:right; margin-bottom:10px;">
-      <select id="statsSort" onchange="renderStats()" style="width:auto; padding:5px; font-size:12px; margin-bottom:0;">
+    <div class="stats-filter-row">
+      <select id="statsSurface" onchange="renderStats()" aria-label="サーフェイス絞り込み">
+        <option value="all">全サーフェイス</option>
+      </select>
+      <select id="statsSort" onchange="renderStats()" aria-label="並び順">
         <option value="gameRatio" selected>ゲーム取得率順</option>
         <option value="winRate">勝率順</option>
         <option value="attendanceRate">参加率順</option>
@@ -843,7 +915,7 @@
     </div>
     <input id="editCourtNameInput" type="text" placeholder="コート名を入力">
     <div style="margin-bottom:14px;">
-      <div style="font-size:12px; font-weight:700; color:var(--text-muted); margin-bottom:6px;">コート種別:</div>
+      <div style="font-size:12px; font-weight:700; color:var(--text-muted); margin-bottom:6px;">サーフェイス:</div>
       <div id="editCourtSurfaceChips" class="chip-group"></div>
     </div>
     <div style="display:flex; gap:8px;">
@@ -1516,7 +1588,25 @@
     if (schedule.length > 0) {
       showScreen('match');
     } else {
-      applyTodayAttendanceToSetup(false);
+      const courtSelect = document.getElementById('courtCount');
+      const playerSelect = document.getElementById('playerCount');
+      if (playerSelect && !playerSelect.options.length) {
+        updateCourtLimit(false);
+      }
+      const todayEvents = getTodayEvents();
+      const hasTodayOk = todayEvents.some(ev => getEventAttendanceBreakdown(ev).ok.length > 0);
+      if (hasTodayOk) {
+        applyTodayAttendanceToSetup(true);
+      } else {
+        activeTodayEventId = todayEvents[0] ? todayEvents[0].id : '';
+        if (courtSelect && playerSelect) {
+          courtSelect.value = '1';
+          playerSelect.innerHTML = '';
+          for (let i = 4; i <= 11; i++) playerSelect.innerHTML += `<option value="${i}">${i}人</option>`;
+          playerSelect.value = '4';
+        }
+        currentSlots = [null, null, null, null];
+      }
       showScreen('setup');
     }
   }
@@ -1579,10 +1669,15 @@
     document.getElementById('screen-' + id).classList.add('active');
     
     if(id === 'setup') { 
-      if(!document.getElementById('playerCount').options.length) updateCourtLimit(false);
+      const pc = document.getElementById('playerCount');
+      if(!pc.options.length) updateCourtLimit(false);
       const hasSchedule = schedule.length > 0;
       document.getElementById('btnContinueGenerate').style.display = hasSchedule ? 'block' : 'none';
       document.getElementById('btnCancelSetup').style.display = hasSchedule ? 'block' : 'none';
+      if (!hasSchedule && currentSlots.length === 0) {
+        const cnt = parseInt(pc.value || '4', 10);
+        currentSlots = Array(cnt).fill(null);
+      }
       renderTodayScheduleBanner();
       renderSlots();
     }
@@ -1607,10 +1702,12 @@
         updateDrawingScoreBanner();
     }
     if(id === 'stats') { 
-        initStatsYear(); 
+        initStatsYear(isFromMenu); 
+        initStatsSurface(isFromMenu);
         if (isFromMenu) {
             initStatsMonth();
         }
+        syncStatsMonthState();
         renderStats(); 
     }
     if(id === 'history-edit') { renderHistoryMatches(); }
@@ -1764,6 +1861,12 @@
   function addSlot(name) { const idx = currentSlots.indexOf(null); if(idx !== -1) { currentSlots[idx] = name; renderSlots(); } }
   function removeSlot(i) { currentSlots[i] = null; renderSlots(); }
   function removeByName(name) { const i = currentSlots.indexOf(name); if(i!==-1) removeSlot(i); }
+  window.clearAllSlots = function() {
+    const pc = document.getElementById('playerCount');
+    const count = parseInt((pc && pc.value) ? pc.value : (currentSlots.length || 4), 10);
+    currentSlots = Array(count).fill(null);
+    renderSlots();
+  };
 
   function resetAllMatches() {
     if(confirm("【注意】この日のスコアは実績に保存されずに消去されます。\n本当にリセットしますか？")) { 
@@ -2049,7 +2152,8 @@
           if (!tie) currentRank = i + 1;
         }
 
-        const nameDisplay = isStatsScreen ? `<a href="javascript:void(0)" onclick="showPlayerHistory('${p.name}')" style="color:var(--primary); font-weight:bold; text-decoration:underline;">${p.name}</a>` : p.name;
+        const safeJsName = String(p.name).replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+        const nameDisplay = isStatsScreen ? `<a href="javascript:void(0)" onclick="showPlayerHistory('${safeJsName}')" style="color:var(--primary); font-weight:bold; text-decoration:underline;">${escapeHtml(p.name)}</a>` : escapeHtml(p.name);
         
         let tdHtml = "";
         if(sortMode === 'gameRatio') tdHtml = `<td>${p.games}</td><td>${p.totalGames}</td><td>${(p.gameRatio*100).toFixed(1)}%</td>`;
@@ -2070,18 +2174,106 @@
     if(tableEl) tableEl.innerHTML = generateRankingHTML(list, mode, false, 1);
   }
 
-  function initStatsYear() {
+  function getMatchSurface(m) {
+    if (!m) return "";
+    if (m.courtId) {
+      const ct = allCourts.find(c => c.id === m.courtId);
+      if (ct && ct.surface) return String(ct.surface).trim();
+    }
+    if (m.courtSurface) return String(m.courtSurface).trim();
+    if (m.courtName) {
+      const ct = allCourts.find(c => c.name === m.courtName);
+      if (ct && ct.surface) return String(ct.surface).trim();
+    }
+    return "";
+  }
+
+  function getAvailableSurfaces() {
+    const surfaces = [];
+    const seen = new Set();
+    const addSurface = (val) => {
+      const s = String(val || "").trim();
+      if (s && !seen.has(s)) {
+        seen.add(s);
+        surfaces.push(s);
+      }
+    };
+    COURT_SURFACES.forEach(addSurface);
+    allCourts.forEach(c => addSurface(c && c.surface));
+    eventSchedules.forEach(ev => addSurface(ev && ev.courtSurface));
+    let hasUnset = false;
+    Object.keys(historyData).forEach(date => {
+      (historyData[date] || []).forEach(m => {
+        const s = getMatchSurface(m);
+        if (s) addSurface(s);
+        else hasUnset = true;
+      });
+    });
+    return { surfaces, hasUnset };
+  }
+
+  function initStatsSurface(resetToAll = false) {
+    const surfaceSelect = document.getElementById('statsSurface');
+    if (!surfaceSelect) return;
+    const prevVal = resetToAll ? 'all' : (surfaceSelect.value || 'all');
+    const { surfaces, hasUnset } = getAvailableSurfaces();
+    let optsHtml = '<option value="all">全サーフェイス</option>';
+    surfaces.forEach(s => {
+      optsHtml += `<option value="${escapeHtml(s)}">${escapeHtml(s)}</option>`;
+    });
+    if (hasUnset) {
+      optsHtml += '<option value="__unset__">サーフェイス未設定</option>';
+    }
+    surfaceSelect.innerHTML = optsHtml;
+    const validVals = new Set(['all', ...surfaces, ...(hasUnset ? ['__unset__'] : [])]);
+    surfaceSelect.value = validVals.has(prevVal) ? prevVal : 'all';
+  }
+
+  function initStatsYear(selectLatest = false) {
     const yearSelect = document.getElementById('statsYear');
+    if (!yearSelect) return;
+    const prevVal = yearSelect.value;
     let years = new Set();
     Object.keys(historyData).forEach(d => years.add(d.split('-')[0]));
     if(years.size === 0) years.add(new Date().getFullYear().toString());
-    yearSelect.innerHTML = Array.from(years).sort().reverse().map(y => `<option value="${y}">${y}年</option>`).join('');
+    const sortedYears = Array.from(years).sort().reverse();
+    yearSelect.innerHTML = `<option value="all">全期間トータル</option>` +
+      sortedYears.map(y => `<option value="${y}">${y}年</option>`).join('');
+    if (selectLatest || !prevVal || (prevVal !== 'all' && !sortedYears.includes(prevVal))) {
+      yearSelect.value = sortedYears[0];
+    } else {
+      yearSelect.value = prevVal;
+    }
+    syncStatsMonthState();
   }
+
+  function syncStatsMonthState() {
+    const yearSelect = document.getElementById('statsYear');
+    const monthSelect = document.getElementById('statsMonth');
+    if (!yearSelect || !monthSelect) return;
+    const isAllPeriod = (yearSelect.value === 'all');
+    monthSelect.disabled = isAllPeriod;
+    if (isAllPeriod) {
+      monthSelect.classList.add('select-disabled');
+    } else {
+      monthSelect.classList.remove('select-disabled');
+    }
+  }
+
+  window.onStatsYearChange = function() {
+    syncStatsMonthState();
+    renderStats();
+  };
 
   function initStatsMonth() {
     const yearStr = document.getElementById('statsYear').value;
     const monthSelect = document.getElementById('statsMonth');
-    if(!yearStr) return;
+    if(!yearStr || !monthSelect) return;
+    if (yearStr === 'all') {
+      monthSelect.value = 'all';
+      syncStatsMonthState();
+      return;
+    }
     
     let latestMonth = 0;
     Object.keys(historyData).forEach(date => {
@@ -2096,13 +2288,52 @@
     
     if (latestMonth > 0) monthSelect.value = latestMonth.toString();
     else monthSelect.value = "all";
+    syncStatsMonthState();
+  }
+
+  function getFilteredStatsContext() {
+    const yearStr = document.getElementById('statsYear')?.value || 'all';
+    const monthStr = (yearStr === 'all') ? 'all' : (document.getElementById('statsMonth')?.value || 'all');
+    const surfaceStr = document.getElementById('statsSurface')?.value || 'all';
+    const sortMode = document.getElementById('statsSort')?.value || 'gameRatio';
+    let targetMatches = [];
+    let daysList = [];
+    const dayMatchesMap = {};
+
+    Object.keys(historyData).forEach(date => {
+      const [y, m] = date.split('-');
+      const matchPeriod = (yearStr === 'all') ||
+        (y === yearStr && (monthStr === 'all' || parseInt(m, 10) === parseInt(monthStr, 10)));
+      if (!matchPeriod) return;
+
+      const filteredDayMatches = (historyData[date] || [])
+        .map(match => {
+          const resolvedSurface = getMatchSurface(match);
+          return { ...match, dateStr: date, resolvedSurface };
+        })
+        .filter(match => {
+          if (surfaceStr === 'all') return true;
+          if (surfaceStr === '__unset__') return match.resolvedSurface === '';
+          return match.resolvedSurface === surfaceStr;
+        });
+
+      if (filteredDayMatches.length > 0) {
+        targetMatches = targetMatches.concat(filteredDayMatches);
+        daysList.push(date);
+        dayMatchesMap[date] = filteredDayMatches;
+      }
+    });
+
+    return { yearStr, monthStr, surfaceStr, sortMode, targetMatches, daysList, dayMatchesMap };
   }
 
   window.toggleDayRanking = function(date) {
     const el = document.getElementById(`day-ranking-${date}`);
-    const sortMode = document.getElementById('statsSort').value;
+    if (!el) return;
+    const { sortMode, dayMatchesMap } = getFilteredStatsContext();
     if(el.style.display === 'none') {
-      const list = calcStats(historyData[date].map(m => ({...m, dateStr: date})), 1);
+      const dayMatches = dayMatchesMap[date] || (historyData[date] || []).map(m => ({...m, dateStr: date}));
+      const list = calcStats(dayMatches, 1);
       el.innerHTML = generateRankingHTML(list, sortMode, false, 1);
       el.style.display = 'block';
     } else {
@@ -2111,20 +2342,9 @@
   };
 
   function renderStats() {
-    const yearStr = document.getElementById('statsYear').value;
-    const monthStr = document.getElementById('statsMonth').value;
-    const sortMode = document.getElementById('statsSort').value;
-    let targetMatches = []; let daysList = [];
-    Object.keys(historyData).forEach(date => {
-      const [y, m] = date.split('-');
-      if (y === yearStr) {
-        if (monthStr === 'all' || parseInt(m) === parseInt(monthStr)) {
-          const matchesWithDate = historyData[date].map(match => ({...match, dateStr: date}));
-          targetMatches = targetMatches.concat(matchesWithDate);
-          daysList.push(date);
-        }
-      }
-    });
+    syncStatsMonthState();
+    initStatsSurface(false);
+    const { sortMode, targetMatches, daysList, dayMatchesMap } = getFilteredStatsContext();
     const totalDays = daysList.length;
     const list = calcStats(targetMatches, totalDays);
     document.getElementById('statsRanking').innerHTML = generateRankingHTML(list, sortMode, true, totalDays);
@@ -2137,18 +2357,23 @@
     if(daysList.length === 0) {
       daysEl.innerHTML = "<p style='text-align:center; color:var(--text-muted); font-size:12px;'>活動記録がありません</p>";
     } else {
-      daysEl.innerHTML = daysList.map(d => `
+      daysEl.innerHTML = daysList.map(d => {
+        const dayMatches = dayMatchesMap[d] || [];
+        const daySurfaces = Array.from(new Set(dayMatches.map(m => m.resolvedSurface).filter(Boolean)));
+        const surfaceBadges = daySurfaces.map(s => getSurfaceBadgeHtml(s)).join(' ');
+        return `
         <div style="padding:10px 0; border-bottom:1px dashed var(--border); font-size:13px;">
-          <div style="display:flex; justify-content:space-between; align-items:center; cursor:pointer;" onclick="toggleDayRanking('${d}')">
-            <span style="font-weight:bold; color:var(--primary);">📅 ${d.replace(/-/g, '/')} (${historyData[d].length} 試合) ▼</span>
-            <div style="display:flex; gap:6px;">
+          <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:6px; cursor:pointer;" onclick="toggleDayRanking('${d}')">
+            <span style="font-weight:bold; color:var(--primary); display:inline-flex; flex-wrap:wrap; align-items:center; gap:5px;">📅 ${d.replace(/-/g, '/')} (${dayMatches.length} 試合) ${surfaceBadges} ▼</span>
+            <div style="display:flex; gap:6px; flex-shrink:0;">
               <button class="small outline" onclick="event.stopPropagation(); editHistoryDay('${d}')" style="padding:4px 8px;">✏️ 確認・修正</button>
               <button class="small danger" onclick="event.stopPropagation(); deleteHistory('${d}')" style="padding:4px 8px;">🗑 削除</button>
             </div>
           </div>
           <div id="day-ranking-${d}" style="display:none; margin-top:10px; background:#f8f9fa; padding:10px; border-radius:8px;"></div>
         </div>
-      `).join('');
+      `;
+      }).join('');
     }
   }
 
@@ -2231,20 +2456,20 @@
     }
   };
 
+  function formatAffinityDiff(diffVal, isPercent = true) {
+    const scaled = isPercent ? (diffVal * 100) : diffVal;
+    const fixed = isPercent ? scaled.toFixed(1) : scaled.toFixed(2);
+    const numVal = parseFloat(fixed);
+    const sign = numVal > 0 ? '+' : '';
+    const unit = isPercent ? '%' : 'G';
+    let color = 'var(--text-muted)';
+    if (numVal > 0) color = '#137333';
+    else if (numVal < 0) color = '#d93025';
+    return `<strong style="color:${color}; white-space:nowrap;">${sign}${fixed}${unit}</strong>`;
+  }
+
   window.showPlayerHistory = function(name) {
-    const yearStr = document.getElementById('statsYear').value;
-    const monthStr = document.getElementById('statsMonth').value;
-    const sortMode = document.getElementById('statsSort').value;
-    let targetMatches = [];
-    Object.keys(historyData).forEach(date => {
-      const [y, m] = date.split('-');
-      if (y === yearStr) {
-        if (monthStr === 'all' || parseInt(m) === parseInt(monthStr)) {
-          const datedMatches = historyData[date].map(match => ({...match, dateStr: date}));
-          targetMatches = targetMatches.concat(datedMatches);
-        }
-      }
-    });
+    const { yearStr, monthStr, surfaceStr, sortMode, targetMatches } = getFilteredStatsContext();
     const playerMatches = targetMatches.filter(m => 
       m.team1.some(p => p.name === name) || m.team2.some(p => p.name === name)
     );
@@ -2253,13 +2478,29 @@
     const affinityEl = document.getElementById('playerAffinity');
     const listEl = document.getElementById('playerHistoryList');
 
-    const periodText = monthStr === 'all' ? `${yearStr}年 全体` : `${yearStr}年${monthStr}月`;
-    titleEl.innerHTML = `👤 ${name} の戦績 (${periodText})`;
+    const periodText = yearStr === 'all'
+      ? '全期間トータル'
+      : (monthStr === 'all' ? `${yearStr}年 全体` : `${yearStr}年${monthStr}月`);
+    const surfaceText = surfaceStr === 'all'
+      ? ''
+      : (surfaceStr === '__unset__' ? '・サーフェイス未設定' : `・${surfaceStr}`);
+    titleEl.innerHTML = `👤 ${escapeHtml(name)} の戦績 (${escapeHtml(periodText + surfaceText)})`;
     
     if(playerMatches.length === 0) {
-      affinityEl.innerHTML = "<p style='font-size:12px; color:var(--text-muted); padding:10px;'>この期間の試合データがありません。</p>";
-      listEl.innerHTML = "<p style='font-size:12px; color:var(--text-muted);'>この期間の試合データがありません。</p>";
+      affinityEl.innerHTML = "<p style='font-size:12px; color:var(--text-muted); padding:10px;'>この条件の試合データがありません。</p>";
+      listEl.innerHTML = "<p style='font-size:12px; color:var(--text-muted);'>この条件の試合データがありません。</p>";
     } else {
+      // 対象期間・サーフェイス内の全員の個人基準成績を算出（個人実力の相殺用）
+      const allBaseList = calcStats(targetMatches, 1);
+      const baseMap = {};
+      allBaseList.forEach(st => {
+        baseMap[st.name] = {
+          ...st,
+          avgLost: st.m > 0 ? (st.lostGames / st.m) : 0
+        };
+      });
+      const myBase = baseMap[name] || { gameRatio: 0.5, winRate: 0.5, avg: 0, avgLost: 0, m: 0 };
+
       const pairStats = {};
       const oppStats = {};
       
@@ -2300,91 +2541,165 @@
 
       const pairArr = Object.keys(pairStats).map(pName => {
         const st = pairStats[pName];
+        const pBase = baseMap[pName] || { gameRatio: 0.5, winRate: 0.5, avg: myBase.avg, avgLost: myBase.avgLost, m: 0 };
         const totalG = st.games + st.lostGames;
         const winRate = st.m ? ((st.w + st.d * 0.5) / st.m) : 0;
         const gameRatio = totalG > 0 ? (st.games / totalG) : 0;
         const avg = st.m ? (st.games / st.m) : 0;
-        return { name: pName, winRate, gameRatio, avg, games: st.games, totalGames: totalG, ...st };
+
+        const expGameRatio = (myBase.gameRatio + pBase.gameRatio) / 2;
+        const expWinRate = (myBase.winRate + pBase.winRate) / 2;
+        const expAvg = (myBase.avg + pBase.avg) / 2;
+
+        return {
+          name: pName, winRate, gameRatio, avg, games: st.games, totalGames: totalG,
+          expGameRatio, diffGameRatio: gameRatio - expGameRatio,
+          expWinRate, diffWinRate: winRate - expWinRate,
+          expAvg, diffAvg: avg - expAvg,
+          ...st
+        };
       }).filter(p => p.m > 0);
 
       pairArr.sort((a,b) => {
-        if(sortMode === 'gameRatio') return b.gameRatio - a.gameRatio || b.games - a.games;
-        if(sortMode === 'winRate') return b.winRate - a.winRate || b.w - a.w;
-        if(sortMode === 'attendanceRate') return b.m - a.m || b.winRate - a.winRate;
-        return b.avg - a.avg || b.games - a.games;
+        if(sortMode === 'gameRatio') return b.diffGameRatio - a.diffGameRatio || b.gameRatio - a.gameRatio || b.m - a.m;
+        if(sortMode === 'winRate') return b.diffWinRate - a.diffWinRate || b.winRate - a.winRate || b.m - a.m;
+        if(sortMode === 'attendanceRate') return b.m - a.m || b.diffGameRatio - a.diffGameRatio;
+        return b.diffAvg - a.diffAvg || b.avg - a.avg || b.m - a.m;
       });
 
       const oppArr = Object.keys(oppStats).map(oName => {
         const st = oppStats[oName];
+        const oBase = baseMap[oName] || { gameRatio: 0.5, winRate: 0.5, avg: myBase.avg, avgLost: myBase.avg, m: 0 };
         const totalG = st.myGames + st.opGames;
         const winRate = st.m ? ((st.w + st.d * 0.5) / st.m) : 0;
         const gameRatio = totalG > 0 ? (st.myGames / totalG) : 0;
         const avg = st.m ? (st.myGames / st.m) : 0;
-        return { name: oName, winRate, gameRatio, avg, ...st };
+
+        // 相手の実力（相手に取られにくい強さ）を相殺した期待値
+        const expGameRatio = (myBase.gameRatio + (1 - oBase.gameRatio)) / 2;
+        const expWinRate = (myBase.winRate + (1 - oBase.winRate)) / 2;
+        const expAvg = (myBase.avg + oBase.avgLost) / 2;
+
+        return {
+          name: oName, winRate, gameRatio, avg,
+          expGameRatio, diffGameRatio: gameRatio - expGameRatio,
+          expWinRate, diffWinRate: winRate - expWinRate,
+          expAvg, diffAvg: avg - expAvg,
+          ...st
+        };
       }).filter(o => o.m > 0);
 
       oppArr.sort((a,b) => {
-        if(sortMode === 'gameRatio') return b.gameRatio - a.gameRatio || b.myGames - a.myGames;
-        if(sortMode === 'winRate') return b.winRate - a.winRate || b.w - a.w;
-        if(sortMode === 'attendanceRate') return b.m - a.m || b.winRate - a.winRate;
-        return b.avg - a.avg || b.myGames - a.myGames;
+        if(sortMode === 'gameRatio') return b.diffGameRatio - a.diffGameRatio || b.gameRatio - a.gameRatio || b.m - a.m;
+        if(sortMode === 'winRate') return b.diffWinRate - a.diffWinRate || b.winRate - a.winRate || b.m - a.m;
+        if(sortMode === 'attendanceRate') return b.m - a.m || b.diffGameRatio - a.diffGameRatio;
+        return b.diffAvg - a.diffAvg || b.avg - a.avg || b.m - a.m;
       });
 
-      let sortLabel = "ゲーム取得率";
-      if (sortMode === 'winRate') sortLabel = "勝率";
-      else if (sortMode === 'attendanceRate') sortLabel = "ペア/対戦率";
-      else if (sortMode === 'avgScore') sortLabel = "平均ゲーム数";
+      let sortLabel = "ゲーム取得率・相性";
+      let baseSummary = `個人平均：取得率 ${(myBase.gameRatio * 100).toFixed(1)}%`;
+      if (sortMode === 'winRate') {
+        sortLabel = "勝率・相性";
+        baseSummary = `個人平均：勝率 ${(myBase.winRate * 100).toFixed(1)}%`;
+      } else if (sortMode === 'attendanceRate') {
+        sortLabel = "ペア/対戦数";
+        baseSummary = `対象試合数：${myBase.m}試合`;
+      } else if (sortMode === 'avgScore') {
+        sortLabel = "平均G・相性";
+        baseSummary = `個人平均：${myBase.avg.toFixed(2)}G/試合`;
+      }
+
+      const noteHtml = sortMode === 'attendanceRate'
+        ? `<div class="affinity-note">📌 <strong>${escapeHtml(name)}</strong>（${baseSummary}）のペア回数・対戦回数順です。</div>`
+        : `<div class="affinity-note">📌 <strong>${escapeHtml(name)}</strong>（${baseSummary}）<br>個人の実力差を相殺した<strong>「期待値との差（相性）」</strong>順です（<span style="color:#137333; font-weight:700;">＋</span>は実力以上の好相性、<span style="color:#d93025; font-weight:700;">ー</span>は期待以下）。</div>`;
 
       let pairTh = "<th>位</th><th>名前</th>";
-      if(sortMode === 'gameRatio') pairTh += "<th>獲得G</th><th>合計G</th><th>取得率(%)</th>";
-      else if(sortMode === 'winRate') pairTh += "<th>勝</th><th>負</th><th>分</th><th>勝率</th>";
+      if(sortMode === 'gameRatio') pairTh += "<th>相性</th><th>実測(期待)</th>";
+      else if(sortMode === 'winRate') pairTh += "<th>相性</th><th>勝率(期待)</th>";
       else if(sortMode === 'attendanceRate') pairTh += "<th>ペア数</th><th>ペア率(%)</th>";
-      else pairTh += "<th>獲得G</th><th>平均G</th>";
+      else pairTh += "<th>相性</th><th>平均G(期待)</th>";
       pairTh += "<th>試合</th>";
 
-      const renderPairTd = (p, i) => {
-        let td = `<td>${i+1}</td><td style="text-align:left;">${p.name}</td>`;
-        if(sortMode === 'gameRatio') td += `<td>${p.games}</td><td>${p.totalGames}</td><td>${(p.gameRatio*100).toFixed(1)}%</td>`;
-        else if(sortMode === 'winRate') td += `<td>${p.w}</td><td>${p.l}</td><td>${p.d}</td><td>${(p.winRate*100).toFixed(1)}%</td>`;
-        else if(sortMode === 'attendanceRate') td += `<td>${p.m}</td><td>${(p.m/playerMatches.length*100).toFixed(1)}%</td>`;
-        else td += `<td>${p.games}</td><td>${p.avg.toFixed(2)}</td>`;
-        td += `<td>${p.m}</td>`;
-        return td;
+      const renderPairRows = (arr) => {
+        let rank = 1;
+        return arr.map((p, i) => {
+          if (i > 0) {
+            const prev = arr[i - 1];
+            let tie = false;
+            if (sortMode === 'gameRatio') tie = Math.abs(prev.diffGameRatio - p.diffGameRatio) < 1e-9;
+            else if (sortMode === 'winRate') tie = Math.abs(prev.diffWinRate - p.diffWinRate) < 1e-9;
+            else if (sortMode === 'attendanceRate') tie = prev.m === p.m;
+            else tie = Math.abs(prev.diffAvg - p.diffAvg) < 1e-9;
+            if (!tie) rank = i + 1;
+          }
+          let td = `<td>${rank}</td><td style="text-align:left; overflow-wrap:anywhere; word-break:normal; line-height:1.3;">${escapeHtml(p.name)}</td>`;
+          if(sortMode === 'gameRatio') {
+            td += `<td>${formatAffinityDiff(p.diffGameRatio, true)}</td><td>${(p.gameRatio*100).toFixed(1)}%<span class="affinity-sub">期待${(p.expGameRatio*100).toFixed(1)}% (${p.games}-${p.lostGames})</span></td>`;
+          } else if(sortMode === 'winRate') {
+            const rec = p.d > 0 ? `${p.w}勝${p.l}敗${p.d}分` : `${p.w}勝${p.l}敗`;
+            td += `<td>${formatAffinityDiff(p.diffWinRate, true)}</td><td>${(p.winRate*100).toFixed(1)}%<span class="affinity-sub">期待${(p.expWinRate*100).toFixed(1)}% (${rec})</span></td>`;
+          } else if(sortMode === 'attendanceRate') {
+            td += `<td>${p.m}</td><td>${(p.m/playerMatches.length*100).toFixed(1)}%</td>`;
+          } else {
+            td += `<td>${formatAffinityDiff(p.diffAvg, false)}</td><td>${p.avg.toFixed(2)}<span class="affinity-sub">期待${p.expAvg.toFixed(2)}G</span></td>`;
+          }
+          td += `<td>${p.m}</td>`;
+          return `<tr>${td}</tr>`;
+        }).join('');
       };
 
       let oppTh = "<th>位</th><th>名前</th>";
-      if(sortMode === 'gameRatio') oppTh += "<th>獲得G</th><th>喪失G</th><th>取得率(%)</th>";
-      else if(sortMode === 'winRate') oppTh += "<th>勝</th><th>負</th><th>分</th><th>勝率</th>";
+      if(sortMode === 'gameRatio') oppTh += "<th>相性</th><th>実測(期待)</th>";
+      else if(sortMode === 'winRate') oppTh += "<th>相性</th><th>勝率(期待)</th>";
       else if(sortMode === 'attendanceRate') oppTh += "<th>対戦数</th><th>対戦率(%)</th>";
-      else oppTh += "<th>獲得G</th><th>平均G</th>";
+      else oppTh += "<th>相性</th><th>平均G(期待)</th>";
       oppTh += "<th>試合</th>";
 
-      const renderOppTd = (o, i) => {
-        let td = `<td>${i+1}</td><td style="text-align:left;">${o.name}</td>`;
-        if(sortMode === 'gameRatio') td += `<td>${o.myGames}</td><td>${o.opGames}</td><td>${(o.gameRatio*100).toFixed(1)}%</td>`;
-        else if(sortMode === 'winRate') td += `<td>${o.w}</td><td>${o.l}</td><td>${o.d}</td><td>${(o.winRate*100).toFixed(1)}%</td>`;
-        else if(sortMode === 'attendanceRate') td += `<td>${o.m}</td><td>${(o.m/playerMatches.length*100).toFixed(1)}%</td>`;
-        else td += `<td>${o.myGames}</td><td>${o.avg.toFixed(2)}</td>`;
-        td += `<td>${o.m}</td>`;
-        return td;
+      const renderOppRows = (arr) => {
+        let rank = 1;
+        return arr.map((o, i) => {
+          if (i > 0) {
+            const prev = arr[i - 1];
+            let tie = false;
+            if (sortMode === 'gameRatio') tie = Math.abs(prev.diffGameRatio - o.diffGameRatio) < 1e-9;
+            else if (sortMode === 'winRate') tie = Math.abs(prev.diffWinRate - o.diffWinRate) < 1e-9;
+            else if (sortMode === 'attendanceRate') tie = prev.m === o.m;
+            else tie = Math.abs(prev.diffAvg - o.diffAvg) < 1e-9;
+            if (!tie) rank = i + 1;
+          }
+          let td = `<td>${rank}</td><td style="text-align:left; overflow-wrap:anywhere; word-break:normal; line-height:1.3;">${escapeHtml(o.name)}</td>`;
+          if(sortMode === 'gameRatio') {
+            td += `<td>${formatAffinityDiff(o.diffGameRatio, true)}</td><td>${(o.gameRatio*100).toFixed(1)}%<span class="affinity-sub">期待${(o.expGameRatio*100).toFixed(1)}% (${o.myGames}-${o.opGames})</span></td>`;
+          } else if(sortMode === 'winRate') {
+            const rec = o.d > 0 ? `${o.w}勝${o.l}敗${o.d}分` : `${o.w}勝${o.l}敗`;
+            td += `<td>${formatAffinityDiff(o.diffWinRate, true)}</td><td>${(o.winRate*100).toFixed(1)}%<span class="affinity-sub">期待${(o.expWinRate*100).toFixed(1)}% (${rec})</span></td>`;
+          } else if(sortMode === 'attendanceRate') {
+            td += `<td>${o.m}</td><td>${(o.m/playerMatches.length*100).toFixed(1)}%</td>`;
+          } else {
+            td += `<td>${formatAffinityDiff(o.diffAvg, false)}</td><td>${o.avg.toFixed(2)}<span class="affinity-sub">期待${o.expAvg.toFixed(2)}G</span></td>`;
+          }
+          td += `<td>${o.m}</td>`;
+          return `<tr>${td}</tr>`;
+        }).join('');
       };
 
       let affinityHtml = `<div style="background:#f8f9fa; padding:10px; border-radius:8px; font-size:12px; border:1px solid var(--border);">
+        ${noteHtml}
         <div style="margin-bottom:15px;">
-          <strong style="color:var(--text-main);">味方（ペアとしての${sortLabel}順）</strong>
+          <strong style="color:var(--text-main);">味方（ペアの${sortLabel}順）</strong>
           ${pairArr.length > 0 ? `
           <div style="overflow-x:auto;">
             <table class="ranking-table" style="margin-top:5px;">
-              <tr>${pairTh}</tr>${pairArr.map((p, i) => `<tr>${renderPairTd(p, i)}</tr>`).join('')}
+              <tr>${pairTh}</tr>${renderPairRows(pairArr)}
             </table>
           </div>` : '<div style="color:var(--text-muted); margin-top:5px;">データがありません。</div>'}
         </div>
         <div>
-          <strong style="color:var(--text-main);">相手（対戦相手としての${sortLabel}順）</strong>
+          <strong style="color:var(--text-main);">相手（対戦相手の${sortLabel}順）</strong>
           ${oppArr.length > 0 ? `
           <div style="overflow-x:auto;">
             <table class="ranking-table" style="margin-top:5px;">
-              <tr>${oppTh}</tr>${oppArr.map((o, i) => `<tr>${renderOppTd(o, i)}</tr>`).join('')}
+              <tr>${oppTh}</tr>${renderOppRows(oppArr)}
             </table>
           </div>` : '<div style="color:var(--text-muted); margin-top:5px;">データがありません。</div>'}
         </div>
@@ -2408,18 +2723,19 @@
 
         const partner = myTeam.find(p => p.name !== name)?.name || "なし";
         const opponents = opTeam.map(p => p.name).join(" & ");
+        const surfaceBadge = m.resolvedSurface ? ` ${getSurfaceBadgeHtml(m.resolvedSurface)}` : '';
 
         return `
           <div style="background:${bgColor}; border-left:4px solid ${resultColor}; padding:10px; border-radius:8px; font-size:12px; border: 1px solid #eee;">
-            <div style="color:var(--text-muted); font-size:11px; margin-bottom:6px;">${m.dateStr.replace(/-/g,'/')}</div>
+            <div style="color:var(--text-muted); font-size:11px; margin-bottom:6px; display:flex; align-items:center; gap:5px; flex-wrap:wrap;"><span>${m.dateStr.replace(/-/g,'/')}</span>${surfaceBadge}</div>
             <div style="display:flex; justify-content:space-between; align-items:center;">
               <div style="font-size: 14px; font-weight: bold;">
                 <span style="color:${resultColor}; margin-right:8px;">${resultStr}</span>
                 ${myScore} - ${opScore}
               </div>
               <div style="text-align:right; font-size:11px; color:var(--text-muted);">
-                味方: ${partner}<br>
-                相手: ${opponents}
+                味方: ${escapeHtml(partner)}<br>
+                相手: ${escapeHtml(opponents)}
               </div>
             </div>
           </div>
@@ -2781,7 +3097,7 @@
       <div class="event-detail-panel" style="margin-top:8px; padding-top:8px;">
         <div style="display:flex; flex-wrap:wrap; align-items:center; gap:6px; margin-bottom:8px; font-size:12.5px; color:var(--text-main);">
           <span>🏟️ <strong>${escapeHtml(courtLabel)}</strong></span>
-          ${surfaceHtml || '<span class="surface-badge surface-other">種別未設定</span>'}
+          ${surfaceHtml || '<span class="surface-badge surface-other">サーフェイス未設定</span>'}
         </div>
         ${ev.memo ? `<div style="font-size:12px; color:#444; background:#fff; border:1px solid var(--border); padding:6px 9px; border-radius:8px; margin-bottom:8px; overflow-wrap:anywhere;">📝 ${escapeHtml(ev.memo)}</div>` : ''}
         <div class="att-detail-group">
@@ -3986,7 +4302,24 @@
   };
 
   window.reloadTodayAttendanceToSetup = function() {
-    applyTodayAttendanceToSetup(true);
+    const todayEvents = getTodayEvents();
+    if (!todayEvents.length) {
+      alert('本日の開催予定は登録されていません。');
+      return;
+    }
+    let targetEv = todayEvents.find(ev => ev.id === activeTodayEventId) || todayEvents[0];
+    const okCount = getEventAttendanceBreakdown(targetEv).ok.length;
+    if (okCount === 0) {
+      const fallback = todayEvents.find(ev => getEventAttendanceBreakdown(ev).ok.length > 0);
+      if (fallback) {
+        targetEv = fallback;
+      } else {
+        alert('本日の予定に「◯」の回答がまだありません。');
+        return;
+      }
+    }
+    activeTodayEventId = targetEv.id;
+    applyEventOkMembersToSlots(targetEv);
     renderTodayScheduleBanner();
     renderSlots();
   };
@@ -4030,17 +4363,20 @@
       banner.innerHTML = `
         <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:6px;">
           <div style="flex:1; min-width:0;">
-            📅 <strong>本日の予定（${escapeHtml(label)}）</strong>の「◯」<strong>${okCount}名</strong>を初期入力しました${extraNote}<br>
+            📅 <strong>本日の予定（${escapeHtml(label)}）</strong>の「◯」<strong>${okCount}名</strong>が登録されています${extraNote}<br>
             <span style="font-size:11px;">※△は無視しています。タップで自由に修正できます。</span>
           </div>
-          <button type="button" class="small outline" style="flex-shrink:0; background:#fff;" onclick="reloadTodayAttendanceToSetup()">🔄 ◯を再読込</button>
+          <button type="button" class="small outline" style="flex-shrink:0; background:#fff;" onclick="reloadTodayAttendanceToSetup()">📥 参加者情報取得</button>
         </div>
         ${switcherHtml}
       `;
     } else {
       banner.style.display = 'block';
       banner.innerHTML = `
-        <div>📅 本日の予定（${escapeHtml(label)}）は登録されていますが、「◯」の回答がまだ0名です。手動でメンバーを選択してください。</div>
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:6px;">
+          <div style="flex:1; min-width:0;">📅 本日の予定（${escapeHtml(label)}）は登録されていますが、「◯」の回答がまだ0名です。手動でメンバーを選択してください。</div>
+          <button type="button" class="small outline" style="flex-shrink:0; background:#fff;" onclick="reloadTodayAttendanceToSetup()">📥 参加者情報取得</button>
+        </div>
         ${switcherHtml}
       `;
     }
@@ -4089,7 +4425,9 @@
 
   function saveData() { 
     if(window.fbSave) window.fbSave({
-      allMembers, schedule, showingRounds, currentSlots, historyData, matchDateStr,
+      allMembers, schedule, showingRounds,
+      currentSlots: schedule.length > 0 ? currentSlots : [],
+      historyData, matchDateStr,
       drawingState, drawingScores, drawingHistory,
       allCourts, eventSchedules, activeMatchCourtMeta
     });
@@ -4119,10 +4457,14 @@
 
     const incomingSlots = Array.isArray(data.currentSlots) ? data.currentSlots : [];
     const incomingSlotsJson = JSON.stringify(incomingSlots);
-    const shouldSyncSlots = !isSetupScreen || schedule.length > 0 || incomingSlotsJson !== lastSyncedSlotsJson;
+    // 試合進行中（scheduleあり）のときだけFirestoreのcurrentSlotsを同期し、未開始時に過去メンバーが残らないようにする
+    const shouldSyncSlots = schedule.length > 0;
     if (shouldSyncSlots) {
       currentSlots = incomingSlots;
       lastSyncedSlotsJson = incomingSlotsJson;
+    } else if (!isSetupScreen) {
+      currentSlots = [];
+      lastSyncedSlotsJson = "[]";
     }
 
     renderMemberList();
@@ -4143,11 +4485,9 @@
       if(isSetupScreen) {
         document.getElementById('btnContinueGenerate').style.display = 'block';
         renderTodayScheduleBanner();
+        renderSlots();
       }
     } else { 
-      if (shouldSyncSlots) {
-        initSetup(false);
-      }
       if(isMatchScreen) {
         renderMatches();
         document.getElementById('post-reset-nav').style.display = 'block';
