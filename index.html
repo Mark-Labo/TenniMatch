@@ -2,7 +2,7 @@
 <html lang="ja">
 <head>
   <meta charset="utf-8" />
-  <title>🎾TenniMatch v4.9.04 </title>
+  <title>🎾TenniMatch v4.9.05 </title>
   <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no" />
 
   <link rel="manifest" href="manifest.json">
@@ -562,7 +562,7 @@
 
         navigator.serviceWorker.register('sw.js')
           .then(reg => {
-            console.log('v4.9.04 PWA Registered!');
+            console.log('v4.9.05 PWA Registered!');
             reg.addEventListener('updatefound', () => {
               const installingWorker = reg.installing;
               installingWorker.addEventListener('statechange', () => {
@@ -581,7 +581,7 @@
     window.addEventListener('DOMContentLoaded', () => {
       const headerTitle = document.getElementById('headerTitle');
       if (headerTitle && isTestEnv) {
-        headerTitle.innerHTML = '🎾TenniMatch v4.9.04 <span class="env-badge">試験環境</span>';
+        headerTitle.innerHTML = '🎾TenniMatch v4.9.05 <span class="env-badge">試験環境</span>';
       }
     });
   </script>
@@ -589,7 +589,7 @@
 <body>
 
 <header>
-  <div id="headerTitle">🎾TenniMatch v4.9.04</div>
+  <div id="headerTitle">🎾TenniMatch v4.9.05</div>
   <div id="roomInfo" style="display:none;">
     <span>部屋: <strong id="roomIdDisplay">---</strong></span>
     <button class="small outline" onclick="openShareModal()">🔗URLの共有</button>
@@ -2174,6 +2174,10 @@
     if(tableEl) tableEl.innerHTML = generateRankingHTML(list, mode, false, 1);
   }
 
+  function isAutoGuestName(name) {
+    return /^ゲスト[0-9０-９]+$/.test(String(name || '').trim());
+  }
+
   function getMatchSurface(m) {
     if (!m) return "";
     if (m.courtId) {
@@ -2333,7 +2337,7 @@
     const { sortMode, dayMatchesMap } = getFilteredStatsContext();
     if(el.style.display === 'none') {
       const dayMatches = dayMatchesMap[date] || (historyData[date] || []).map(m => ({...m, dateStr: date}));
-      const list = calcStats(dayMatches, 1);
+      const list = calcStats(dayMatches, 1).filter(p => !isAutoGuestName(p.name));
       el.innerHTML = generateRankingHTML(list, sortMode, false, 1);
       el.style.display = 'block';
     } else {
@@ -2346,7 +2350,7 @@
     initStatsSurface(false);
     const { sortMode, targetMatches, daysList, dayMatchesMap } = getFilteredStatsContext();
     const totalDays = daysList.length;
-    const list = calcStats(targetMatches, totalDays);
+    const list = calcStats(targetMatches, totalDays).filter(p => !isAutoGuestName(p.name));
     document.getElementById('statsRanking').innerHTML = generateRankingHTML(list, sortMode, true, totalDays);
     
     const detailDiv = document.getElementById('playerHistoryDetail');
@@ -2558,7 +2562,7 @@
           expAvg, diffAvg: avg - expAvg,
           ...st
         };
-      }).filter(p => p.m > 0);
+      }).filter(p => p.m > 0 && !isAutoGuestName(p.name));
 
       pairArr.sort((a,b) => {
         if(sortMode === 'gameRatio') return b.diffGameRatio - a.diffGameRatio || b.gameRatio - a.gameRatio || b.m - a.m;
@@ -2587,7 +2591,7 @@
           expAvg, diffAvg: avg - expAvg,
           ...st
         };
-      }).filter(o => o.m > 0);
+      }).filter(o => o.m > 0 && !isAutoGuestName(o.name));
 
       oppArr.sort((a,b) => {
         if(sortMode === 'gameRatio') return b.diffGameRatio - a.diffGameRatio || b.gameRatio - a.gameRatio || b.m - a.m;
