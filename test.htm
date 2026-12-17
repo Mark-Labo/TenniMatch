@@ -573,26 +573,30 @@
       padding: 5px 10px;
       font-size: 12px;
     }
-    .schedule-pick-item {
-      width: 100%;
-      text-align: left;
+    .btn-today-sync {
+      flex-shrink: 0;
       background: #fff;
-      color: var(--text-main);
-      border: 1.5px solid var(--border);
-      border-radius: 12px;
-      padding: 10px 12px;
-      margin-bottom: 8px;
-      display: block;
-      box-sizing: border-box;
-      font-weight: 500;
+      color: var(--primary);
+      border: 2px solid var(--primary);
+      border-radius: 14px;
+      padding: 6px 11px;
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 1px;
+      line-height: 1.25;
+      text-align: center;
+      white-space: nowrap;
     }
-    .schedule-pick-item:active {
-      background: #e8f0fe;
-      border-color: var(--primary);
+    .btn-today-sync-main {
+      font-size: 12px;
+      font-weight: 700;
     }
-    .schedule-pick-item.is-today {
-      border-color: #34a853;
-      background: #f3fbf5;
+    .btn-today-sync-sub {
+      font-size: 10px;
+      font-weight: 600;
+      opacity: 0.9;
     }
 
   </style>
@@ -793,7 +797,6 @@
     <div id="setupCourtBox" class="setup-court-box">
       <div class="setup-court-header">
         <label>🏟️ 開催コート・サーフェイス（任意）</label>
-        <button type="button" class="small outline" style="background:#fff;" onclick="openSetupSchedulePicker()">📅 スケジュールから読込</button>
       </div>
       <div class="court-surface-row">
         <input type="text" id="setupCourtName" placeholder="コート名（手入力可）" oninput="onSetupCourtNameInput(this.value)">
@@ -1023,16 +1026,6 @@
   </div>
 </div>
 
-<!-- 組合せ生成用 スケジュール読込モーダル -->
-<div id="setupSchedulePickerModal" class="tm-modal-overlay">
-  <div class="tm-modal-card">
-    <div class="tm-modal-header">
-      <h3 class="tm-modal-title">📅 スケジュールから読込</h3>
-      <button type="button" class="tm-modal-close" onclick="closeSetupSchedulePicker()">×</button>
-    </div>
-    <div id="setupSchedulePickerBody"></div>
-  </div>
-</div>
 
 <script>
   let allMembers = [], currentSlots = [], schedule = [], showingRounds = 5;
@@ -4567,6 +4560,8 @@
       `;
     }
 
+    const todaySyncBtnHtml = `<button type="button" class="btn-today-sync" onclick="reloadTodayAttendanceToSetup()"><span class="btn-today-sync-main">📥 当日情報取得</span><span class="btn-today-sync-sub">（コート・参加者）</span></button>`;
+
     if (okCount > 0) {
       const extraNote = okCount > 16 ? `（上限16名まで反映）` : (okCount < 4 ? `（最低4名枠のため空枠あり）` : '');
       banner.style.display = 'block';
@@ -4576,7 +4571,7 @@
             📅 <strong>本日の予定（${escapeHtml(label)}）</strong>の「◯」<strong>${okCount}名</strong>が登録されています${extraNote}<br>
             <span style="font-size:11px;">※△は無視しています。タップで自由に修正できます。</span>
           </div>
-          <button type="button" class="small outline" style="flex-shrink:0; background:#fff;" onclick="reloadTodayAttendanceToSetup()">📥 参加者情報取得</button>
+          ${todaySyncBtnHtml}
         </div>
         ${switcherHtml}
       `;
@@ -4585,7 +4580,7 @@
       banner.innerHTML = `
         <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:6px;">
           <div style="flex:1; min-width:0;">📅 本日の予定（${escapeHtml(label)}）は登録されていますが、「◯」の回答がまだ0名です。手動でメンバーを選択してください。</div>
-          <button type="button" class="small outline" style="flex-shrink:0; background:#fff;" onclick="reloadTodayAttendanceToSetup()">📥 参加者情報取得</button>
+          ${todaySyncBtnHtml}
         </div>
         ${switcherHtml}
       `;
@@ -4729,73 +4724,6 @@
       sourceLabel: ''
     };
     renderSetupCourtInputs();
-  };
-
-  window.openSetupSchedulePicker = function() {
-    const bodyEl = document.getElementById('setupSchedulePickerBody');
-    if (!bodyEl) return;
-    if (!eventSchedules.length) {
-      bodyEl.innerHTML = `
-        <div style="text-align:center; padding:18px 12px; color:var(--text-muted); font-size:13px; background:#f8f9fa; border-radius:12px; margin-bottom:14px;">
-          登録済みのスケジュールがありません。<br>スケジュール登録画面から予定を追加するか、手入力してください。
-        </div>
-        <button type="button" class="outline" style="width:100%;" onclick="closeSetupSchedulePicker()">閉じる</button>
-      `;
-      document.getElementById('setupSchedulePickerModal').style.display = 'flex';
-      return;
-    }
-
-    const todayKey = getTodayDateKey();
-    const upcoming = sortEventsAsc(eventSchedules).filter(ev => String(ev.date || '') >= todayKey);
-    const past = sortEventsAsc(eventSchedules).filter(ev => String(ev.date || '') < todayKey).reverse();
-
-    const renderPickBtn = (ev) => {
-      const isToday = ev.date === todayKey;
-      const dowCls = getDowClass(ev.date);
-      const timeLabel = formatTimeLabel(ev);
-      const courtLabel = formatCourtLabel(ev);
-      const surfaceHtml = getSurfaceBadgeHtml(ev.courtSurface);
-      return `
-        <button type="button" class="schedule-pick-item ${isToday ? 'is-today' : ''}" onclick="pickScheduleForSetupCourt('${ev.id}')">
-          <div style="font-size:14px; font-weight:700; display:flex; flex-wrap:wrap; align-items:center; gap:5px; line-height:1.35;">
-            <span class="${dowCls}">${escapeHtml(formatDisplayDate(ev.date, true))}</span>
-            ${isToday ? '<span class="sch-today-tag">本日</span>' : ''}
-            ${timeLabel ? `<span>${escapeHtml(timeLabel)}</span>` : ''}
-          </div>
-          <div style="font-size:12.5px; color:var(--text-muted); margin-top:4px; display:flex; flex-wrap:wrap; align-items:center; gap:6px;">
-            <span>🏟️ ${escapeHtml(courtLabel)}</span>
-            ${surfaceHtml || '<span class="surface-badge surface-other">サーフェイス未設定</span>'}
-          </div>
-          ${ev.memo ? `<div style="font-size:11.5px; color:#5f6368; margin-top:4px;">📝 ${escapeHtml(ev.memo)}</div>` : ''}
-        </button>
-      `;
-    };
-
-    let html = `<p style="font-size:12px; color:var(--text-muted); margin:0 0 10px 0;">タップすると開催コート名とサーフェイスを読み込みます。</p>`;
-    if (upcoming.length > 0) {
-      html += `<div style="font-size:12px; font-weight:700; color:var(--primary); margin-bottom:6px;">📅 本日・今後の予定</div>`;
-      html += upcoming.map(renderPickBtn).join('');
-    }
-    if (past.length > 0) {
-      html += `<div style="font-size:12px; font-weight:700; color:var(--text-muted); margin:12px 0 6px 0;">🕓 過去の予定</div>`;
-      html += past.slice(0, 20).map(renderPickBtn).join('');
-    }
-    html += `<button type="button" class="outline" style="width:100%; margin-top:8px;" onclick="closeSetupSchedulePicker()">閉じる</button>`;
-
-    bodyEl.innerHTML = html;
-    document.getElementById('setupSchedulePickerModal').style.display = 'flex';
-  };
-
-  window.closeSetupSchedulePicker = function() {
-    const el = document.getElementById('setupSchedulePickerModal');
-    if (el) el.style.display = 'none';
-  };
-
-  window.pickScheduleForSetupCourt = function(eventId) {
-    const ev = eventSchedules.find(e => e.id === eventId);
-    if (!ev) return;
-    setSetupCourtDraftFromEvent(ev);
-    closeSetupSchedulePicker();
   };
 
   function getActiveTodayCourtMeta() {
