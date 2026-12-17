@@ -1982,6 +1982,7 @@
     const pc = document.getElementById('playerCount');
     const count = parseInt((pc && pc.value) ? pc.value : (currentSlots.length || 4), 10);
     currentSlots = Array(count).fill(null);
+    setSetupCourtDraftFromMeta(null);
     renderSlots();
   };
 
