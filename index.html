@@ -2,7 +2,7 @@
 <html lang="ja">
 <head>
   <meta charset="utf-8" />
-  <title>🎾TenniMatch v4.9.06 </title>
+  <title>🎾TenniMatch v4.9.07 </title>
   <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no" />
 
   <link rel="manifest" href="manifest.json">
@@ -520,6 +520,84 @@
       margin-top: 2px;
       white-space: nowrap;
     }
+    /* === v4.9.07 コート・サーフェイス横並び入力 & 組合せ生成画面コート欄 === */
+    .court-surface-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: stretch;
+    }
+    .court-surface-row input[type="text"] {
+      flex: 1.45 1 135px;
+      min-width: 0;
+      margin-bottom: 0;
+      padding: 11px;
+      font-size: 15px;
+    }
+    .court-surface-row select {
+      flex: 1 1 110px;
+      min-width: 0;
+      margin-bottom: 0;
+      padding: 10px 8px;
+      font-size: 14px;
+    }
+    .setup-court-box {
+      background: #f8f9fa;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      margin-bottom: 14px;
+      box-sizing: border-box;
+    }
+    .setup-court-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+    .setup-court-header label {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin: 0;
+    }
+    .setup-court-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px;
+    }
+    .setup-court-chips .chip-btn {
+      padding: 5px 10px;
+      font-size: 12px;
+    }
+    .btn-today-sync {
+      flex-shrink: 0;
+      background: #fff;
+      color: var(--primary);
+      border: 2px solid var(--primary);
+      border-radius: 14px;
+      padding: 6px 11px;
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 1px;
+      line-height: 1.25;
+      text-align: center;
+      white-space: nowrap;
+    }
+    .btn-today-sync-main {
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .btn-today-sync-sub {
+      font-size: 10px;
+      font-weight: 600;
+      opacity: 0.9;
+    }
 
   </style>
   <script>
@@ -574,7 +652,7 @@
 
         navigator.serviceWorker.register('sw.js')
           .then(reg => {
-            console.log('v4.9.06 PWA Registered!');
+            console.log('v4.9.07 PWA Registered!');
             reg.addEventListener('updatefound', () => {
               const installingWorker = reg.installing;
               installingWorker.addEventListener('statechange', () => {
@@ -593,7 +671,7 @@
     window.addEventListener('DOMContentLoaded', () => {
       const headerTitle = document.getElementById('headerTitle');
       if (headerTitle && isTestEnv) {
-        headerTitle.innerHTML = '🎾TenniMatch v4.9.06 <span class="env-badge">試験環境</span>';
+        headerTitle.innerHTML = '🎾TenniMatch v4.9.07 <span class="env-badge">試験環境</span>';
       }
     });
   </script>
@@ -601,7 +679,7 @@
 <body>
 
 <header>
-  <div id="headerTitle">🎾TenniMatch v4.9.06</div>
+  <div id="headerTitle">🎾TenniMatch v4.9.07</div>
   <div id="roomInfo" style="display:none;">
     <span>部屋: <strong id="roomIdDisplay">---</strong></span>
     <button class="small outline" onclick="openShareModal()">🔗URLの共有</button>
@@ -716,8 +794,19 @@
       <button type="button" class="btn-reset-slots" onclick="clearAllSlots()">🧹 選択をリセット</button>
     </div>
     <div id="todayScheduleBanner" class="today-setup-banner" style="display:none;"></div>
+    <div id="setupCourtBox" class="setup-court-box">
+      <div class="setup-court-header">
+        <label>🏟️ 開催コート・サーフェイス（任意）</label>
+      </div>
+      <div class="court-surface-row">
+        <input type="text" id="setupCourtName" placeholder="コート名（手入力可）" oninput="onSetupCourtNameInput(this.value)">
+        <select id="setupCourtSurface" onchange="onSetupCourtSurfaceChange(this.value)" aria-label="サーフェイス選択"></select>
+      </div>
+      <div id="setupCourtChips" class="setup-court-chips" style="display:none;"></div>
+      <div id="setupCourtSourceHint" style="font-size:11px; color:var(--text-muted); margin-top:6px; display:none;"></div>
+    </div>
     <div style="display: flex; gap: 10px; margin-bottom: 15px;">
-      <div style="flex:1;"><label>コート</label><select id="courtCount" onchange="updateCourtLimit(true)"><option value="1">1面</option><option value="2">2面</option></select></div>
+      <div style="flex:1;"><label>コート面数</label><select id="courtCount" onchange="updateCourtLimit(true)"><option value="1">1面</option><option value="2">2面</option></select></div>
       <div style="flex:1.5;"><label>人数</label><select id="playerCount" onchange="initSetup(true)"></select></div>
     </div>
     <div id="guestArea" class="slot-list"></div>
@@ -937,6 +1026,7 @@
   </div>
 </div>
 
+
 <script>
   let allMembers = [], currentSlots = [], schedule = [], showingRounds = 5;
   let historyData = {}; 
@@ -964,6 +1054,7 @@
   let eventSchedules = [];
   let activeMatchCourtMeta = null;
   let activeTodayEventId = "";
+  let setupCourtDraft = { courtId: "", courtName: "", courtSurface: "", courtNumber: "", sourceLabel: "" };
   let newCourtSurface = "オムニ";
   let editingCourtIdx = -1;
   let editingCourtSurface = "オムニ";
@@ -1618,16 +1709,23 @@
           playerSelect.value = '4';
         }
         currentSlots = [null, null, null, null];
+        if (todayEvents[0]) {
+          setSetupCourtDraftFromEvent(todayEvents[0]);
+        } else {
+          setSetupCourtDraftFromMeta(null);
+        }
       }
       showScreen('setup');
     }
   }
 
   window.enterSetupFromMatch = function() {
+      setSetupCourtDraftFromMeta(activeMatchCourtMeta);
       window.backupSetupState = {
           slots: [...currentSlots],
           courtCount: document.getElementById('courtCount').value,
-          playerCount: document.getElementById('playerCount').value
+          playerCount: document.getElementById('playerCount').value,
+          courtDraft: { ...setupCourtDraft }
       };
       showScreen('setup');
   };
@@ -1644,6 +1742,9 @@
               for(let i=8; i<=16; i++) selectEl.innerHTML += `<option value="${i}">${i}人</option>`;
           }
           selectEl.value = window.backupSetupState.playerCount;
+          if (window.backupSetupState.courtDraft) {
+              setupCourtDraft = { ...window.backupSetupState.courtDraft };
+          }
           window.backupSetupState = null;
       }
       showScreen('match');
@@ -1672,6 +1773,9 @@
             for(let i=8; i<=16; i++) selectEl.innerHTML += `<option value="${i}">${i}人</option>`;
         }
         selectEl.value = window.backupSetupState.playerCount;
+        if (window.backupSetupState.courtDraft) {
+            setupCourtDraft = { ...window.backupSetupState.courtDraft };
+        }
         window.backupSetupState = null;
     }
 
@@ -1691,6 +1795,7 @@
         currentSlots = Array(cnt).fill(null);
       }
       renderTodayScheduleBanner();
+      renderSetupCourtInputs();
       renderSlots();
     }
     if(id === 'courts') {
@@ -1877,6 +1982,7 @@
     const pc = document.getElementById('playerCount');
     const count = parseInt((pc && pc.value) ? pc.value : (currentSlots.length || 4), 10);
     currentSlots = Array(count).fill(null);
+    setSetupCourtDraftFromMeta(null);
     renderSlots();
   };
 
@@ -1884,6 +1990,7 @@
     if(confirm("【注意】この日のスコアは実績に保存されずに消去されます。\n本当にリセットしますか？")) { 
       schedule=[]; showingRounds=5; window.editMode={}; matchDateStr="";
       activeMatchCourtMeta = null; activeTodayEventId = "";
+      setupCourtDraft = { courtId: "", courtName: "", courtSurface: "", courtNumber: "", sourceLabel: "" };
       currentSlots = []; initSetup(false); saveData(); 
       document.getElementById('post-reset-nav').style.display = 'block';
       document.getElementById('match-control-btns').style.display = 'none';
@@ -1917,6 +2024,7 @@
       
       schedule=[]; showingRounds=5; window.editMode={}; matchDateStr="";
       activeMatchCourtMeta = null; activeTodayEventId = "";
+      setupCourtDraft = { courtId: "", courtName: "", courtSurface: "", courtNumber: "", sourceLabel: "" };
       currentSlots = []; initSetup(false); saveData();
       alert("実績を保存しました！お疲れ様でした🎾");
       
@@ -1967,11 +2075,14 @@
     let guestCounter = 1;
     let finalNames = currentSlots.map((n, i) => n || `ゲスト${guestCounter++}`);
     
+    const draftCourtMeta = getCurrentSetupCourtMeta();
     if(mode === 'reset' || schedule.length === 0) { 
       finalNames = shuffleArray(finalNames); 
       currentSlots = [...finalNames];
       matchDateStr = new Date().toLocaleDateString('ja-JP');
-      activeMatchCourtMeta = getActiveTodayCourtMeta();
+      activeMatchCourtMeta = draftCourtMeta;
+    } else if (mode === 'continue') {
+      activeMatchCourtMeta = draftCourtMeta;
     }
     const count = finalNames.length;
     const courts = parseInt(document.getElementById('courtCount').value);
@@ -2023,7 +2134,14 @@
     area.innerHTML = '';
     
     if (schedule.length > 0) {
-      area.innerHTML += `<div style="text-align:center; font-weight:bold; color:var(--text-muted); margin-bottom:10px; font-size:13px;">📅 生成日: ${matchDateStr || '未設定'}</div>`;
+      const hasCourtMeta = activeMatchCourtMeta && (activeMatchCourtMeta.courtName || activeMatchCourtMeta.courtNumber || activeMatchCourtMeta.courtSurface);
+      const courtInfoHtml = hasCourtMeta
+        ? `<div style="text-align:center; margin-top:-4px; margin-bottom:10px; font-size:12.5px; color:var(--text-main); display:flex; justify-content:center; align-items:center; flex-wrap:wrap; gap:6px;">
+            ${(activeMatchCourtMeta.courtName || activeMatchCourtMeta.courtNumber) ? `<span>🏟️ <strong>${escapeHtml(formatCourtLabel(activeMatchCourtMeta))}</strong></span>` : ''}
+            ${getSurfaceBadgeHtml(activeMatchCourtMeta.courtSurface)}
+          </div>`
+        : '';
+      area.innerHTML += `<div style="text-align:center; font-weight:bold; color:var(--text-muted); margin-bottom:10px; font-size:13px;">📅 生成日: ${matchDateStr || '未設定'}</div>${courtInfoHtml}`;
       
       const latestParticipants = schedule[schedule.length - 1].roundParticipants;
       const mappingHtml = latestParticipants.map((name, i) => `${circledNums[i]} ${name}`).join(' / ');
@@ -2192,11 +2310,11 @@
 
   function getMatchSurface(m) {
     if (!m) return "";
+    if (m.courtSurface) return String(m.courtSurface).trim();
     if (m.courtId) {
       const ct = allCourts.find(c => c.id === m.courtId);
       if (ct && ct.surface) return String(ct.surface).trim();
     }
-    if (m.courtSurface) return String(m.courtSurface).trim();
     if (m.courtName) {
       const ct = allCourts.find(c => c.name === m.courtName);
       if (ct && ct.surface) return String(ct.surface).trim();
@@ -2871,11 +2989,46 @@
     return `<span class="surface-badge ${cls}">${escapeHtml(surface)}</span>`;
   }
 
+  function parseCourtNumbers(raw) {
+    if (Array.isArray(raw)) {
+      return Array.from(new Set(raw.map(v => parseInt(v, 10)).filter(n => !isNaN(n) && n >= 1 && n <= 16))).sort((a, b) => a - b);
+    }
+    const str = String(raw || '').trim();
+    if (!str) return [];
+    const nums = [];
+    for (let i = 0; i < circledNums.length; i++) {
+      if (str.includes(circledNums[i])) nums.push(i + 1);
+    }
+    const normalized = str.replace(/[０-９]/g, ch => String.fromCharCode(ch.charCodeAt(0) - 0xFEE0));
+    const matches = normalized.match(/\d+/g);
+    if (matches) {
+      matches.forEach(m => {
+        const n = parseInt(m, 10);
+        if (!isNaN(n) && n >= 1 && n <= 16) nums.push(n);
+      });
+    }
+    return Array.from(new Set(nums)).sort((a, b) => a - b);
+  }
+
+  function formatCourtNumbersCircled(raw) {
+    const nums = parseCourtNumbers(raw);
+    if (nums.length > 0) {
+      return nums.map(n => circledNums[n - 1] || String(n)).join('');
+    }
+    return String(raw || '').trim();
+  }
+
+  function buildSurfaceOptionsHtml(selectedVal) {
+    const cur = String(selectedVal || '').trim();
+    const list = [...COURT_SURFACES];
+    if (cur && !list.includes(cur)) list.push(cur);
+    return `<option value="" ${cur === '' ? 'selected' : ''}>サーフェイス未設定</option>` +
+      list.map(s => `<option value="${escapeHtml(s)}" ${cur === s ? 'selected' : ''}>${escapeHtml(s)}</option>`).join('');
+  }
+
   function formatCourtLabel(ev) {
     const name = (ev.courtName || '').trim();
-    const numStr = String(ev.courtNumber || '').trim();
-    const numInt = parseInt(numStr, 10);
-    const circled = (numInt >= 1 && numInt <= 15) ? circledNums[numInt - 1] : (numStr ? numStr : '');
+    const circled = formatCourtNumbersCircled(ev.courtNumber);
     if (name && circled) return `${name}${circled}`;
     if (name) return name;
     if (circled) return `コート${circled}`;
@@ -3022,22 +3175,27 @@
     }
     const target = allCourts[editingCourtIdx];
     const oldName = target.name;
+    const oldSurface = target.surface || '';
     target.name = newName;
     target.surface = editingCourtSurface || 'オムニ';
 
-    // 紐づく予定と実績データのコート名・種別も同期更新
+    // 紐づく予定と実績データのコート名・種別も同期更新（手動変更されたサーフェイスは維持）
     eventSchedules.forEach(ev => {
       if (ev.courtId === target.id || (!ev.courtId && ev.courtName === oldName)) {
         ev.courtId = target.id;
         ev.courtName = target.name;
-        ev.courtSurface = target.surface;
+        if (!ev.courtSurface || ev.courtSurface === oldSurface) {
+          ev.courtSurface = target.surface;
+        }
       }
     });
     Object.keys(historyData).forEach(dateKey => {
       (historyData[dateKey] || []).forEach(m => {
         if (m.courtId === target.id) {
           m.courtName = target.name;
-          m.courtSurface = target.surface;
+          if (!m.courtSurface || m.courtSurface === oldSurface) {
+            m.courtSurface = target.surface;
+          }
         }
       });
     });
@@ -3357,8 +3515,8 @@
     if (matched) {
       out.courtId = matched.id;
       out.courtName = matched.name;
-      out.courtSurface = matched.surface || 'その他';
-    } else if (rawName) {
+      out.courtSurface = (raw.courtSurface !== undefined && raw.courtSurface !== '') ? raw.courtSurface : (matched.surface || 'その他');
+    } else if (rawName || raw.courtSurface) {
       out.courtName = rawName;
       out.courtSurface = raw.courtSurface || '';
     }
@@ -3598,9 +3756,10 @@
         }).join('')}
       `;
 
+      const selectedNums = parseCourtNumbers(st.courtNumber);
       const numButtons = [''].concat(Array.from({ length: 15 }, (_, idx) => String(idx + 1)));
       const numGridHtml = numButtons.map(num => {
-        const isSel = String(st.courtNumber || '') === num;
+        const isSel = num === '' ? (selectedNums.length === 0) : selectedNums.includes(Number(num));
         const label = num === '' ? '空白' : num;
         return `<button type="button" class="court-num-btn ${isSel ? 'selected' : ''}" onclick="selectWizardCourtNumber('${num}')">${label}</button>`;
       }).join('');
@@ -3611,10 +3770,13 @@
         ${allCourts.length === 0 ? `<div style="font-size:11px; color:var(--text-muted); margin-bottom:8px;">※よく使うコートはメニューの「🏟️ コートを登録・編集」から登録しておけます。</div>` : ''}
         <div style="margin-bottom:14px;">
           <label style="font-size:12px; font-weight:700; color:var(--text-muted); display:block; margin-bottom:4px;">またはその場で手入力（空白可）:</label>
-          <input type="text" id="wizManualCourt" value="${escapeHtml(st.courtName)}" placeholder="例: 東雲、春日丘" oninput="onWizardManualCourtInput(this.value)" style="margin-bottom:0; padding:11px;">
+          <div class="court-surface-row">
+            <input type="text" id="wizManualCourt" value="${escapeHtml(st.courtName)}" placeholder="例: 東雲、春日丘" oninput="onWizardManualCourtInput(this.value)">
+            <select id="wizCourtSurface" onchange="onWizardCourtSurfaceChange(this.value)" aria-label="サーフェイス選択">${buildSurfaceOptionsHtml(st.courtSurface)}</select>
+          </div>
         </div>
         <div style="margin-bottom:16px;">
-          <div style="font-size:12px; font-weight:700; color:var(--text-muted); margin-bottom:4px;">コート番号（空白または 1〜15）:</div>
+          <div style="font-size:12px; font-weight:700; color:var(--text-muted); margin-bottom:4px;">コート番号（空白または 1〜15・複数選択可）:</div>
           <div class="court-num-grid">${numGridHtml}</div>
         </div>
         <div style="display:flex; gap:8px;">
@@ -3704,17 +3866,7 @@
     renderEventWizard();
   };
 
-  window.onWizardManualCourtInput = function(val) {
-    const trimmed = val.trim();
-    const matched = allCourts.find(c => c.name === trimmed);
-    eventWizardState.courtName = val;
-    if (matched) {
-      eventWizardState.courtId = matched.id;
-      eventWizardState.courtSurface = matched.surface || 'その他';
-    } else {
-      eventWizardState.courtId = '';
-      eventWizardState.courtSurface = '';
-    }
+  function updateWizardPreviewBar() {
     const previewParts = [
       `📅 <strong>${eventWizardState.date ? escapeHtml(formatDisplayDate(eventWizardState.date, true)) : '未選択'}</strong>`,
       `⏰ ${escapeHtml(formatTimeLabel(eventWizardState) || '未設定')}`,
@@ -3722,10 +3874,40 @@
     ];
     const bar = document.getElementById('eventWizardPreview');
     if (bar) bar.innerHTML = previewParts.join(' ／ ');
+  }
+
+  window.onWizardManualCourtInput = function(val) {
+    const trimmed = val.trim();
+    const matched = allCourts.find(c => c.name === trimmed);
+    eventWizardState.courtName = val;
+    if (matched) {
+      eventWizardState.courtId = matched.id;
+      eventWizardState.courtSurface = matched.surface || 'その他';
+      const surfEl = document.getElementById('wizCourtSurface');
+      if (surfEl) surfEl.value = eventWizardState.courtSurface;
+    } else {
+      eventWizardState.courtId = '';
+    }
+    updateWizardPreviewBar();
+  };
+
+  window.onWizardCourtSurfaceChange = function(val) {
+    eventWizardState.courtSurface = val || '';
+    updateWizardPreviewBar();
   };
 
   window.selectWizardCourtNumber = function(num) {
-    eventWizardState.courtNumber = num;
+    if (!num) {
+      eventWizardState.courtNumber = '';
+    } else {
+      const target = parseInt(num, 10);
+      const current = parseCourtNumbers(eventWizardState.courtNumber);
+      const idx = current.indexOf(target);
+      if (idx >= 0) current.splice(idx, 1);
+      else current.push(target);
+      current.sort((a, b) => a - b);
+      eventWizardState.courtNumber = current.join(',');
+    }
     renderEventWizard();
   };
 
@@ -3751,7 +3933,8 @@
       : allCourts.find(c => c.name === cleanCourtName);
 
     const resolvedCourtId = matchedCourt ? matchedCourt.id : '';
-    const resolvedSurface = matchedCourt ? (matchedCourt.surface || '') : '';
+    const resolvedSurface = (st.courtSurface || '').trim();
+    const resolvedCourtNumber = parseCourtNumbers(st.courtNumber).join(',') || String(st.courtNumber || '').trim();
     const resolvedStart = st.startTime || '7:00';
     const resolvedEnd = st.endTime || '9:00';
 
@@ -3764,7 +3947,7 @@
         target.courtId = resolvedCourtId;
         target.courtName = cleanCourtName;
         target.courtSurface = resolvedSurface;
-        target.courtNumber = String(st.courtNumber || '');
+        target.courtNumber = resolvedCourtNumber;
         target.memo = (st.memo || '').trim();
       }
     } else {
@@ -3776,7 +3959,7 @@
         courtId: resolvedCourtId,
         courtName: cleanCourtName,
         courtSurface: resolvedSurface,
-        courtNumber: String(st.courtNumber || ''),
+        courtNumber: resolvedCourtNumber,
         memo: (st.memo || '').trim(),
         responses: {},
         createdAt: new Date().toISOString()
@@ -4307,6 +4490,7 @@
     }
     activeTodayEventId = targetEv.id;
     applyEventOkMembersToSlots(targetEv);
+    setSetupCourtDraftFromEvent(targetEv);
   }
 
   window.selectTodayEventForSetup = function(evId) {
@@ -4314,6 +4498,7 @@
     if (!ev) return;
     activeTodayEventId = ev.id;
     applyEventOkMembersToSlots(ev);
+    setSetupCourtDraftFromEvent(ev);
     renderTodayScheduleBanner();
     renderSlots();
   };
@@ -4331,12 +4516,14 @@
       if (fallback) {
         targetEv = fallback;
       } else {
-        alert('本日の予定に「◯」の回答がまだありません。');
+        setSetupCourtDraftFromEvent(targetEv);
+        alert('本日の予定に「◯」の回答がまだありません。（開催コート・サーフェイスは反映しました）');
         return;
       }
     }
     activeTodayEventId = targetEv.id;
     applyEventOkMembersToSlots(targetEv);
+    setSetupCourtDraftFromEvent(targetEv);
     renderTodayScheduleBanner();
     renderSlots();
   };
@@ -4374,6 +4561,8 @@
       `;
     }
 
+    const todaySyncBtnHtml = `<button type="button" class="btn-today-sync" onclick="reloadTodayAttendanceToSetup()"><span class="btn-today-sync-main">📥 当日情報取得</span><span class="btn-today-sync-sub">（コート・参加者）</span></button>`;
+
     if (okCount > 0) {
       const extraNote = okCount > 16 ? `（上限16名まで反映）` : (okCount < 4 ? `（最低4名枠のため空枠あり）` : '');
       banner.style.display = 'block';
@@ -4383,7 +4572,7 @@
             📅 <strong>本日の予定（${escapeHtml(label)}）</strong>の「◯」<strong>${okCount}名</strong>が登録されています${extraNote}<br>
             <span style="font-size:11px;">※△は無視しています。タップで自由に修正できます。</span>
           </div>
-          <button type="button" class="small outline" style="flex-shrink:0; background:#fff;" onclick="reloadTodayAttendanceToSetup()">📥 参加者情報取得</button>
+          ${todaySyncBtnHtml}
         </div>
         ${switcherHtml}
       `;
@@ -4392,7 +4581,7 @@
       banner.innerHTML = `
         <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:6px;">
           <div style="flex:1; min-width:0;">📅 本日の予定（${escapeHtml(label)}）は登録されていますが、「◯」の回答がまだ0名です。手動でメンバーを選択してください。</div>
-          <button type="button" class="small outline" style="flex-shrink:0; background:#fff;" onclick="reloadTodayAttendanceToSetup()">📥 参加者情報取得</button>
+          ${todaySyncBtnHtml}
         </div>
         ${switcherHtml}
       `;
@@ -4403,39 +4592,170 @@
     if (!ev) return null;
     const linked = ev.courtId ? allCourts.find(c => c.id === ev.courtId) : allCourts.find(c => c.name === ev.courtName);
     const courtName = linked ? linked.name : (ev.courtName || '');
-    const courtSurface = linked ? (linked.surface || '') : (ev.courtSurface || '');
+    const courtSurface = (ev.courtSurface !== undefined && ev.courtSurface !== '')
+      ? String(ev.courtSurface).trim()
+      : (linked ? (linked.surface || '') : '');
     const courtId = linked ? linked.id : (ev.courtId || '');
     const courtNumber = String(ev.courtNumber || '');
-    if (!courtName && !courtSurface) return null;
+    if (!courtName && !courtSurface && !courtNumber) return null;
     return { courtId, courtName, courtSurface, courtNumber, eventId: ev.id || '' };
   }
+
+  function setSetupCourtDraftFromMeta(meta, sourceLabel = '') {
+    if (!meta) {
+      setupCourtDraft = { courtId: "", courtName: "", courtSurface: "", courtNumber: "", sourceLabel: "" };
+    } else {
+      setupCourtDraft = {
+        courtId: meta.courtId || "",
+        courtName: meta.courtName || "",
+        courtSurface: meta.courtSurface || "",
+        courtNumber: String(meta.courtNumber || ""),
+        sourceLabel: sourceLabel || ""
+      };
+    }
+    renderSetupCourtInputs();
+  }
+
+  function setSetupCourtDraftFromEvent(ev) {
+    if (!ev) {
+      setSetupCourtDraftFromMeta(null);
+      return;
+    }
+    const meta = extractCourtMetaFromEvent(ev);
+    const labelParts = [formatDisplayDate(ev.date, false), formatTimeLabel(ev)].filter(Boolean).join(' ');
+    const srcText = `📅 ${labelParts} のスケジュールから読込済`;
+    if (meta) {
+      setSetupCourtDraftFromMeta(meta, srcText);
+    } else {
+      setupCourtDraft = { courtId: "", courtName: "", courtSurface: "", courtNumber: "", sourceLabel: `${srcText}（コート未設定）` };
+      renderSetupCourtInputs();
+    }
+  }
+
+  function getCurrentSetupCourtMeta() {
+    const cleanName = (setupCourtDraft.courtName || '').trim();
+    const cleanSurface = (setupCourtDraft.courtSurface || '').trim();
+    const cleanNum = String(setupCourtDraft.courtNumber || '').trim();
+    if (!cleanName && !cleanSurface && !cleanNum) return null;
+    const matched = setupCourtDraft.courtId
+      ? allCourts.find(c => c.id === setupCourtDraft.courtId && c.name === cleanName)
+      : allCourts.find(c => c.name === cleanName);
+    return {
+      courtId: matched ? matched.id : '',
+      courtName: cleanName,
+      courtSurface: cleanSurface,
+      courtNumber: cleanNum
+    };
+  }
+
+  function renderSetupCourtChipsOnly() {
+    const chipsEl = document.getElementById('setupCourtChips');
+    if (!chipsEl) return;
+    if (!allCourts.length) {
+      chipsEl.style.display = 'none';
+      chipsEl.innerHTML = '';
+      return;
+    }
+    const cleanName = (setupCourtDraft.courtName || '').trim();
+    chipsEl.style.display = 'flex';
+    chipsEl.innerHTML = allCourts.map(c => {
+      const isSel = (setupCourtDraft.courtId === c.id) || (cleanName && c.name === cleanName);
+      return `<button type="button" class="chip-btn ${isSel ? 'selected' : ''}" onclick="selectSetupRegisteredCourt('${c.id}')">${escapeHtml(c.name)}</button>`;
+    }).join('');
+  }
+
+  function renderSetupCourtInputs() {
+    const nameEl = document.getElementById('setupCourtName');
+    const surfEl = document.getElementById('setupCourtSurface');
+    const hintEl = document.getElementById('setupCourtSourceHint');
+    if (nameEl && nameEl.value !== (setupCourtDraft.courtName || '')) {
+      nameEl.value = setupCourtDraft.courtName || '';
+    }
+    if (surfEl) {
+      surfEl.innerHTML = buildSurfaceOptionsHtml(setupCourtDraft.courtSurface || '');
+      surfEl.value = setupCourtDraft.courtSurface || '';
+    }
+    renderSetupCourtChipsOnly();
+    if (hintEl) {
+      const parts = [];
+      if (setupCourtDraft.sourceLabel) parts.push(setupCourtDraft.sourceLabel);
+      const circled = formatCourtNumbersCircled(setupCourtDraft.courtNumber);
+      if (circled) parts.push(`コート番号: ${circled}`);
+      if (parts.length > 0) {
+        hintEl.style.display = 'block';
+        hintEl.textContent = parts.join(' ／ ');
+      } else {
+        hintEl.style.display = 'none';
+        hintEl.textContent = '';
+      }
+    }
+  }
+
+  window.onSetupCourtNameInput = function(val) {
+    const trimmed = val.trim();
+    const matched = allCourts.find(c => c.name === trimmed);
+    setupCourtDraft.courtName = val;
+    setupCourtDraft.sourceLabel = '';
+    setupCourtDraft.courtNumber = '';
+    if (matched) {
+      setupCourtDraft.courtId = matched.id;
+      setupCourtDraft.courtSurface = matched.surface || 'その他';
+      const surfEl = document.getElementById('setupCourtSurface');
+      if (surfEl) surfEl.value = setupCourtDraft.courtSurface;
+    } else {
+      setupCourtDraft.courtId = '';
+    }
+    renderSetupCourtChipsOnly();
+    const hintEl = document.getElementById('setupCourtSourceHint');
+    if (hintEl) { hintEl.style.display = 'none'; hintEl.textContent = ''; }
+  };
+
+  window.onSetupCourtSurfaceChange = function(val) {
+    setupCourtDraft.courtSurface = val || '';
+  };
+
+  window.selectSetupRegisteredCourt = function(courtId) {
+    const c = allCourts.find(ct => ct.id === courtId);
+    if (!c) return;
+    setupCourtDraft = {
+      courtId: c.id,
+      courtName: c.name,
+      courtSurface: c.surface || 'その他',
+      courtNumber: '',
+      sourceLabel: ''
+    };
+    renderSetupCourtInputs();
+  };
 
   function getActiveTodayCourtMeta() {
     const todayEvents = getTodayEvents();
     if (!todayEvents.length) return null;
     const ev = todayEvents.find(e => e.id === activeTodayEventId)
-      || todayEvents.find(e => e.courtName || e.courtId)
+      || todayEvents.find(e => e.courtName || e.courtId || e.courtSurface)
       || todayEvents[0];
     return extractCourtMetaFromEvent(ev);
   }
 
   function resolveCourtMetaForHistory(dateKey) {
-    // 1. 組合せ生成時に保持していた本日コート情報（最新のコートマスタで補正）
-    if (activeMatchCourtMeta && (activeMatchCourtMeta.courtName || activeMatchCourtMeta.courtId)) {
+    // 1. 組合せ生成時に保持していたコート情報（手動変更したサーフェイスを優先）
+    if (activeMatchCourtMeta && (activeMatchCourtMeta.courtName || activeMatchCourtMeta.courtId || activeMatchCourtMeta.courtSurface || activeMatchCourtMeta.courtNumber)) {
       const linked = activeMatchCourtMeta.courtId
         ? allCourts.find(c => c.id === activeMatchCourtMeta.courtId)
-        : allCourts.find(c => c.name === activeMatchCourtMeta.courtName);
+        : (activeMatchCourtMeta.courtName ? allCourts.find(c => c.name === activeMatchCourtMeta.courtName) : null);
+      const resolvedSurface = (activeMatchCourtMeta.courtSurface !== undefined && activeMatchCourtMeta.courtSurface !== '')
+        ? String(activeMatchCourtMeta.courtSurface).trim()
+        : (linked ? (linked.surface || '') : '');
       return {
         courtId: linked ? linked.id : (activeMatchCourtMeta.courtId || ''),
         courtName: linked ? linked.name : (activeMatchCourtMeta.courtName || ''),
-        courtSurface: linked ? (linked.surface || '') : (activeMatchCourtMeta.courtSurface || ''),
+        courtSurface: resolvedSurface,
         courtNumber: activeMatchCourtMeta.courtNumber || ''
       };
     }
     // 2. 保存日（または生成日）のスケジュールから検索
     const dayEvents = sortEventsAsc(eventSchedules).filter(ev => ev.date === dateKey);
-    const ev = dayEvents.find(e => e.id === activeTodayEventId && (e.courtName || e.courtId))
-      || dayEvents.find(e => e.courtName || e.courtId);
+    const ev = dayEvents.find(e => e.id === activeTodayEventId && (e.courtName || e.courtId || e.courtSurface))
+      || dayEvents.find(e => e.courtName || e.courtId || e.courtSurface);
     if (ev) return extractCourtMetaFromEvent(ev);
     return null;
   }
@@ -4502,6 +4822,7 @@
       if(isSetupScreen) {
         document.getElementById('btnContinueGenerate').style.display = 'block';
         renderTodayScheduleBanner();
+        renderSetupCourtChipsOnly();
         renderSlots();
       }
     } else { 
@@ -4513,6 +4834,7 @@
       if(isSetupScreen) {
         document.getElementById('btnContinueGenerate').style.display = 'none';
         renderTodayScheduleBanner();
+        renderSetupCourtChipsOnly();
         renderSlots();
       }
     }
