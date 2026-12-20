@@ -2,7 +2,7 @@
 <html lang="ja">
 <head>
   <meta charset="utf-8" />
-  <title>🎾TenniMatch v4.9.08 </title>
+  <title>🎾TenniMatch v4.9.09 </title>
   <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no" />
 
   <link rel="manifest" href="manifest.json">
@@ -96,31 +96,6 @@
     .ranking-table th { background: #5f6368; color: #fff; padding: 8px 4px; white-space: nowrap; }
     .ranking-table td { border-bottom: 1px solid var(--border); padding: 12px 4px; text-align: center; }
     
-    /* お絵描きゲーム用CSS */
-    .drawing-container { margin-bottom: 15px; padding: 10px; }
-    .drawing-toggle { width: 100%; background: linear-gradient(135deg, #fff7d6, #ffe69a); color: #7a5200; border: 2px solid #fbbc04; padding: 13px 12px; border-radius: 14px; font-weight: bold; cursor: pointer; transition: 0.2s; box-shadow: 0 3px 0 #d99a00, 0 4px 8px rgba(0,0,0,0.08); }
-    .drawing-toggle:active { transform: translateY(2px); box-shadow: 0 1px 0 #d99a00; }
-    .drawing-area { display: none; background: #fff; padding: 15px; border-radius: 12px; border: 1px solid var(--border); margin-top: 8px; animation: fadeIn 0.3s ease; }
-    .drawing-area.active { display: block; }
-    #drawingCanvas { border: 2px solid var(--border); background: #fff; cursor: crosshair; touch-action: none; width: 100%; max-width: 300px; height: 300px; margin: 0 auto; display: block; border-radius: 8px; }
-    .guess-history { margin-top: 10px; font-size: 13px; text-align: left; background: #f8f9fa; padding: 10px; border-radius: 8px; max-height: 150px; overflow-y: auto; }
-    .guess-item { padding: 6px 0; border-bottom: 1px dashed var(--border); }
-    .guess-item:last-child { border-bottom: none; }
-    .guess-item.wrong { color: var(--danger-text); }
-    .guess-item.correct { color: var(--success); font-weight: bold; }
-    
-    #drawing-score-banner {
-      background: #fff; border: 2px solid var(--secondary); color: var(--text-main); font-weight: bold;
-      text-align: center; padding: 10px; border-radius: 12px; margin-bottom: 15px; cursor: pointer; transition: 0.2s;
-    }
-    #drawing-score-banner:active { transform: scale(0.98); }
-    .drawing-history-list { max-height: 52vh; overflow-y: auto; padding-right: 2px; }
-    .drawing-history-list .guess-item { background: transparent; }
-    .drawing-confirm-overlay { position:fixed; inset:0; background:rgba(0,0,0,0.55); z-index:1200; display:flex; align-items:center; justify-content:center; padding:20px; box-sizing:border-box; }
-    .drawing-confirm-card { width:100%; max-width:340px; background:#fff; border-radius:16px; padding:20px; box-shadow:0 8px 30px rgba(0,0,0,0.2); text-align:center; }
-    .drawing-confirm-buttons { display:flex; gap:10px; margin-top:18px; }
-    .drawing-confirm-buttons button { flex:1; }
-
     /* === v4.9.00 スケジュール・出欠・コート管理用CSS === */
     button.success { background: var(--success); color: #fff; }
     .btn-save-record {
@@ -665,7 +640,7 @@
 
         navigator.serviceWorker.register('sw.js')
           .then(reg => {
-            console.log('v4.9.08 PWA Registered!');
+            console.log('v4.9.09 PWA Registered!');
             reg.addEventListener('updatefound', () => {
               const installingWorker = reg.installing;
               installingWorker.addEventListener('statechange', () => {
@@ -684,7 +659,7 @@
     window.addEventListener('DOMContentLoaded', () => {
       const headerTitle = document.getElementById('headerTitle');
       if (headerTitle && isTestEnv) {
-        headerTitle.innerHTML = '🎾TenniMatch v4.9.08 <span class="env-badge">試験環境</span>';
+        headerTitle.innerHTML = '🎾TenniMatch v4.9.09 <span class="env-badge">試験環境</span>';
       }
     });
   </script>
@@ -692,7 +667,7 @@
 <body>
 
 <header>
-  <div id="headerTitle">🎾TenniMatch v4.9.08</div>
+  <div id="headerTitle">🎾TenniMatch v4.9.09</div>
   <div id="roomInfo" style="display:none;">
     <span>部屋: <strong id="roomIdDisplay">---</strong></span>
     <button class="small outline" onclick="openShareModal()">🔗URLの共有</button>
@@ -840,14 +815,6 @@
     <button onclick="showScreen('menu')" class="outline" style="flex:1; font-size:11px;">🔙 メニューへ戻る</button>
   </div>
 
-  <!-- ★お絵描きミニゲーム★ -->
-  <div class="card drawing-container">
-    <button class="drawing-toggle" onclick="toggleDrawingGame()">🎨 お絵描きミニゲーム開始</button>
-    <div id="drawing-area" class="drawing-area">
-      <div id="drawing-content"></div>
-    </div>
-  </div>
-
   <div class="card" style="padding: 15px;">
     <h3 style="margin: 0 0 15px 0; display:flex; align-items:center; gap:8px; color:var(--primary);">📋 試合組合せ＆スコア</h3>
     
@@ -939,7 +906,7 @@
   </div>
 </div>
 
-<!-- 共有/ランキング用 モーダル -->
+<!-- 共有用 モーダル -->
 <div id="shareModal" class="screen" style="position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.6); z-index:1000; display:none; justify-content:center; align-items:center; padding: 20px; box-sizing: border-box;">
   <div class="card" style="width: 100%; max-width: 400px; text-align: center; position:relative; margin:0;">
     <button onclick="closeShareModal()" style="position:absolute; top:10px; right:15px; background:transparent; color:var(--text-muted); font-size:24px; border:none; padding:0; line-height:1;">×</button>
@@ -953,7 +920,6 @@
     <div id="qrContainer" style="display:none; margin-top:20px; background:#f8f9fa; padding:15px; border-radius:12px; border:1px solid var(--border);">
       <div id="qrText" style="font-size:13px; color:var(--text-main); font-weight:bold; margin-bottom:10px;"></div>
       <img id="qrImage" src="" alt="QR Code" style="width:160px; height:160px; margin:0 auto; display:none;">
-      <div id="rankingContainer" style="display:none; margin-top:10px; max-height:300px; overflow-y:auto;"></div>
     </div>
   </div>
 </div>
@@ -1106,510 +1072,6 @@
 
   // 参加者フォロー期間状態
   let followUpPeriod = "1week";
-
-  // --- お絵描きミニゲーム用の状態と関数群 ---
-  // テニス関連50個 ＋ 一般50個 のお題リスト
-  const drawingThemes = [
-    { theme: "ラケット", hint: "カタカナ4文字" }, { theme: "テニスボール", hint: "カタカナ6文字" },
-    { theme: "ネット", hint: "カタカナ3文字" }, { theme: "コート", hint: "カタカナ3文字" },
-    { theme: "審判台", hint: "漢字3文字" }, { theme: "シューズ", hint: "カタカナ4文字" },
-    { theme: "ウェア", hint: "カタカナ3文字" }, { theme: "サンバイザー", hint: "カタカナ6文字" },
-    { theme: "リストバンド", hint: "カタカナ6文字" }, { theme: "グリップテープ", hint: "カタカナ7文字" },
-    { theme: "ガット", hint: "カタカナ3文字" }, { theme: "振動止め", hint: "漢字3文字" },
-    { theme: "ラケットバッグ", hint: "カタカナ7文字" }, { theme: "スコアボード", hint: "カタカナ6文字" },
-    { theme: "シングルスポール", hint: "カタカナ8文字" }, { theme: "ベースライン", hint: "カタカナ6文字" },
-    { theme: "サービスライン", hint: "カタカナ7文字" }, { theme: "センターマーク", hint: "カタカナ7文字" },
-    { theme: "アレーコート", hint: "カタカナ6文字" }, { theme: "アンパイア", hint: "カタカナ5文字" },
-    { theme: "線審", hint: "漢字2文字" }, { theme: "ボールボーイ", hint: "カタカナ6文字" },
-    { theme: "サーブ", hint: "カタカナ3文字" }, { theme: "フォアハンド", hint: "カタカナ6文字" },
-    { theme: "バックハンド", hint: "カタカナ6文字" }, { theme: "ボレー", hint: "カタカナ3文字" },
-    { theme: "スマッシュ", hint: "カタカナ5文字" }, { theme: "ロブ", hint: "カタカナ2文字" },
-    { theme: "ドロップショット", hint: "カタカナ8文字" }, { theme: "スライス", hint: "カタカナ4文字" },
-    { theme: "スピン", hint: "カタカナ3文字" }, { theme: "フラット", hint: "カタカナ4文字" },
-    { theme: "エース", hint: "カタカナ3文字" }, { theme: "フォルト", hint: "カタカナ4文字" },
-    { theme: "ダブルフォルト", hint: "カタカナ7文字" }, { theme: "レット", hint: "カタカナ3文字" },
-    { theme: "アウト", hint: "カタカナ3文字" }, { theme: "デュース", hint: "カタカナ4文字" },
-    { theme: "アドバンテージ", hint: "カタカナ7文字" }, { theme: "タイブレーク", hint: "カタカナ6文字" },
-    { theme: "マッチポイント", hint: "カタカナ7文字" }, { theme: "ブレークポイント", hint: "カタカナ8文字" },
-    { theme: "ゲームポイント", hint: "カタカナ7文字" }, { theme: "セットポイント", hint: "カタカナ7文字" },
-    { theme: "ラブゲーム", hint: "カタカナ5文字" }, { theme: "キープ", hint: "カタカナ3文字" },
-    { theme: "ブレーク", hint: "カタカナ4文字" }, { theme: "ラリー", hint: "カタカナ3文字" },
-    { theme: "素振り", hint: "漢字2文字" }, { theme: "球出し", hint: "漢字2文字" },
-    { theme: "りんご", hint: "ひらがな3文字" }, { theme: "みかん", hint: "ひらがな3文字" },
-    { theme: "バナナ", hint: "カタカナ3文字" }, { theme: "ぶどう", hint: "ひらがな3文字" },
-    { theme: "スイカ", hint: "カタカナ3文字" }, { theme: "メロン", hint: "カタカナ3文字" },
-    { theme: "いちご", hint: "ひらがな3文字" }, { theme: "犬", hint: "漢字1文字" },
-    { theme: "猫", hint: "漢字1文字" }, { theme: "うさぎ", hint: "ひらがな3文字" },
-    { theme: "ライオン", hint: "カタカナ4文字" }, { theme: "ゾウ", hint: "カタカナ2文字" },
-    { theme: "キリン", hint: "カタカナ3文字" }, { theme: "パンダ", hint: "カタカナ3文字" },
-    { theme: "コアラ", hint: "カタカナ3文字" }, { theme: "ペンギン", hint: "カタカナ4文字" },
-    { theme: "車", hint: "漢字1文字" }, { theme: "飛行機", hint: "漢字3文字" },
-    { theme: "自転車", hint: "漢字3文字" }, { theme: "電車", hint: "漢字2文字" },
-    { theme: "船", hint: "漢字1文字" }, { theme: "ヘリコプター", hint: "カタカナ6文字" },
-    { theme: "時計", hint: "漢字2文字" }, { theme: "テレビ", hint: "カタカナ3文字" },
-    { theme: "冷蔵庫", hint: "漢字3文字" }, { theme: "洗濯機", hint: "漢字3文字" },
-    { theme: "掃除機", hint: "漢字3文字" }, { theme: "パソコン", hint: "カタカナ4文字" },
-    { theme: "スマートフォン", hint: "カタカナ7文字" }, { theme: "カメラ", hint: "カタカナ3文字" },
-    { theme: "メガネ", hint: "カタカナ3文字" }, { theme: "帽子", hint: "漢字2文字" },
-    { theme: "靴", hint: "漢字1文字" }, { theme: "傘", hint: "漢字1文字" },
-    { theme: "カバン", hint: "カタカナ3文字" }, { theme: "鉛筆", hint: "漢字2文字" },
-    { theme: "消しゴム", hint: "ひらがな4文字" }, { theme: "ハサミ", hint: "カタカナ3文字" },
-    { theme: "本", hint: "漢字1文字" }, { theme: "ノート", hint: "カタカナ3文字" },
-    { theme: "机", hint: "漢字1文字" }, { theme: "椅子", hint: "漢字2文字" },
-    { theme: "太陽", hint: "漢字2文字" }, { theme: "月", hint: "漢字1文字" },
-    { theme: "星", hint: "漢字1文字" }, { theme: "雲", hint: "漢字1文字" },
-    { theme: "雨", hint: "漢字1文字" }, { theme: "雪", hint: "漢字1文字" },
-    { theme: "山", hint: "漢字1文字" }, { theme: "川", hint: "漢字1文字" }
-  ];
-
-  const defaultDrawingState = { status: 'idle', drawer: '', theme: '', hint: '', imageData: '', guesses: [], historyArchived: false };
-  let drawingState = { ...defaultDrawingState };
-  let drawingScores = {}; // 月毎の正解蓄積データ
-  let drawingHistory = []; // 完了したお絵描きの履歴
-  let isDrawingUIVisible = false;
-  let canvasCtx = null;
-  let isDrawing = false;
-
-  function escapeDrawingHtml(value) {
-    return String(value ?? '').replace(/[&<>'"]/g, ch => ({
-      '&':'&amp;', '<':'&lt;', '>':'&gt;', "'":'&#39;', '"':'&quot;'
-    }[ch]));
-  }
-
-  function scrollDrawingContentIntoView() {
-    const area = document.getElementById('drawing-area');
-    if(!area) return;
-    const top = area.getBoundingClientRect().top + window.pageYOffset - 78;
-    window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
-  }
-
-  function archiveCurrentDrawing() {
-    if(drawingState.status !== 'guessing' || !drawingState.imageData || drawingState.historyArchived) return false;
-    drawingHistory.push({
-      id: Date.now().toString(36) + Math.random().toString(36).slice(2, 7),
-      createdAt: new Date().toISOString(),
-      drawer: drawingState.drawer,
-      theme: drawingState.theme,
-      imageData: drawingState.imageData,
-      guesses: Array.isArray(drawingState.guesses) ? drawingState.guesses.map(g => ({ ...g })) : []
-    });
-    drawingState.historyArchived = true;
-    return true;
-  }
-
-  function renderDrawingHistoryHtml() {
-    if(!drawingHistory.length) {
-      return `<div style="padding:12px; text-align:center; color:var(--text-muted); font-size:12px; background:#f8f9fa; border-radius:10px;">まだお絵描き履歴はありません。<br>ゲームを完了すると、ここに絵と回答が保存されます。</div>`;
-    }
-
-    const sorted = [...drawingHistory].sort((a,b) => String(b.createdAt).localeCompare(String(a.createdAt)));
-    return sorted.map((h, index) => {
-      const created = h.createdAt ? new Date(h.createdAt).toLocaleString('ja-JP', { year:'numeric', month:'numeric', day:'numeric', hour:'2-digit', minute:'2-digit' }) : '';
-      const guesses = Array.isArray(h.guesses) ? h.guesses : [];
-      const guessHtml = guesses.length ? guesses.map(g => `
-        <div class="guess-item ${g.isCorrect ? 'correct' : 'wrong'}" style="font-size:12px;">
-          👤 ${escapeDrawingHtml(g.guesser)}：${escapeDrawingHtml(g.answer)} ｰ ${g.isCorrect ? '〇' : '×'}
-        </div>
-      `).join('') : `<div style="font-size:12px; color:#aaa;">回答なし</div>`;
-
-      return `
-        <div style="background:#fff; border:1px solid var(--border); border-radius:12px; padding:10px; margin-bottom:10px;">
-          <div style="font-size:11px; color:var(--text-muted); margin-bottom:5px;">${index + 1}回目　${escapeDrawingHtml(created)}</div>
-          <div style="font-size:13px; font-weight:bold; margin-bottom:8px;">🧑‍🎨 ${escapeDrawingHtml(h.drawer)} さん　お題：${escapeDrawingHtml(h.theme)}</div>
-          <img src="${h.imageData}" alt="お絵描き履歴" style="display:block; width:100%; max-width:180px; height:auto; border:1px solid var(--border); border-radius:8px; margin:0 auto 8px; background:#fff;" />
-          <div style="background:#f8f9fa; border-radius:8px; padding:6px 8px;">${guessHtml}</div>
-        </div>
-      `;
-    }).join('');
-  }
-
-  window.toggleDrawingGame = function() {
-    isDrawingUIVisible = !isDrawingUIVisible;
-    const area = document.getElementById('drawing-area');
-    const btn = document.querySelector('.drawing-toggle');
-    if(isDrawingUIVisible) {
-      area.classList.add('active');
-      btn.innerHTML = "▲ お絵描きミニゲームを閉じる";
-      renderDrawingUI();
-    } else {
-      area.classList.remove('active');
-      btn.innerHTML = "🎨 お絵描きミニゲーム開始";
-    }
-  };
-
-  window.renderDrawingUI = function() {
-    const content = document.getElementById('drawing-content');
-    if(!content) return;
-
-    const d = new Date();
-    const ym = `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}`;
-    let totalCorrect = 0;
-    if(drawingScores[ym]) {
-      Object.values(drawingScores[ym]).forEach(s => totalCorrect += Number(s.drawerPt || 0));
-    }
-    const scoreHtml = `
-      <div style="text-align:center; margin-bottom:15px; padding:8px 6px; background:#fffdf0; border:1px solid var(--secondary); border-radius:10px; font-size:14px; font-weight:bold;">
-        🏆今月の正解数 ${totalCorrect}問
-        <a href="javascript:void(0)" onclick="openDrawingRanking(); return false;" style="color:#1a73e8; text-decoration:underline; margin-left:6px; font-weight:bold;">履歴</a>
-      </div>
-    `;
-
-    if (drawingState.status === 'idle') {
-      content.innerHTML = `
-        ${scoreHtml}
-        <div style="text-align:center;">
-          <p style="font-size:12px; color:var(--text-muted); margin-bottom:15px;">お絵描きミニゲーム待機中</p>
-          <button onclick="startDrawingSelectName()">🖌 お題を見て絵描き開始</button>
-        </div>
-      `;
-    } else if (drawingState.status === 'drawing') {
-      if (drawingState.drawer === localStorage.getItem(storagePrefix + 'myTenniMatchName_drawing')) {
-        content.innerHTML = `
-          ${scoreHtml}
-          <div style="text-align:center;">
-            <h4 style="margin:5px 0 10px; color:var(--primary);">お題: ${escapeDrawingHtml(drawingState.theme)}</h4>
-            <p style="font-size:12px; color:var(--text-muted); margin-top:-5px;">(ヒント: ${escapeDrawingHtml(drawingState.hint)})</p>
-            <p style="font-size:11px; color:var(--text-muted); margin:0 0 8px;">${drawingState.imageData ? '📝 元の絵を残した状態です。書き足し・クリアができます。' : '自由に絵を描いてください。'}</p>
-            <canvas id="drawingCanvas" width="300" height="300"></canvas>
-            <div style="margin-top:15px; display:flex; gap:8px; justify-content:center; flex-wrap:wrap;">
-              <button class="outline small" onclick="clearCanvas()">🧹 クリア</button>
-              <button class="small" onclick="finishDrawing()">✅ 完了(出題)</button>
-              <button class="secondary small" onclick="changeDrawingTheme()">🎲 お題変更</button>
-            </div>
-          </div>
-        `;
-        initCanvas(drawingState.imageData || '');
-      } else {
-        content.innerHTML = `
-          ${scoreHtml}
-          <div style="text-align:center; padding:20px;">
-            <p style="font-weight:bold; color:var(--primary); font-size:16px;">🧑‍🎨 ${escapeDrawingHtml(drawingState.drawer)} さんがお絵描き中...</p>
-            <p style="font-size:12px; color:var(--text-muted); margin-bottom:15px;">完成するまでお待ちください</p>
-            <button class="outline danger-zone" onclick="resetDrawingGame()">リセット</button>
-          </div>
-        `;
-      }
-    } else if (drawingState.status === 'guessing') {
-      let guessesHtml = '';
-      (Array.isArray(drawingState.guesses) ? drawingState.guesses : []).forEach(g => {
-        guessesHtml += `<div class="guess-item ${g.isCorrect ? 'correct' : 'wrong'}">
-          👤 ${escapeDrawingHtml(g.guesser)} : 「${escapeDrawingHtml(g.answer)}」 - ${g.isCorrect ? '✅ 正解！' : '❌ 不正解'}
-        </div>`;
-      });
-
-      const hasCorrect = (Array.isArray(drawingState.guesses) ? drawingState.guesses : []).some(g => g.isCorrect);
-
-      content.innerHTML = `
-        ${scoreHtml}
-        <div style="text-align:center;">
-          <h4 style="margin:5px 0 10px;">出題者: ${escapeDrawingHtml(drawingState.drawer)}</h4>
-          ${!hasCorrect ? `<p style="font-weight:bold; color:var(--primary); font-size:16px; margin-bottom:10px;">💡 ヒント: ${escapeDrawingHtml(drawingState.hint)}</p>` : ''}
-          <img src="${drawingState.imageData}" style="width:100%; max-width:300px; border:2px solid var(--border); border-radius:8px; margin-bottom:15px;" />
-          ${hasCorrect ? `
-            <h3 style="color:var(--success); margin-bottom:15px;">🎉 正解が出ました！<br><span style="font-size:14px; color:#555;">(お題: ${escapeDrawingHtml(drawingState.theme)})</span></h3>
-            <button class="outline" onclick="resetDrawingGame()">🔄 新しいゲームを始める</button>
-          ` : `
-            <div style="display:flex; gap:8px; justify-content:center; flex-wrap:wrap;">
-              <button onclick="startGuessSelectName()">💡 回答する</button>
-              <button class="secondary" onclick="startRedrawSelectName()">✏️ 絵を書き直す</button>
-              <button class="outline danger-zone" onclick="resetDrawingGame()">やめる</button>
-            </div>
-          `}
-          <div class="guess-history">
-            ${guessesHtml || '<div style="color:#aaa; text-align:center;">まだ回答がありません</div>'}
-          </div>
-        </div>
-      `;
-    }
-  };
-
-  window.startDrawingSelectName = function() {
-    const content = document.getElementById('drawing-content');
-    content.innerHTML = `
-      <div style="text-align:center;">
-        <h4 style="margin-bottom:15px;">あなたは誰ですか？</h4>
-        <div style="display:flex; flex-wrap:wrap; gap:8px; justify-content:center;">
-          ${allMembers.map(m => `<button class="outline small" onclick="becomeDrawer('${String(m).replace(/'/g, "\\'")}')">${escapeDrawingHtml(m)}</button>`).join('')}
-        </div>
-        <button class="muted small" style="margin-top:20px;" onclick="renderDrawingUI()">キャンセル</button>
-      </div>
-    `;
-    setTimeout(scrollDrawingContentIntoView, 30);
-  };
-
-  window.becomeDrawer = function(name) {
-    localStorage.setItem(storagePrefix + 'myTenniMatchName_drawing', name);
-    const randomItem = drawingThemes[Math.floor(Math.random() * drawingThemes.length)];
-    drawingState = {
-      ...defaultDrawingState,
-      status: 'drawing',
-      drawer: name,
-      theme: randomItem.theme,
-      hint: randomItem.hint,
-      imageData: '',
-      guesses: [],
-      historyArchived: false
-    };
-    saveData();
-    renderDrawingUI();
-  };
-
-  window.changeDrawingTheme = function() {
-    if (drawingState.status !== 'drawing') return;
-
-    const old = document.getElementById('drawing-confirm-overlay');
-    if(old) old.remove();
-
-    const overlay = document.createElement('div');
-    overlay.id = 'drawing-confirm-overlay';
-    overlay.className = 'drawing-confirm-overlay';
-    overlay.innerHTML = `
-      <div class="drawing-confirm-card">
-        <div style="font-size:18px; font-weight:bold; color:var(--text-main);">🎲 お題を変更しますか？</div>
-        <div style="font-size:12px; color:var(--text-muted); margin-top:8px;">今の絵と回答履歴はリセットされます。</div>
-        <div class="drawing-confirm-buttons">
-          <button onclick="confirmDrawingThemeChange(true)">はい</button>
-          <button class="outline" onclick="confirmDrawingThemeChange(false)">いいえ</button>
-        </div>
-      </div>
-    `;
-    document.body.appendChild(overlay);
-  };
-
-  window.confirmDrawingThemeChange = function(shouldChange) {
-    const overlay = document.getElementById('drawing-confirm-overlay');
-    if(overlay) overlay.remove();
-    if(!shouldChange || drawingState.status !== 'drawing') return;
-
-    const currentTheme = drawingState.theme;
-    let randomItem;
-    if (drawingThemes.length > 1) {
-      do {
-        randomItem = drawingThemes[Math.floor(Math.random() * drawingThemes.length)];
-      } while (randomItem.theme === currentTheme);
-    } else {
-      randomItem = drawingThemes[0];
-    }
-
-    drawingState.theme = randomItem.theme;
-    drawingState.hint = randomItem.hint;
-    drawingState.imageData = '';
-    drawingState.guesses = [];
-    drawingState.historyArchived = false;
-
-    saveData();
-    renderDrawingUI();
-  };
-
-  window.startGuessSelectName = function() {
-    const content = document.getElementById('drawing-content');
-    content.innerHTML = `
-      <div style="text-align:center;">
-        <h4 style="margin-bottom:15px;">回答する人を選んでください</h4>
-        <div style="display:flex; flex-wrap:wrap; gap:8px; justify-content:center;">
-          ${allMembers.map(m => `<button class="outline small" onclick="submitGuess('${String(m).replace(/'/g, "\\'")}')">${escapeDrawingHtml(m)}</button>`).join('')}
-        </div>
-        <button class="muted small" style="margin-top:20px;" onclick="renderDrawingUI()">キャンセル</button>
-      </div>
-    `;
-    setTimeout(scrollDrawingContentIntoView, 30);
-  };
-
-  window.startRedrawSelectName = function() {
-    const content = document.getElementById('drawing-content');
-    content.innerHTML = `
-      <div style="text-align:center;">
-        <h4 style="margin-bottom:10px;">絵を書き直す人を選んでください</h4>
-        <p style="font-size:12px; color:var(--text-muted); margin:0 0 15px;">出題者本人だけが書き直せます。</p>
-        <div style="display:flex; flex-wrap:wrap; gap:8px; justify-content:center;">
-          ${allMembers.map(m => `<button class="outline small" onclick="startRedrawForName('${String(m).replace(/'/g, "\\'")}')">${escapeDrawingHtml(m)}</button>`).join('')}
-        </div>
-        <button class="muted small" style="margin-top:20px;" onclick="renderDrawingUI()">キャンセル</button>
-      </div>
-    `;
-    setTimeout(scrollDrawingContentIntoView, 30);
-  };
-
-  window.startRedrawForName = function(name) {
-    if(name !== drawingState.drawer) {
-      alert('出題者以外は書き直しできません');
-      renderDrawingUI();
-      return;
-    }
-
-    localStorage.setItem(storagePrefix + 'myTenniMatchName_drawing', name);
-    drawingState.status = 'drawing';
-    saveData();
-    renderDrawingUI();
-    setTimeout(scrollDrawingContentIntoView, 30);
-  };
-
-  window.submitGuess = function(guesserName) {
-    const ans = prompt(`${guesserName}さんの回答を入力してください:`);
-    if (!ans) {
-      renderDrawingUI();
-      return;
-    }
-    const isCorrect = (ans.trim() === drawingState.theme);
-    if(!Array.isArray(drawingState.guesses)) drawingState.guesses = [];
-    drawingState.guesses.push({ guesser: guesserName, answer: ans.trim(), isCorrect: isCorrect });
-
-    if(isCorrect) {
-      alert("🎉 正解！！！");
-
-      const d = new Date();
-      const ym = `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}`;
-      if(!drawingScores[ym]) drawingScores[ym] = {};
-      if(!drawingScores[ym][drawingState.drawer]) drawingScores[ym][drawingState.drawer] = { drawerPt: 0, guesserPt: 0 };
-      if(!drawingScores[ym][guesserName]) drawingScores[ym][guesserName] = { drawerPt: 0, guesserPt: 0 };
-
-      drawingScores[ym][drawingState.drawer].drawerPt += 1;
-      drawingScores[ym][guesserName].guesserPt += 1;
-
-      archiveCurrentDrawing();
-      updateDrawingScoreBanner();
-    } else {
-      alert("❌ ざんねん、不正解...");
-    }
-
-    saveData();
-    renderDrawingUI();
-  };
-
-  window.initCanvas = function(existingImageData = '') {
-    const canvas = document.getElementById('drawingCanvas');
-    if(!canvas) return;
-    canvasCtx = canvas.getContext('2d');
-    canvasCtx.lineCap = 'round';
-    canvasCtx.lineJoin = 'round';
-    canvasCtx.lineWidth = 4;
-    canvasCtx.strokeStyle = '#000';
-
-    canvasCtx.fillStyle = '#fff';
-    canvasCtx.fillRect(0, 0, canvas.width, canvas.height);
-
-    if(existingImageData) {
-      const img = new Image();
-      img.onload = () => {
-        if(document.getElementById('drawingCanvas') !== canvas || !canvasCtx) return;
-        canvasCtx.drawImage(img, 0, 0, canvas.width, canvas.height);
-      };
-      img.src = existingImageData;
-    }
-
-    let pos = { x: 0, y: 0 };
-
-    function getPos(e) {
-      const rect = canvas.getBoundingClientRect();
-      const clientX = e.touches ? e.touches[0].clientX : e.clientX;
-      const clientY = e.touches ? e.touches[0].clientY : e.clientY;
-      return { x: (clientX - rect.left) * (canvas.width / rect.width), y: (clientY - rect.top) * (canvas.height / rect.height) };
-    }
-
-    function startDraw(e) { e.preventDefault(); isDrawing = true; pos = getPos(e); }
-    function draw(e) {
-      e.preventDefault();
-      if (!isDrawing) return;
-      const newPos = getPos(e);
-      canvasCtx.beginPath();
-      canvasCtx.moveTo(pos.x, pos.y);
-      canvasCtx.lineTo(newPos.x, newPos.y);
-      canvasCtx.stroke();
-      pos = newPos;
-    }
-    function stopDraw(e) { if(e) e.preventDefault(); isDrawing = false; }
-
-    canvas.addEventListener('mousedown', startDraw);
-    canvas.addEventListener('mousemove', draw);
-    canvas.addEventListener('mouseup', stopDraw);
-    canvas.addEventListener('mouseout', stopDraw);
-
-    canvas.addEventListener('touchstart', startDraw, {passive: false});
-    canvas.addEventListener('touchmove', draw, {passive: false});
-    canvas.addEventListener('touchend', stopDraw, {passive: false});
-    canvas.addEventListener('touchcancel', stopDraw, {passive: false});
-  };
-
-  window.clearCanvas = function() {
-    const canvas = document.getElementById('drawingCanvas');
-    if(canvas && canvasCtx) {
-      canvasCtx.fillStyle = '#fff';
-      canvasCtx.fillRect(0, 0, canvas.width, canvas.height);
-    }
-  };
-
-  window.finishDrawing = function() {
-    const canvas = document.getElementById('drawingCanvas');
-    if(canvas) {
-      const dataUrl = canvas.toDataURL('image/png');
-      drawingState.imageData = dataUrl;
-      drawingState.status = 'guessing';
-      drawingState.historyArchived = false;
-      saveData();
-      renderDrawingUI();
-    }
-  };
-
-  window.resetDrawingGame = function() {
-    if(!confirm("お絵描きゲームをリセットして最初からにしますか？")) return;
-
-    const archived = archiveCurrentDrawing();
-    drawingState = { ...defaultDrawingState };
-    if(archived) saveData();
-    else saveData();
-    renderDrawingUI();
-  };
-
-  window.updateDrawingScoreBanner = function() {
-    // スコア表示はお絵描きミニゲームを開いたときに renderDrawingUI() 内で更新します。
-  };
-
-  window.openDrawingRanking = function() {
-    const d = new Date();
-    const m = d.getMonth() + 1;
-    const ym = `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}`;
-    const data = drawingScores[ym] || {};
-
-    let list = Object.keys(data).map(name => {
-      const drawerPt = Number(data[name].drawerPt || 0);
-      const guesserPt = Number(data[name].guesserPt || 0);
-      return { name, drawerPt, guesserPt, total: drawerPt + guesserPt };
-    });
-    list.sort((a,b) => b.total - a.total);
-
-    let rankingHtml = `<table class="ranking-table"><tr><th>名前</th><th>画伯pt</th><th>名探偵pt</th><th>合計</th></tr>`;
-    list.forEach(item => {
-      rankingHtml += `<tr><td style="text-align:left;">${escapeDrawingHtml(item.name)}</td><td>${item.drawerPt}</td><td>${item.guesserPt}</td><td><strong>${item.total}</strong></td></tr>`;
-    });
-    rankingHtml += `</table>`;
-
-    const historyHtml = `
-      <div style="margin-top:18px; border-top:2px solid var(--border); padding-top:14px;">
-        <h4 style="margin:0 0 10px; color:var(--primary); font-size:14px;">🖼 これまでのお絵描き履歴</h4>
-        <div class="drawing-history-list">${renderDrawingHistoryHtml()}</div>
-      </div>
-    `;
-
-    document.getElementById('shareModalTitle').innerText = `🎨 ${m}月 お絵描き履歴`;
-    document.getElementById('shareButtons').style.display = 'none';
-    document.getElementById('qrContainer').style.display = 'block';
-    document.getElementById('qrImage').style.display = 'none';
-    document.getElementById('qrText').style.display = 'none';
-    const rc = document.getElementById('rankingContainer');
-    rc.style.display = 'block';
-    rc.style.maxHeight = '70vh';
-    rc.style.overflowY = 'auto';
-    rc.innerHTML = `
-      <div>
-        <h4 style="margin:0 0 8px; color:var(--primary); font-size:14px;">📊 個人履歴</h4>
-        ${rankingHtml}
-      </div>
-      ${historyHtml}
-    `;
-
-    document.getElementById('shareModal').style.display = 'flex';
-  };
-  // --- お絵描きミニゲームここまで ---
 
   window.initApp = async function() {
     const params = new URLSearchParams(window.location.search);
@@ -1831,7 +1293,6 @@
         renderMatches();
         document.getElementById('post-reset-nav').style.display = (schedule.length === 0) ? 'block' : 'none';
         document.getElementById('match-control-btns').style.display = (schedule.length === 0) ? 'none' : 'flex';
-        updateDrawingScoreBanner();
     }
     if(id === 'stats') { 
         initStatsYear(isFromMenu); 
@@ -2900,9 +2361,6 @@
     document.getElementById('shareModal').style.display = 'flex';
     document.getElementById('shareButtons').style.display = 'flex';
     document.getElementById('qrContainer').style.display = 'none';
-    document.getElementById('rankingContainer').style.display = 'none';
-    document.getElementById('rankingContainer').style.maxHeight = '';
-    document.getElementById('rankingContainer').style.overflowY = '';
     document.getElementById('shareModalTitle').innerText = '🔗 URLの共有';
   };
 
@@ -2934,9 +2392,6 @@
       document.getElementById('qrContainer').style.display = 'block';
       document.getElementById('qrImage').style.display = 'block';
       document.getElementById('qrText').style.display = 'block';
-      document.getElementById('rankingContainer').style.display = 'none';
-      document.getElementById('rankingContainer').style.maxHeight = '';
-      document.getElementById('rankingContainer').style.overflowY = '';
       document.getElementById('shareModalTitle').innerText = '✅ コピー完了';
     }).catch(err => {
       alert("コピーに失敗しました。");
@@ -2947,9 +2402,6 @@
     document.getElementById('shareModal').style.display = 'flex';
     document.getElementById('shareButtons').style.display = 'none';
     document.getElementById('qrContainer').style.display = 'none';
-    document.getElementById('rankingContainer').style.display = 'none';
-    document.getElementById('rankingContainer').style.maxHeight = '';
-    document.getElementById('rankingContainer').style.overflowY = '';
     document.getElementById('shareModalTitle').innerText = '🔗 URLの共有';
     executeShare('tool');
   };
@@ -4802,7 +4254,6 @@
       allMembers, schedule, showingRounds,
       currentSlots: schedule.length > 0 ? currentSlots : [],
       historyData, matchDateStr,
-      drawingState, drawingScores, drawingHistory,
       allCourts, eventSchedules, activeMatchCourtMeta
     });
   }
@@ -4814,11 +4265,6 @@
     showingRounds = data.showingRounds || 5; 
     historyData = data.historyData || {};
     matchDateStr = data.matchDateStr || "";
-    drawingState = { ...defaultDrawingState, ...(data.drawingState || {}) };
-    drawingState.guesses = Array.isArray(drawingState.guesses) ? drawingState.guesses : [];
-    drawingState.historyArchived = Boolean(drawingState.historyArchived);
-    drawingScores = data.drawingScores || {};
-    drawingHistory = Array.isArray(data.drawingHistory) ? data.drawingHistory : [];
     allCourts = Array.isArray(data.allCourts) ? data.allCourts : [];
     eventSchedules = Array.isArray(data.eventSchedules) ? data.eventSchedules : [];
     activeMatchCourtMeta = data.activeMatchCourtMeta || null;
@@ -4846,10 +4292,6 @@
     if (isScheduleScreen) renderScheduleScreen();
     if (isScheduleManageScreen) renderScheduleManageScreen();
     
-    if (isDrawingUIVisible) {
-      renderDrawingUI();
-    }
-    
     if(schedule.length > 0) {
       if(isMatchScreen) {
         renderMatches();
@@ -4876,8 +4318,6 @@
       }
     }
     
-    updateDrawingScoreBanner();
-
     if(document.getElementById('screen-stats').classList.contains('active')) renderStats();
     if(document.getElementById('screen-history-edit').classList.contains('active')) renderHistoryMatches();
   }
