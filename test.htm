@@ -2,7 +2,7 @@
 <html lang="ja">
 <head>
   <meta charset="utf-8" />
-  <title>🎾TenniMatch v4.9.07 </title>
+  <title>🎾TenniMatch v4.9.08 </title>
   <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no" />
 
   <link rel="manifest" href="manifest.json">
@@ -288,6 +288,19 @@
     .schedule-detail-row td {
       padding: 0 10px 12px 10px; background: #f8fbff;
       border-bottom: 1.5px solid #dbeafe;
+    }
+    /* === v4.9.08 スケジュール一覧 過去分の表示/非表示トグル === */
+    button.past-toggle-btn {
+      width: 100%; margin: 0 0 8px 0; padding: 7px 12px; border-radius: 10px;
+      font-size: 12.5px; font-weight: 600; background: #f8f9fa; color: var(--text-muted);
+      border: 1px dashed var(--border);
+    }
+    button.past-toggle-btn.open {
+      background: #fff; border-style: solid;
+    }
+    .schedule-all-past-note {
+      text-align: center; padding: 16px 14px; background: #f8f9fa; border: 1px dashed var(--border);
+      border-radius: 12px; color: var(--text-muted); font-size: 13px; line-height: 1.6; margin-bottom: 8px;
     }
 
     /* 開催日の編集・削除 専用画面用リスト */
@@ -652,7 +665,7 @@
 
         navigator.serviceWorker.register('sw.js')
           .then(reg => {
-            console.log('v4.9.07 PWA Registered!');
+            console.log('v4.9.08 PWA Registered!');
             reg.addEventListener('updatefound', () => {
               const installingWorker = reg.installing;
               installingWorker.addEventListener('statechange', () => {
@@ -671,7 +684,7 @@
     window.addEventListener('DOMContentLoaded', () => {
       const headerTitle = document.getElementById('headerTitle');
       if (headerTitle && isTestEnv) {
-        headerTitle.innerHTML = '🎾TenniMatch v4.9.07 <span class="env-badge">試験環境</span>';
+        headerTitle.innerHTML = '🎾TenniMatch v4.9.08 <span class="env-badge">試験環境</span>';
       }
     });
   </script>
@@ -679,7 +692,7 @@
 <body>
 
 <header>
-  <div id="headerTitle">🎾TenniMatch v4.9.07</div>
+  <div id="headerTitle">🎾TenniMatch v4.9.08</div>
   <div id="roomInfo" style="display:none;">
     <span>部屋: <strong id="roomIdDisplay">---</strong></span>
     <button class="small outline" onclick="openShareModal()">🔗URLの共有</button>
@@ -1059,6 +1072,7 @@
   let editingCourtIdx = -1;
   let editingCourtSurface = "オムニ";
   let expandedEventIds = {};
+  let showPastEvents = false; // スケジュール一覧で過去日程を表示するか（初期は折り畳み）
   let scheduleViewYear = new Date().getFullYear();
   let scheduleViewMonth = new Date().getMonth();
   let lastSyncedSlotsJson = "";
@@ -1806,6 +1820,7 @@
         const nowD = new Date();
         scheduleViewYear = nowD.getFullYear();
         scheduleViewMonth = nowD.getMonth();
+        showPastEvents = false;
       }
       renderScheduleScreen();
     }
@@ -3321,7 +3336,23 @@
       return;
     }
 
-    const rowsHtml = monthEvents.map(ev => {
+    // 過去日程は初期状態で折り畳み、ボタンで表示/非表示を切り替える
+    const pastCount = monthEvents.filter(ev => ev.date < todayKey).length;
+    const visibleEvents = showPastEvents ? monthEvents : monthEvents.filter(ev => ev.date >= todayKey);
+    const pastToggleHtml = pastCount > 0
+      ? `<button type="button" class="past-toggle-btn ${showPastEvents ? 'open' : ''}" onclick="togglePastEvents()">${showPastEvents ? '▲ 過去分を非表示' : `▼ 過去分を表示（${pastCount}件）`}</button>`
+      : '';
+
+    if (!visibleEvents.length) {
+      areaEl.innerHTML = `
+        ${pastToggleHtml}
+        <div class="schedule-all-past-note">
+          ${escapeHtml(formatShortYearMonth(scheduleViewYear, scheduleViewMonth))} の開催予定はすべて終了しています。
+        </div>`;
+      return;
+    }
+
+    const rowsHtml = visibleEvents.map(ev => {
       const isToday = ev.date === todayKey;
       const isPast = ev.date < todayKey;
       const isExpanded = Boolean(expandedEventIds[ev.id]);
@@ -3364,6 +3395,7 @@
     }).join('');
 
     areaEl.innerHTML = `
+      ${pastToggleHtml}
       <div class="schedule-table-wrap">
         <table class="schedule-table">
           <thead>
@@ -3385,6 +3417,11 @@
 
   window.toggleEventDetail = function(eventId) {
     expandedEventIds[eventId] = !expandedEventIds[eventId];
+    renderScheduleScreen();
+  };
+
+  window.togglePastEvents = function() {
+    showPastEvents = !showPastEvents;
     renderScheduleScreen();
   };
 
