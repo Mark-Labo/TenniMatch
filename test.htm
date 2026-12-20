@@ -2,7 +2,7 @@
 <html lang="ja">
 <head>
   <meta charset="utf-8" />
-  <title>🎾TenniMatch v4.9.10 </title>
+  <title>🎾TenniMatch v4.9.11 </title>
   <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no" />
 
   <link rel="manifest" href="manifest.json">
@@ -90,8 +90,41 @@
     .score-input { width: 50px !important; height: 50px !important; text-align: center; font-size: 22px !important; padding: 0 !important;
       margin: 0 !important; border-radius: 8px !important; }
     .score-dropdown { width: 50px !important; height: 24px !important; font-size: 11px !important; padding: 0 4px !important; margin: 0 !important; border-radius: 6px !important; background: #fff; text-align: center; text-align-last: center; }
-    .rest-info { margin-top: 10px; font-size: 11px; color: var(--text-muted); text-align: center;
-      border-top: 1px dashed var(--border); padding-top: 8px; }
+    .rest-info { margin-top: 10px; font-size: 13px; color: var(--text-muted); text-align: center;
+      border-top: 1px dashed var(--border); padding-top: 8px; overflow-wrap: anywhere; }
+
+    /* === v4.9.11 組合せ表示の刷新：チームごとの横長行で名前を広く表示（文字サイズ拡大時も折り返して切れない） === */
+    .match-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
+    .match-head-title { font-weight: 700; color: var(--text-muted); font-size: 13px; letter-spacing: 0.5px; }
+    button.combo-edit-btn { background: #fff; color: var(--text-muted); border: 1px solid var(--border); font-size: 12px; font-weight: 600; padding: 6px 12px; border-radius: 16px; margin-left: auto; }
+    button.combo-edit-btn.active { background: var(--success); color: #fff; border-color: var(--success); }
+    .match-card.combo-editing { border-left-color: var(--secondary); }
+    .combo-edit-hint { font-size: 12px; color: #92400e; background: #fef3c7; border: 1px solid #f59e0b; border-radius: 8px; padding: 6px 10px; margin-bottom: 10px; line-height: 1.5; }
+    .dup-warn { display: none; font-size: 12px; font-weight: 700; color: var(--danger-text); background: var(--danger-bg); border-radius: 8px; padding: 6px 10px; margin-bottom: 10px; }
+    .court-box { background: #f8f9fa; border-radius: 12px; padding: 10px; margin-bottom: 10px; }
+    .court-box.locked { border-left: 4px solid var(--success); }
+    .court-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin-bottom: 8px; }
+    .court-label { font-size: 13px; font-weight: 700; color: var(--primary); }
+    .court-head button.small { margin-left: auto; padding: 5px 12px; }
+    .team-row { display: flex; align-items: center; gap: 8px; background: #fff; border: 1px solid var(--border); border-radius: 10px; padding: 8px 8px 8px 10px; }
+    .team-row.win { border-color: #a8dab5; background: #f1faf3; }
+    .team-players { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 6px; }
+    .player-line { display: flex; align-items: flex-start; gap: 8px; min-width: 0; font-size: 16px; font-weight: 600; line-height: 1.4; }
+    .p-num { flex: 0 0 auto; min-width: 1.5em; height: 1.5em; padding: 0 0.2em; box-sizing: border-box; border-radius: 999px; background: var(--primary); color: #fff;
+      font-size: 0.8em; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; margin-top: 0.15em; }
+    .p-name { flex: 1 1 auto; min-width: 0; overflow-wrap: anywhere; word-break: normal; }
+    select.player-select { flex: 1 1 auto; width: 100%; min-width: 0; margin: 0; padding: 8px 10px; font-size: 16px; font-weight: 600; border-radius: 8px; background: #fff; border: 2px solid var(--secondary); }
+    select.player-select.dup { border-color: var(--danger); background: var(--danger-bg); }
+    .team-score { flex: 0 0 auto; display: flex; align-items: center; gap: 4px; }
+    .team-score:empty { display: none; }
+    .team-score .score-input { width: 52px !important; height: 48px !important; }
+    .score-val { min-width: 1.6em; text-align: center; font-size: 28px; font-weight: 800; line-height: 1.1; padding: 0 6px; }
+    .team-row.win .score-val { color: var(--success); }
+    .team-row.lose .score-val { color: var(--text-muted); }
+    .score-pick { position: relative; flex: 0 0 auto; width: 34px; height: 48px; border: 2px solid var(--border); border-radius: 8px; background: #fff;
+      display: inline-flex; align-items: center; justify-content: center; color: var(--primary); font-size: 14px; box-sizing: border-box; }
+    .score-pick select { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; padding: 0; opacity: 0; border: none; cursor: pointer; font-size: 16px; }
+    .vs-sep { text-align: center; font-size: 11px; font-weight: 800; color: var(--text-muted); letter-spacing: 2px; margin: 4px 0; }
     .ranking-table { width: 100%; border-collapse: collapse; font-size: 12px; }
     .ranking-table th { background: #5f6368; color: #fff; padding: 8px 4px; white-space: nowrap; }
     .ranking-table td { border-bottom: 1px solid var(--border); padding: 12px 4px; text-align: center; }
@@ -640,7 +673,7 @@
 
         navigator.serviceWorker.register('sw.js')
           .then(reg => {
-            console.log('v4.9.10 PWA Registered!');
+            console.log('v4.9.11 PWA Registered!');
             reg.addEventListener('updatefound', () => {
               const installingWorker = reg.installing;
               installingWorker.addEventListener('statechange', () => {
@@ -659,7 +692,7 @@
     window.addEventListener('DOMContentLoaded', () => {
       const headerTitle = document.getElementById('headerTitle');
       if (headerTitle && isTestEnv) {
-        headerTitle.innerHTML = '🎾TenniMatch v4.9.10 <span class="env-badge">試験環境</span>';
+        headerTitle.innerHTML = '🎾TenniMatch v4.9.11 <span class="env-badge">試験環境</span>';
       }
     });
   </script>
@@ -667,7 +700,7 @@
 <body>
 
 <header>
-  <div id="headerTitle">🎾TenniMatch v4.9.10</div>
+  <div id="headerTitle">🎾TenniMatch v4.9.11</div>
   <div id="roomInfo" style="display:none;">
     <span>部屋: <strong id="roomIdDisplay">---</strong></span>
     <button class="small outline" onclick="openShareModal()">🔗URLの共有</button>
@@ -1010,6 +1043,7 @@
   let allMembers = [], currentSlots = [], schedule = [], showingRounds = 5;
   let historyData = {}; 
   window.editMode = {};
+  window.comboEditMode = {}; // v4.9.11: MATCHごとの組合せ編集モード
   const circledNums = ["①","②","③","④","⑤","⑥","⑦","⑧","⑨","⑩","⑪","⑫","⑬","⑭","⑮","⑯"];
   let matchDateStr = "";
   
@@ -1464,7 +1498,7 @@
 
   function resetAllMatches() {
     if(confirm("【注意】この日のスコアは実績に保存されずに消去されます。\n本当にリセットしますか？")) { 
-      schedule=[]; showingRounds=5; window.editMode={}; matchDateStr="";
+      schedule=[]; showingRounds=5; window.editMode={}; window.comboEditMode={}; matchDateStr="";
       activeMatchCourtMeta = null; activeTodayEventId = "";
       setupCourtDraft = { courtId: "", courtName: "", courtSurface: "", courtNumber: "", sourceLabel: "" };
       currentSlots = []; initSetup(false); saveData(); 
@@ -1498,7 +1532,7 @@
       if(!historyData[dateKey]) historyData[dateKey] = [];
       historyData[dateKey] = historyData[dateKey].concat(matchesToSave);
       
-      schedule=[]; showingRounds=5; window.editMode={}; matchDateStr="";
+      schedule=[]; showingRounds=5; window.editMode={}; window.comboEditMode={}; matchDateStr="";
       activeMatchCourtMeta = null; activeTodayEventId = "";
       setupCourtDraft = { courtId: "", courtName: "", courtSurface: "", courtNumber: "", sourceLabel: "" };
       currentSlots = []; initSetup(false); saveData();
@@ -1592,7 +1626,58 @@
      const newPIdx = schedule[ri].roundParticipants.indexOf(newName) + 1;
      schedule[ri].matches[mi][team][pIndex] = { pIdx: newPIdx, name: newName };
      saveData();
+     refreshDupHighlight(ri);
   };
+
+  // v4.9.11: 組合せは通常「表示のみ」。MATCHごとの「組合せ編集」でのみ選手を変更できる
+  function getDupNamesInRound(ri) {
+    if (!schedule[ri]) return [];
+    const names = schedule[ri].matches.flatMap(m => [...m.team1, ...m.team2].map(p => p.name));
+    return [...new Set(names.filter((n, i) => names.indexOf(n) !== i))];
+  }
+  window.refreshDupHighlight = function(ri) {
+    const dups = new Set(getDupNamesInRound(ri));
+    document.querySelectorAll(`select.player-select[data-round="${ri}"]`).forEach(sel => sel.classList.toggle('dup', dups.has(sel.value)));
+    const warn = document.getElementById(`dupwarn-${ri}`);
+    if (warn) warn.style.display = dups.size > 0 ? 'block' : 'none';
+  };
+  window.startComboEdit = function(ri) {
+    window.comboEditMode[ri] = true;
+    renderMatches();
+  };
+  window.finishComboEdit = function(ri) {
+    if (getDupNamesInRound(ri).length > 0 && !confirm('同じ選手が重複しています。このまま確定しますか？')) return;
+    delete window.comboEditMode[ri];
+    renderMatches();
+  };
+
+  // v4.9.11: スコア入力欄（数字入力＋▼一覧選択）を生成
+  function buildScorePickerHtml(inputId, value, saveJs) {
+    const opts = [0,1,2,3,4,5,6,7].map(n => `<option value="${n}">${n}</option>`).join('');
+    return `<input type="number" inputmode="numeric" id="${inputId}" class="score-input" value="${value ?? ''}" placeholder="＊" autocomplete="off" aria-label="スコア入力" onchange="${saveJs}">
+      <span class="score-pick"><span aria-hidden="true">▼</span>
+        <select aria-label="スコアを一覧から選択" onchange="document.getElementById('${inputId}').value=this.value; ${saveJs}; this.value='none';">
+          <option value="none" selected disabled>選択</option><option value="">＊(クリア)</option>${opts}
+        </select>
+      </span>`;
+  }
+
+  // v4.9.11: 選手1行（番号バッジ＋名前）を生成。名前は幅いっぱいに表示し、収まらない場合は折り返す
+  function buildPlayerLineHtml(p) {
+    const num = p && p.pIdx ? `<span class="p-num">${p.pIdx}</span>` : '';
+    return `<div class="player-line">${num}<span class="p-name">${escapeHtml(p ? p.name : '')}</span></div>`;
+  }
+
+  // v4.9.11: チーム行（左：選手2名、右：スコア）を生成
+  function buildTeamRowHtml(playersHtml, scoreHtml, resultClass) {
+    return `<div class="team-row ${resultClass || ''}"><div class="team-players">${playersHtml}</div><div class="team-score">${scoreHtml}</div></div>`;
+  }
+  function getResultClasses(s0, s1) {
+    if (s0 === null || s0 === undefined || s1 === null || s1 === undefined) return ['', ''];
+    if (s0 > s1) return ['win', 'lose'];
+    if (s0 < s1) return ['lose', 'win'];
+    return ['', ''];
+  }
 
   window.autoSaveScore = function(ri, mi) {
     const v0 = document.getElementById(`s-${ri}-${mi}-0`).value;
@@ -1628,64 +1713,51 @@
     
     schedule.forEach((r, ri) => {
       if(ri >= showingRounds) return;
-      let roundHtml = `<div class="card match-card"><div style="font-weight:700; color:var(--text-muted); font-size:11px; margin-bottom:10px;">MATCH ${ri+1}</div>`;
+      const isComboEdit = !!window.comboEditMode[ri];
+      let roundHtml = `<div class="card match-card ${isComboEdit ? 'combo-editing' : ''}">
+        <div class="match-head">
+          <span class="match-head-title">MATCH ${ri+1}</span>
+          ${isComboEdit
+            ? `<button type="button" class="combo-edit-btn active" onclick="finishComboEdit(${ri})">✓ 編集完了</button>`
+            : `<button type="button" class="combo-edit-btn" onclick="startComboEdit(${ri})">✏️ 組合せ編集</button>`}
+        </div>
+        ${isComboEdit ? `<div class="combo-edit-hint">名前をタップして選手を変更できます。終わったら「編集完了」を押してください。</div>
+          <div class="dup-warn" id="dupwarn-${ri}">⚠️ 同じ選手が重複しています</div>` : ''}`;
       
       r.matches.forEach((m, mi) => {
         const isEdit = window.editMode[`${ri}-${mi}`];
         const s0 = m.score[0], s1 = m.score[1], isLocked = !isEdit && s0 !== null;
         
-        const renderTeam = (teamKey) => {
-          if (isLocked) {
-             return `${circledNums[m[teamKey][0].pIdx-1]} ${m[teamKey][0].name}<br>${circledNums[m[teamKey][1].pIdx-1]} ${m[teamKey][1].name}`;
-          } else {
-             const getOpts = (curP) => r.roundParticipants.map((n, idx) => `<option value="${n}" ${curP.name===n?'selected':''}>${circledNums[idx]} ${n}</option>`).join('');
-             return `
-               <select onchange="changePlayer(${ri}, ${mi}, '${teamKey}', 0, this.value)" style="width:100%; margin-bottom:4px; font-size:12px; padding:4px;">${getOpts(m[teamKey][0])}</select>
-               <select onchange="changePlayer(${ri}, ${mi}, '${teamKey}', 1, this.value)" style="width:100%; margin-bottom:0; font-size:12px; padding:4px;">${getOpts(m[teamKey][1])}</select>
-             `;
-          }
-        };
+        const renderPlayers = (teamKey) => m[teamKey].map((p, pi) => {
+          if (!isComboEdit) return buildPlayerLineHtml(p);
+          const opts = r.roundParticipants.map((n, idx) => `<option value="${escapeHtml(n)}" ${p.name===n?'selected':''}>${circledNums[idx] || (idx+1)} ${escapeHtml(n)}</option>`).join('');
+          return `<div class="player-line"><select class="player-select" data-round="${ri}" aria-label="選手を変更" onchange="changePlayer(${ri}, ${mi}, '${teamKey}', ${pi}, this.value)">${opts}</select></div>`;
+        }).join('');
+        // 組合せ編集中は未入力スコア欄を隠し、選手選択欄を横幅いっぱいに使う
+        const renderScore = (si) => isLocked
+          ? `<span class="score-val">${si === 0 ? s0 : s1}</span>`
+          : isComboEdit ? ''
+          : buildScorePickerHtml(`s-${ri}-${mi}-${si}`, si === 0 ? s0 : s1, `autoSaveScore(${ri},${mi})`);
+        const [rc0, rc1] = isLocked ? getResultClasses(s0, s1) : ['', ''];
+        const showHead = r.matches.length > 1 || isLocked;
 
-        roundHtml += `<div style="margin-bottom:8px; padding:10px; background:#f8f9fa; border-radius:12px; ${isLocked?'border-left:4px solid var(--success);':''}">
-          ${r.matches.length > 1 ? `<div style="font-size:10px; font-weight:bold; color:var(--primary);">コート ${mi+1}</div>`:''}
-            <div class="match-flex">
-              <div class="team-box" style="padding-right:5px;">${renderTeam('team1')}</div>
-              <div style="display:flex; flex-direction:column; align-items:center; gap:5px;">
-                  <div class="score-container">
-                  ${!isLocked ? `
-                    <div style="display:flex; flex-direction:column; align-items:center; gap:4px;">
-                      <input type="number" id="s-${ri}-${mi}-0" class="score-input" value="${s0??''}" placeholder="＊" autocomplete="off" onchange="autoSaveScore(${ri},${mi})">
-                      <select class="score-dropdown" onchange="document.getElementById('s-${ri}-${mi}-0').value=this.value; autoSaveScore(${ri},${mi}); this.value='none';">
-                        <option value="none" selected disabled>選択</option>
-                        <option value="">＊(クリア)</option>
-                        <option value="0">0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option>
-                        <option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option>
-                      </select>
-                    </div>
-                    <span style="font-weight:bold; margin: 0 4px;">:</span>
-                    <div style="display:flex; flex-direction:column; align-items:center; gap:4px;">
-                      <input type="number" id="s-${ri}-${mi}-1" class="score-input" value="${s1??''}" placeholder="＊" autocomplete="off" onchange="autoSaveScore(${ri},${mi})">
-                      <select class="score-dropdown" onchange="document.getElementById('s-${ri}-${mi}-1').value=this.value; autoSaveScore(${ri},${mi}); this.value='none';">
-                        <option value="none" selected disabled>選択</option>
-                        <option value="">＊(クリア)</option>
-                        <option value="0">0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option>
-                        <option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option>
-                      </select>
-                    </div>
-                  ` : `<div style="font-size:24px; font-weight:800;">${s0} -${s1}</div>`}
-                  </div>
-                  ${!isLocked ? `` : `<button class="small outline" onclick="window.editMode['${ri}-${mi}']=true;renderMatches();">修正</button>`}
-              </div>
-              <div class="team-box" style="padding-left:5px;">${renderTeam('team2')}</div>
-            </div>
-          </div>`;
+        roundHtml += `<div class="court-box ${isLocked ? 'locked' : ''}">
+          ${showHead ? `<div class="court-head">
+            <span class="court-label">${r.matches.length > 1 ? `コート ${mi+1}` : ''}</span>
+            ${isLocked ? `<button type="button" class="small outline" onclick="window.editMode['${ri}-${mi}']=true;renderMatches();">スコア修正</button>` : ''}
+          </div>` : ''}
+          ${buildTeamRowHtml(renderPlayers('team1'), renderScore(0), rc0)}
+          <div class="vs-sep">VS</div>
+          ${buildTeamRowHtml(renderPlayers('team2'), renderScore(1), rc1)}
+        </div>`;
       });
       const playing = r.matches.flatMap(m => [...m.team1, ...m.team2].map(p => p.name));
       const resting = (r.roundParticipants || []).filter(n => !playing.includes(n));
-      if(resting.length > 0) roundHtml += `<div class="rest-info">休み: ${resting.join(', ')}</div>`;
+      if(resting.length > 0) roundHtml += `<div class="rest-info">休み: ${resting.map(n => escapeHtml(n)).join(', ')}</div>`;
       area.innerHTML += roundHtml + `</div>`;
     });
     if(showingRounds < schedule.length) area.innerHTML += `<button class="outline" style="width:100%; margin-bottom:15px;" onclick="showingRounds+=5;saveData();renderMatches();">もっと見る (+5)</button>`;
+    Object.keys(window.comboEditMode).forEach(ri => refreshDupHighlight(Number(ri)));
     updateRanking();
   }
 
@@ -2011,46 +2083,21 @@
       const isEdit = window.historyEditMode[mi];
       const s0 = m.score[0], s1 = m.score[1];
 
-      const renderTeam = (teamKey) => {
-        const p1 = m[teamKey][0];
-        const p2 = m[teamKey][1];
-        const n1 = p1.pIdx ? `${circledNums[p1.pIdx-1]||''} ${p1.name}` : p1.name;
-        const n2 = p2.pIdx ? `${circledNums[p2.pIdx-1]||''} ${p2.name}` : p2.name;
-        return `${n1}<br>${n2}`;
-      };
+      // v4.9.11: 組合せ表示と同じ「チームごとの横長行」レイアウトに統一
+      const renderPlayers = (teamKey) => m[teamKey].map(p => buildPlayerLineHtml(p)).join('');
+      const renderScore = (si) => isEdit
+        ? buildScorePickerHtml(`hs-${mi}-${si}`, si === 0 ? s0 : s1, `autoSaveHistoryScore(${mi})`)
+        : `<span class="score-val">${si === 0 ? (s0 ?? '-') : (s1 ?? '-')}</span>`;
+      const [rc0, rc1] = isEdit ? ['', ''] : getResultClasses(s0, s1);
 
-      html += `<div style="margin-bottom:8px; padding:10px; background:#f8f9fa; border-radius:12px; border-left:4px solid var(--success);">
-          <div style="font-size:10px; font-weight:bold; color:var(--text-muted); margin-bottom:4px;">MATCH ${mi+1}</div>
-          <div class="match-flex">
-            <div class="team-box" style="padding-right:5px;">${renderTeam('team1')}</div>
-            <div style="display:flex; flex-direction:column; align-items:center; gap:5px;">
-                <div class="score-container">
-                ${isEdit ? `
-                  <div style="display:flex; flex-direction:column; align-items:center; gap:4px;">
-                    <input type="number" id="hs-${mi}-0" class="score-input" value="${s0??''}" placeholder="＊" autocomplete="off" onchange="autoSaveHistoryScore(${mi})">
-                    <select class="score-dropdown" onchange="document.getElementById('hs-${mi}-0').value=this.value; autoSaveHistoryScore(${mi}); this.value='none';">
-                      <option value="none" selected disabled>選択</option>
-                      <option value="">＊(クリア)</option>
-                      <option value="0">0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option>
-                      <option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option>
-                    </select>
-                  </div>
-                  <span style="font-weight:bold; margin: 0 4px;">:</span>
-                  <div style="display:flex; flex-direction:column; align-items:center; gap:4px;">
-                    <input type="number" id="hs-${mi}-1" class="score-input" value="${s1??''}" placeholder="＊" autocomplete="off" onchange="autoSaveHistoryScore(${mi})">
-                    <select class="score-dropdown" onchange="document.getElementById('hs-${mi}-1').value=this.value; autoSaveHistoryScore(${mi}); this.value='none';">
-                      <option value="none" selected disabled>選択</option>
-                      <option value="">＊(クリア)</option>
-                      <option value="0">0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option>
-                      <option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option>
-                    </select>
-                  </div>
-                ` : `<div style="font-size:24px; font-weight:800;">${s0} -${s1}</div>`}
-                </div>
-                ${isEdit ? `` : `<button class="small outline" onclick="window.historyEditMode[${mi}]=true;renderHistoryMatches();">修正</button>`}
-            </div>
-            <div class="team-box" style="padding-left:5px;">${renderTeam('team2')}</div>
+      html += `<div class="court-box locked">
+          <div class="court-head">
+            <span class="court-label" style="color:var(--text-muted);">MATCH ${mi+1}</span>
+            ${isEdit ? '' : `<button type="button" class="small outline" onclick="window.historyEditMode[${mi}]=true;renderHistoryMatches();">スコア修正</button>`}
           </div>
+          ${buildTeamRowHtml(renderPlayers('team1'), renderScore(0), rc0)}
+          <div class="vs-sep">VS</div>
+          ${buildTeamRowHtml(renderPlayers('team2'), renderScore(1), rc1)}
         </div>`;
     });
     area.innerHTML = html;
