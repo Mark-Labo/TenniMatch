@@ -1,5 +1,5 @@
 // キャッシュのバージョン名（アップデートの際はこの名前を変更します）
-const CACHE_NAME = 'app-cache-v5.0.0';
+const CACHE_NAME = 'app-cache-v5.0.01';
 
 // キャッシュするファイルのリスト
 const urlsToCache = [
