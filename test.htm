@@ -2,7 +2,7 @@
 <html lang="ja">
 <head>
   <meta charset="utf-8" />
-  <title>🎾TenniMatch v4.9.12 </title>
+  <title>🎾TenniMatch v5.0.0 </title>
   <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no" />
 
   <script>
@@ -110,8 +110,11 @@
     /* === v4.9.11 組合せ表示の刷新：チームごとの横長行で名前を広く表示（文字サイズ拡大時も折り返して切れない） === */
     .match-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
     .match-head-title { font-weight: 700; color: var(--text-muted); font-size: 13px; letter-spacing: 0.5px; }
-    button.combo-edit-btn { background: #fff; color: var(--text-muted); border: 1px solid var(--border); font-size: 12px; font-weight: 600; padding: 6px 12px; border-radius: 16px; margin-left: auto; }
+    .match-head-actions { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-left: auto; max-width: 100%; }
+    button.combo-edit-btn { background: #fff; color: var(--text-muted); border: 1px solid var(--border); font-size: 12px; font-weight: 600; padding: 6px 12px; border-radius: 16px; max-width: 100%; overflow-wrap: anywhere; }
     button.combo-edit-btn.active { background: var(--success); color: #fff; border-color: var(--success); }
+    button.speak-match-btn { background: #e8f0fe; color: var(--primary); border: 1px solid #aecbfa; font-size: 12px; font-weight: 700; padding: 6px 12px; border-radius: 16px; max-width: 100%; overflow-wrap: anywhere; }
+    button.speak-match-btn.speaking { background: var(--danger); color: #fff; border-color: var(--danger); }
     .match-card.combo-editing { border-left-color: var(--secondary); }
     .combo-edit-hint { font-size: 12px; color: #92400e; background: #fef3c7; border: 1px solid #f59e0b; border-radius: 8px; padding: 6px 10px; margin-bottom: 10px; line-height: 1.5; }
     .dup-warn { display: none; font-size: 12px; font-weight: 700; color: var(--danger-text); background: var(--danger-bg); border-radius: 8px; padding: 6px 10px; margin-bottom: 10px; }
@@ -634,6 +637,176 @@
       opacity: 0.9;
     }
 
+    /* === v5.0.0 メンバー読み（ふりがな）登録・テスト再生UI === */
+    .member-add-form {
+      background: #f8f9fa;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      box-sizing: border-box;
+    }
+    .member-add-form input[type="text"] {
+      background: #fff;
+      padding: 11px 12px;
+      font-size: 16px;
+      margin-bottom: 8px;
+    }
+    .member-add-form input[type="text"]:last-of-type {
+      margin-bottom: 0;
+    }
+    .member-add-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+      align-items: stretch;
+    }
+    .member-add-actions .speak-test-btn {
+      flex: 0 1 auto;
+      padding: 11px 16px;
+      border-radius: 24px;
+      font-size: 14px;
+    }
+    .member-add-submit-btn {
+      flex: 1 1 120px;
+      padding: 11px 16px;
+      font-size: 15px;
+    }
+    .reading-help-note {
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-top: 8px;
+      line-height: 1.45;
+      overflow-wrap: anywhere;
+      word-break: normal;
+    }
+    .reading-error-msg {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--danger-text);
+      background: var(--danger-bg);
+      border: 1px solid #f5c2c7;
+      border-radius: 8px;
+      padding: 6px 10px;
+      margin-top: 6px;
+      line-height: 1.45;
+      overflow-wrap: anywhere;
+      word-break: normal;
+    }
+    input[type="text"].input-error {
+      border-color: var(--danger) !important;
+      background: #fff5f5 !important;
+    }
+    .member-card {
+      background: #fff;
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      box-sizing: border-box;
+    }
+    .member-card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
+    }
+    .member-name-wrap {
+      flex: 1 1 130px;
+      min-width: 0;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 4px 8px;
+    }
+    .member-name-text {
+      font-weight: 700;
+      font-size: 15px;
+      line-height: 1.4;
+      overflow-wrap: anywhere;
+      word-break: normal;
+    }
+    .member-reading-status {
+      font-size: 11px;
+      color: var(--text-muted);
+      background: #f1f3f4;
+      padding: 2px 7px;
+      border-radius: 999px;
+      max-width: 100%;
+      overflow-wrap: anywhere;
+      word-break: normal;
+      line-height: 1.35;
+    }
+    .member-reading-status.has-reading {
+      background: #e8f0fe;
+      color: var(--primary);
+      font-weight: 600;
+    }
+    .member-card-head-btns {
+      display: flex;
+      gap: 5px;
+      flex-wrap: wrap;
+      flex-shrink: 0;
+      margin-left: auto;
+    }
+    .member-reading-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+    input[type="text"].member-reading-input {
+      flex: 1 1 170px;
+      min-width: 0;
+      width: auto;
+      margin-bottom: 0;
+      padding: 8px 10px;
+      font-size: 16px;
+      border-radius: 8px;
+      background: #fafafa;
+    }
+    .member-reading-btns {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      flex-shrink: 0;
+      max-width: 100%;
+    }
+    button.speak-test-btn {
+      background: #e8f0fe;
+      color: var(--primary);
+      border: 1px solid #aecbfa;
+      font-weight: 700;
+      max-width: 100%;
+      overflow-wrap: anywhere;
+    }
+    button.speak-test-btn.speaking {
+      background: var(--danger);
+      color: #fff;
+      border-color: var(--danger);
+    }
+    button.member-reading-save-btn {
+      background: #f1f3f4;
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+      font-weight: 600;
+      max-width: 100%;
+      overflow-wrap: anywhere;
+    }
+    button.member-reading-save-btn.dirty {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+      font-weight: 700;
+    }
+    button.member-reading-save-btn.saved {
+      background: var(--success);
+      color: #fff;
+      border-color: var(--success);
+      font-weight: 700;
+    }
+
   </style>
   <script>
     const isTestEnv = /\/test\.html?$/i.test(window.location.pathname);
@@ -685,7 +858,7 @@
 
         navigator.serviceWorker.register('sw.js')
           .then(reg => {
-            console.log('v4.9.12 PWA Registered!');
+            console.log('v5.0.0 PWA Registered!');
             reg.addEventListener('updatefound', () => {
               const installingWorker = reg.installing;
               installingWorker.addEventListener('statechange', () => {
@@ -704,7 +877,7 @@
     window.addEventListener('DOMContentLoaded', () => {
       const headerTitle = document.getElementById('headerTitle');
       if (headerTitle && isTestEnv) {
-        headerTitle.innerHTML = '🎾TenniMatch v4.9.12 <span class="env-badge">試験環境</span>';
+        headerTitle.innerHTML = '🎾TenniMatch v5.0.0 <span class="env-badge">試験環境</span>';
       }
     });
   </script>
@@ -712,7 +885,7 @@
 <body>
 
 <header>
-  <div id="headerTitle">🎾TenniMatch v4.9.12</div>
+  <div id="headerTitle">🎾TenniMatch v5.0.0</div>
   <div id="roomInfo" style="display:none;">
     <span>部屋: <strong id="roomIdDisplay">---</strong></span>
     <button class="small outline" onclick="openShareModal()">🔗URLの共有</button>
@@ -760,12 +933,18 @@
 
 <div id="screen-register" class="screen">
   <div class="card">
-    <h3>メンバー登録</h3>
-    <div style="display: flex; gap: 8px;">
-      <input id="newMember" type="text" placeholder="名前を入力">
-      <button onclick="addMember()" style="height:52px;">追加</button>
+    <h3 style="margin-top:0;">メンバー登録</h3>
+    <div class="member-add-form">
+      <input id="newMember" type="text" placeholder="名前を入力（例: 山田）" autocomplete="off">
+      <input id="newMemberReading" type="text" placeholder="読み（任意・ひらがな 例: やまだ）" autocomplete="off">
+      <div class="member-add-actions">
+        <button type="button" id="btnTestNewMember" class="small speak-test-btn" onclick="testNewMemberReading()">🔊 テスト</button>
+        <button type="button" class="member-add-submit-btn" onclick="addMember()">➕ 追加</button>
+      </div>
+      <div id="newMemberReadingError" class="reading-error-msg" style="display:none;"></div>
+      <div class="reading-help-note">※「読み」は空欄のまま登録できます（未入力時は表示名で読み上げます）。全角ひらがな・「ー」・スペースのみ使用できます（カタカナは自動変換）。</div>
     </div>
-    <div id="memberList" style="margin-top:15px; display:flex; flex-direction:column; gap:8px;"></div>
+    <div id="memberList" style="margin-top:15px; display:flex; flex-direction:column; gap:10px;"></div>
     <button onclick="showScreen('menu')" class="outline" style="width:100%; margin-top:20px;">🔙 メニューに戻る</button>
   </div>
 </div>
@@ -1053,6 +1232,11 @@
 
 <script>
   let allMembers = [], currentSlots = [], schedule = [], showingRounds = 5;
+  let memberReadings = {}; // v5.0.0: { "表示名": "よみがな" }
+  let memberReadingDrafts = {}; // 未保存の読み入力一時保持（端末ローカル）
+  let memberReadingErrors = {}; // 読みバリデーションエラー表示（端末ローカル）
+  let memberReadingSavedUntil = {}; // 保存完了バッジの一時表示期限
+  let lastRenderedMembersJson = "";
   let historyData = {}; 
   window.editMode = {};
   window.comboEditMode = {}; // v4.9.11: MATCHごとの組合せ編集モード
@@ -1301,11 +1485,26 @@
         window.backupSetupState = null;
     }
 
+    const prevActiveScreen = document.querySelector('.screen.active');
+    const isScreenChanged = !prevActiveScreen || prevActiveScreen.id !== ('screen-' + id);
+    if (isScreenChanged) {
+      stopSpeech();
+      if (prevActiveScreen && prevActiveScreen.id === 'screen-register') {
+        memberReadingDrafts = {};
+        memberReadingErrors = {};
+        clearNewMemberReadingError();
+      }
+    }
+
     const isFromMenu = document.getElementById('screen-menu').classList.contains('active');
 
     document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
     document.getElementById('screen-' + id).classList.add('active');
     
+    if(id === 'register') {
+      refreshJapaneseVoice();
+      renderMemberList({ force: true });
+    }
     if(id === 'setup') { 
       const pc = document.getElementById('playerCount');
       if(!pc.options.length) updateCourtLimit(false);
@@ -1336,6 +1535,7 @@
       renderScheduleManageScreen();
     }
     if(id === 'match') {
+        refreshJapaneseVoice();
         renderMatches();
         document.getElementById('post-reset-nav').style.display = (schedule.length === 0) ? 'block' : 'none';
         document.getElementById('match-control-btns').style.display = (schedule.length === 0) ? 'none' : 'flex';
@@ -1354,19 +1554,82 @@
   }
 
   function addMember() {
-    const val = document.getElementById('newMember').value.trim();
-    if(val && !allMembers.includes(val)) {
-      allMembers.push(val); document.getElementById('newMember').value = "";
-      renderMemberList(); saveData();
+    const nameInput = document.getElementById('newMember');
+    const readingInput = document.getElementById('newMemberReading');
+    const val = nameInput ? nameInput.value.trim() : '';
+    if (!val) {
+      alert('名前を入力してください。');
+      if (nameInput) nameInput.focus();
+      return;
     }
+    if (allMembers.includes(val)) {
+      alert('同じ名前のメンバーが既に登録されています。');
+      if (nameInput) nameInput.focus();
+      return;
+    }
+
+    const rawReading = readingInput ? readingInput.value : '';
+    if (readingInput) readingInput.dataset.composing = '0';
+    const readingRes = validateReadingInput(rawReading, { trimForSave: true });
+    if (!readingRes.valid) {
+      if (readingInput) {
+        readingInput.value = readingRes.value;
+        readingInput.classList.add('input-error');
+        readingInput.focus();
+      }
+      showNewMemberReadingError(readingRes.error);
+      return;
+    }
+
+    if (isSpeakingNewMember()) stopSpeech();
+    allMembers.push(val);
+    if (readingRes.value) {
+      memberReadings[val] = readingRes.value;
+    } else if (Object.prototype.hasOwnProperty.call(memberReadings, val)) {
+      delete memberReadings[val];
+    }
+    if (nameInput) nameInput.value = '';
+    if (readingInput) {
+      readingInput.value = '';
+      readingInput.classList.remove('input-error');
+    }
+    clearNewMemberReadingError();
+    renderMemberList({ force: true });
+    saveData();
   }
 
   window.editMemberName = function(idx) {
     const oldName = allMembers[idx];
-    const newName = prompt('名前を修正:', oldName);
-    if(!newName || newName === oldName) return;
+    if (oldName === undefined) return;
+    const rawNewName = prompt('名前を修正:', oldName);
+    if (rawNewName === null) return;
+    const newName = rawNewName.trim();
+    if (!newName || newName === oldName) return;
+    if (allMembers.includes(newName)) {
+      alert('同じ名前のメンバーが既に登録されています。');
+      return;
+    }
     
     allMembers[idx] = newName;
+    if (Object.prototype.hasOwnProperty.call(memberReadings, oldName)) {
+      memberReadings[newName] = memberReadings[oldName];
+      delete memberReadings[oldName];
+    }
+    if (Object.prototype.hasOwnProperty.call(memberReadingDrafts, oldName)) {
+      memberReadingDrafts[newName] = memberReadingDrafts[oldName];
+      delete memberReadingDrafts[oldName];
+    }
+    if (Object.prototype.hasOwnProperty.call(memberReadingErrors, oldName)) {
+      memberReadingErrors[newName] = memberReadingErrors[oldName];
+      delete memberReadingErrors[oldName];
+    }
+    if (Object.prototype.hasOwnProperty.call(memberReadingSavedUntil, oldName)) {
+      memberReadingSavedUntil[newName] = memberReadingSavedUntil[oldName];
+      delete memberReadingSavedUntil[oldName];
+    }
+    if (isSpeakingMember(oldName)) {
+      activeSpeechState.memberName = newName;
+    }
     currentSlots = currentSlots.map(s => s === oldName ? newName : s);
     schedule.forEach(r => {
       if(r.roundParticipants) r.roundParticipants = r.roundParticipants.map(p => p === oldName ? newName : p);
@@ -1387,7 +1650,7 @@
         delete ev.responses[oldName];
       }
     });
-    renderMemberList();
+    renderMemberList({ force: true });
     if(schedule.length > 0) renderMatches();
     if(document.getElementById('screen-schedule').classList.contains('active')) renderScheduleScreen();
     if(document.getElementById('screen-schedule-manage').classList.contains('active')) renderScheduleManageScreen();
@@ -1396,17 +1659,105 @@
     saveData();
   };
 
-  function renderMemberList() {
+  window.deleteMember = function(idx) {
+    const name = allMembers[idx];
+    if (name === undefined) return;
+    if (!confirm(`${name}を削除しますか？`)) return;
+    if (isSpeakingMember(name)) stopSpeech();
+    allMembers.splice(idx, 1);
+    if (Object.prototype.hasOwnProperty.call(memberReadings, name)) {
+      delete memberReadings[name];
+    }
+    delete memberReadingDrafts[name];
+    delete memberReadingErrors[name];
+    delete memberReadingSavedUntil[name];
+    renderMemberList({ force: true });
+    saveData();
+  };
+
+  function renderMemberList(options = {}) {
     const list = document.getElementById('memberList');
-    if(!list) return;
-    list.innerHTML = allMembers.map((m, i) => `
-      <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; background:#fff; padding:8px 12px; border-radius:12px; border:1px solid #ddd;">
-        <span style="font-weight:bold; flex:1; min-width:0; overflow-wrap:anywhere; word-break:normal; line-height:1.4;">${m}</span>
-        <div style="display:flex; gap:5px; flex-shrink:0;">
-          <button class="small outline" onclick="editMemberName(${i})">修正</button>
-          <button class="small danger" onclick="if(confirm('${m}を削除?')){allMembers.splice(${i},1);renderMemberList();saveData();}">削除</button>
+    if (!list) return;
+    const membersJson = JSON.stringify(allMembers);
+    const activeEl = document.activeElement;
+    const isEditingInsideList = Boolean(activeEl && list.contains(activeEl));
+
+    // 読み入力中に他端末からのFirestore同期が来た場合、フォーカス中DOMの破壊を避けて非フォーカス行のみ反映する
+    if (!options.force && isEditingInsideList && membersJson === lastRenderedMembersJson) {
+      allMembers.forEach((m, i) => {
+        const inputEl = document.getElementById(`memberReadingInput-${i}`);
+        const statusEl = document.getElementById(`memberReadingStatus-${i}`);
+        const saveBtn = document.getElementById(`memberReadingSaveBtn-${i}`);
+        const savedReading = Object.prototype.hasOwnProperty.call(memberReadings, m) ? memberReadings[m] : '';
+        if (statusEl) {
+          statusEl.textContent = savedReading ? `読み: ${savedReading}` : 'デフォルト読み';
+          statusEl.classList.toggle('has-reading', Boolean(savedReading));
+        }
+        if (inputEl && inputEl !== activeEl && !Object.prototype.hasOwnProperty.call(memberReadingDrafts, m)) {
+          inputEl.value = savedReading;
+        }
+        if (saveBtn) {
+          updateMemberSaveButtonUI(i, m, inputEl ? inputEl.value : savedReading);
+        }
+      });
+      renderMemberButtons();
+      return;
+    }
+
+    lastRenderedMembersJson = membersJson;
+    const now = Date.now();
+    if (!allMembers.length) {
+      list.innerHTML = `<div style="text-align:center; color:var(--text-muted); font-size:13px; padding:16px; background:#f8f9fa; border-radius:12px;">まだメンバーが登録されていません。<br>上のフォームから追加してください。</div>`;
+      renderMemberButtons();
+      return;
+    }
+
+    list.innerHTML = allMembers.map((m, i) => {
+      const savedReading = Object.prototype.hasOwnProperty.call(memberReadings, m) ? memberReadings[m] : '';
+      const hasDraft = Object.prototype.hasOwnProperty.call(memberReadingDrafts, m);
+      const displayVal = hasDraft ? memberReadingDrafts[m] : savedReading;
+      const errMsg = Object.prototype.hasOwnProperty.call(memberReadingErrors, m) ? memberReadingErrors[m] : '';
+      const isDirty = displayVal.replace(/^[\s\u3000]+|[\s\u3000]+$/g, '') !== savedReading;
+      const isRecentlySaved = !isDirty && Boolean(memberReadingSavedUntil[m] && now < memberReadingSavedUntil[m]);
+      const isSpeaking = isSpeakingMember(m);
+      const saveBtnClass = isRecentlySaved ? 'saved' : (isDirty ? 'dirty' : '');
+      const saveBtnLabel = isRecentlySaved ? '✓ 保存済' : '💾 保存';
+
+      return `
+      <div class="member-card" data-member-idx="${i}">
+        <div class="member-card-head">
+          <div class="member-name-wrap">
+            <span class="member-name-text">${escapeHtml(m)}</span>
+            <span id="memberReadingStatus-${i}" class="member-reading-status ${savedReading ? 'has-reading' : ''}">${savedReading ? `読み: ${escapeHtml(savedReading)}` : 'デフォルト読み'}</span>
+          </div>
+          <div class="member-card-head-btns">
+            <button type="button" class="small outline" onclick="editMemberName(${i})">名前修正</button>
+            <button type="button" class="small danger" onclick="deleteMember(${i})">削除</button>
+          </div>
         </div>
-      </div>`).join('');
+        <div class="member-reading-row">
+          <input type="text"
+            id="memberReadingInput-${i}"
+            class="member-reading-input ${errMsg ? 'input-error' : ''}"
+            data-member-idx="${i}"
+            value="${escapeHtml(displayVal)}"
+            placeholder="読み（任意・ひらがな）"
+            autocomplete="off"
+            aria-label="${escapeHtml(m)}の読み（ひらがな）">
+          <div class="member-reading-btns">
+            <button type="button"
+              class="small speak-test-btn ${isSpeaking ? 'speaking' : ''}"
+              data-speak-member-idx="${i}"
+              onclick="testMemberReading(${i})">${isSpeaking ? '⏹ 停止' : '🔊 テスト'}</button>
+            <button type="button"
+              id="memberReadingSaveBtn-${i}"
+              class="small member-reading-save-btn ${saveBtnClass}"
+              onclick="saveMemberReading(${i})">${saveBtnLabel}</button>
+          </div>
+        </div>
+        <div id="memberReadingError-${i}" class="reading-error-msg" style="display:${errMsg ? 'block' : 'none'};">${escapeHtml(errMsg)}</div>
+      </div>`;
+    }).join('');
     renderMemberButtons();
   }
 
@@ -1510,6 +1861,7 @@
 
   function resetAllMatches() {
     if(confirm("【注意】この日のスコアは実績に保存されずに消去されます。\n本当にリセットしますか？")) { 
+      stopSpeech();
       schedule=[]; showingRounds=5; window.editMode={}; window.comboEditMode={}; matchDateStr="";
       activeMatchCourtMeta = null; activeTodayEventId = "";
       setupCourtDraft = { courtId: "", courtName: "", courtSurface: "", courtNumber: "", sourceLabel: "" };
@@ -1544,6 +1896,7 @@
       if(!historyData[dateKey]) historyData[dateKey] = [];
       historyData[dateKey] = historyData[dateKey].concat(matchesToSave);
       
+      stopSpeech();
       schedule=[]; showingRounds=5; window.editMode={}; window.comboEditMode={}; matchDateStr="";
       activeMatchCourtMeta = null; activeTodayEventId = "";
       setupCourtDraft = { courtId: "", courtName: "", courtSurface: "", courtNumber: "", sourceLabel: "" };
@@ -1654,6 +2007,7 @@
     if (warn) warn.style.display = dups.size > 0 ? 'block' : 'none';
   };
   window.startComboEdit = function(ri) {
+    if (isSpeakingMatch(ri)) stopSpeech();
     window.comboEditMode[ri] = true;
     renderMatches();
   };
@@ -1726,12 +2080,16 @@
     schedule.forEach((r, ri) => {
       if(ri >= showingRounds) return;
       const isComboEdit = !!window.comboEditMode[ri];
+      const isSpeakingThisRound = isSpeakingMatch(ri);
       let roundHtml = `<div class="card match-card ${isComboEdit ? 'combo-editing' : ''}">
         <div class="match-head">
           <span class="match-head-title">MATCH ${ri+1}</span>
-          ${isComboEdit
-            ? `<button type="button" class="combo-edit-btn active" onclick="finishComboEdit(${ri})">✓ 編集完了</button>`
-            : `<button type="button" class="combo-edit-btn" onclick="startComboEdit(${ri})">✏️ 組合せ編集</button>`}
+          <div class="match-head-actions">
+            ${isComboEdit
+              ? `<button type="button" class="combo-edit-btn active" onclick="finishComboEdit(${ri})">✓ 編集完了</button>`
+              : `<button type="button" class="speak-match-btn ${isSpeakingThisRound ? 'speaking' : ''}" data-speak-round="${ri}" onclick="toggleSpeakMatch(${ri})">${isSpeakingThisRound ? '⏹ 停止' : '🔊 読み上げ'}</button>
+                 <button type="button" class="combo-edit-btn" onclick="startComboEdit(${ri})">✏️ 組合せ編集</button>`}
+          </div>
         </div>
         ${isComboEdit ? `<div class="combo-edit-hint">名前をタップして選手を変更できます。終わったら「編集完了」を押してください。</div>
           <div class="dup-warn" id="dupwarn-${ri}">⚠️ 同じ選手が重複しています</div>` : ''}`;
@@ -4309,9 +4667,601 @@
     return null;
   }
 
+  // =========================================================================
+  // v5.0.0 音声読み上げ（Web Speech API）・メンバー読み（ひらがな）管理
+  // =========================================================================
+  const HIRAGANA_READING_REGEX = /^[\u3041-\u3094\u30FC \u3000]*$/;
+  const READING_INVALID_MSG = '読みは全角ひらがな・「ー」・スペースのみで入力してください（漢字・英数字・記号は使用できません）。';
+  const SPEECH_UNSUPPORTED_MSG = 'お使いのブラウザは音声読み上げ機能に対応していません。';
+
+  let cachedJaVoice = null;
+  let speechVoicesPrimed = false;
+  let activeSpeechState = null; // null | { type: 'match', roundIndex } | { type: 'member', memberName } | { type: 'new-member' }
+  let speechSessionId = 0;
+  let currentSpeechUtterance = null;
+  let speechWatchdogTimer = null;
+  let speechWatchdogStartTimer = null;
+
+  function katakanaToHiragana(str) {
+    return String(str ?? '').replace(/[\u30A1-\u30F4]/g, ch =>
+      String.fromCharCode(ch.charCodeAt(0) - 0x60)
+    );
+  }
+
+  function trimJapaneseSpaces(str) {
+    return String(str ?? '').replace(/^[\s\u3000]+|[\s\u3000]+$/g, '');
+  }
+
+  function validateReadingInput(rawValue, options = {}) {
+    const trimForSave = Boolean(options.trimForSave);
+    const converted = katakanaToHiragana(rawValue);
+    const target = trimForSave ? trimJapaneseSpaces(converted) : converted;
+    if (!target) {
+      return { valid: true, value: '', error: '' };
+    }
+    if (!HIRAGANA_READING_REGEX.test(target)) {
+      return { valid: false, value: converted, error: READING_INVALID_MSG };
+    }
+    return { valid: true, value: target, error: '' };
+  }
+
+  function getSpokenPlayerName(displayName) {
+    const key = String(displayName ?? '').trim();
+    if (!key) return '';
+    if (Object.prototype.hasOwnProperty.call(memberReadings, key)) {
+      const reading = trimJapaneseSpaces(memberReadings[key]);
+      if (reading) return reading;
+    }
+    return key;
+  }
+
+  function buildMatchSpeechText(ri) {
+    const r = schedule[ri];
+    if (!r || !Array.isArray(r.matches) || r.matches.length === 0) return '';
+    const formatTeam = (team) => (team || []).map(p => `${getSpokenPlayerName(p && p.name)}さん`).join('、');
+    const parts = [`マッチ${ri + 1}。`];
+
+    if (r.matches.length === 1) {
+      const m = r.matches[0];
+      parts.push(`${formatTeam(m.team1)}、対、${formatTeam(m.team2)}。`);
+    } else {
+      r.matches.forEach((m, mi) => {
+        parts.push(`コート${mi + 1}、${formatTeam(m.team1)}、対、${formatTeam(m.team2)}。`);
+      });
+    }
+
+    const playing = r.matches.flatMap(m => [...(m.team1 || []), ...(m.team2 || [])].map(p => p.name));
+    const resting = (r.roundParticipants || []).filter(n => !playing.includes(n));
+    if (resting.length > 0) {
+      parts.push(`休みは、${resting.map(n => `${getSpokenPlayerName(n)}さん`).join('、')}です。`);
+    }
+    return parts.join('');
+  }
+
+  function isSpeechSynthesisSupported() {
+    return typeof window !== 'undefined'
+      && 'speechSynthesis' in window
+      && !!window.speechSynthesis
+      && typeof window.SpeechSynthesisUtterance === 'function';
+  }
+
+  function normalizeSpeechLang(lang) {
+    return String(lang || '').replace(/_/g, '-').toLowerCase();
+  }
+
+  function pickJapaneseVoice(voices) {
+    if (!Array.isArray(voices) || voices.length === 0) return null;
+    const jaVoices = voices.filter(v => {
+      const lang = normalizeSpeechLang(v && v.lang);
+      return lang === 'ja' || lang === 'ja-jp' || lang.startsWith('ja-');
+    });
+    if (jaVoices.length === 0) return null;
+
+    const scoreVoice = (v) => {
+      const lang = normalizeSpeechLang(v.lang);
+      let score = 0;
+      if (lang === 'ja-jp') score += 100;
+      else if (lang === 'ja' || lang.startsWith('ja-')) score += 50;
+      if (v.localService) score += 20;
+      if (v.default) score += 10;
+      const name = String(v.name || '');
+      if (/kyoko|o-ren|hattori|google\s*日本語|haruka|ayumi|ichiro|nanami/i.test(name)) score += 5;
+      return score;
+    };
+    return [...jaVoices].sort((a, b) => scoreVoice(b) - scoreVoice(a))[0] || null;
+  }
+
+  function refreshJapaneseVoice() {
+    if (!isSpeechSynthesisSupported()) return null;
+    try {
+      const voices = window.speechSynthesis.getVoices();
+      const picked = pickJapaneseVoice(voices);
+      if (picked) cachedJaVoice = picked;
+      return cachedJaVoice;
+    } catch (e) {
+      return cachedJaVoice;
+    }
+  }
+
+  function initSpeechVoices() {
+    if (speechVoicesPrimed || !isSpeechSynthesisSupported()) return;
+    speechVoicesPrimed = true;
+    const synth = window.speechSynthesis;
+    refreshJapaneseVoice();
+    const onVoicesChanged = () => { refreshJapaneseVoice(); };
+    try {
+      if (typeof synth.addEventListener === 'function') {
+        synth.addEventListener('voiceschanged', onVoicesChanged);
+      } else if ('onvoiceschanged' in synth) {
+        synth.onvoiceschanged = onVoicesChanged;
+      }
+    } catch (e) {}
+
+    // iOS Safari / Android Chrome で getVoices() が遅延するケースに備えて数回だけ軽量リトライ
+    let retryCount = 0;
+    const retryLoadVoices = () => {
+      if (cachedJaVoice || retryCount >= 6) return;
+      retryCount++;
+      refreshJapaneseVoice();
+      if (!cachedJaVoice) {
+        setTimeout(retryLoadVoices, 300 * retryCount);
+      }
+    };
+    if (!cachedJaVoice) {
+      setTimeout(retryLoadVoices, 200);
+    }
+  }
+
+  function isSpeakingMatch(ri) {
+    return Boolean(activeSpeechState && activeSpeechState.type === 'match' && activeSpeechState.roundIndex === ri);
+  }
+
+  function isSpeakingMember(memberName) {
+    return Boolean(activeSpeechState && activeSpeechState.type === 'member' && activeSpeechState.memberName === memberName);
+  }
+
+  function isSpeakingNewMember() {
+    return Boolean(activeSpeechState && activeSpeechState.type === 'new-member');
+  }
+
+  function clearSpeechWatchdog() {
+    if (speechWatchdogStartTimer) {
+      clearTimeout(speechWatchdogStartTimer);
+      speechWatchdogStartTimer = null;
+    }
+    if (speechWatchdogTimer) {
+      clearInterval(speechWatchdogTimer);
+      speechWatchdogTimer = null;
+    }
+  }
+
+  function updateSpeechButtonsUI() {
+    document.querySelectorAll('button.speak-match-btn[data-speak-round]').forEach(btn => {
+      const ri = parseInt(btn.getAttribute('data-speak-round'), 10);
+      const speaking = isSpeakingMatch(ri);
+      btn.classList.toggle('speaking', speaking);
+      btn.textContent = speaking ? '⏹ 停止' : '🔊 読み上げ';
+    });
+
+    const newTestBtn = document.getElementById('btnTestNewMember');
+    if (newTestBtn) {
+      const speakingNew = isSpeakingNewMember();
+      newTestBtn.classList.toggle('speaking', speakingNew);
+      newTestBtn.textContent = speakingNew ? '⏹ 停止' : '🔊 テスト';
+    }
+
+    document.querySelectorAll('button.speak-test-btn[data-speak-member-idx]').forEach(btn => {
+      const idx = parseInt(btn.getAttribute('data-speak-member-idx'), 10);
+      const name = !isNaN(idx) ? allMembers[idx] : undefined;
+      const speaking = name !== undefined && isSpeakingMember(name);
+      btn.classList.toggle('speaking', speaking);
+      btn.textContent = speaking ? '⏹ 停止' : '🔊 テスト';
+    });
+  }
+
+  function stopSpeech() {
+    speechSessionId++;
+    clearSpeechWatchdog();
+    activeSpeechState = null;
+    currentSpeechUtterance = null;
+    if (isSpeechSynthesisSupported()) {
+      try {
+        window.speechSynthesis.cancel();
+      } catch (e) {}
+    }
+    updateSpeechButtonsUI();
+  }
+
+  function speakJapaneseText(text, nextState) {
+    if (!isSpeechSynthesisSupported()) {
+      alert(SPEECH_UNSUPPORTED_MSG);
+      return false;
+    }
+    const cleanText = String(text || '').trim();
+    if (!cleanText) return false;
+
+    const synth = window.speechSynthesis;
+    const mySession = ++speechSessionId;
+    clearSpeechWatchdog();
+    activeSpeechState = nextState;
+
+    const jaVoice = refreshJapaneseVoice();
+    const utterance = new window.SpeechSynthesisUtterance(cleanText);
+    utterance.lang = 'ja-JP';
+    if (jaVoice) {
+      utterance.voice = jaVoice;
+    }
+    utterance.rate = 1.0;
+    utterance.pitch = 1.0;
+    utterance.volume = 1.0;
+
+    // WebKit / Chromium のGCによる onend 未発火対策として参照を保持
+    currentSpeechUtterance = utterance;
+
+    const finishIfCurrent = () => {
+      if (mySession !== speechSessionId) return;
+      clearSpeechWatchdog();
+      activeSpeechState = null;
+      currentSpeechUtterance = null;
+      updateSpeechButtonsUI();
+    };
+
+    utterance.onend = finishIfCurrent;
+    utterance.onerror = finishIfCurrent;
+
+    updateSpeechButtonsUI();
+
+    try {
+      synth.cancel();
+      synth.speak(utterance);
+    } catch (e) {
+      finishIfCurrent();
+      alert('音声の読み上げに失敗しました。端末の音量やブラウザ設定をご確認ください。');
+      return false;
+    }
+
+    // モバイル環境で稀に onend が発火しない場合でも「⏹ 停止」のまま固まらないよう保護
+    speechWatchdogStartTimer = setTimeout(() => {
+      if (mySession !== speechSessionId) return;
+      let idleTicks = 0;
+      speechWatchdogTimer = setInterval(() => {
+        if (mySession !== speechSessionId) {
+          clearSpeechWatchdog();
+          return;
+        }
+        if (!synth.speaking && !synth.pending) {
+          idleTicks++;
+          if (idleTicks >= 2) {
+            finishIfCurrent();
+          }
+        } else {
+          idleTicks = 0;
+        }
+      }, 1000);
+    }, 1500);
+
+    return true;
+  }
+
+  window.toggleSpeakMatch = function(ri) {
+    if (window.comboEditMode[ri]) return;
+    if (isSpeakingMatch(ri)) {
+      stopSpeech();
+      return;
+    }
+    const text = buildMatchSpeechText(ri);
+    if (!text) return;
+    speakJapaneseText(text, { type: 'match', roundIndex: ri });
+  };
+
+  function showNewMemberReadingError(msg) {
+    const errEl = document.getElementById('newMemberReadingError');
+    const inputEl = document.getElementById('newMemberReading');
+    if (errEl) {
+      errEl.textContent = msg || '';
+      errEl.style.display = msg ? 'block' : 'none';
+    }
+    if (inputEl) {
+      inputEl.classList.toggle('input-error', Boolean(msg));
+    }
+  }
+
+  function clearNewMemberReadingError() {
+    showNewMemberReadingError('');
+  }
+
+  function updateMemberSaveButtonUI(idx, memberName, currentVal) {
+    const saveBtn = document.getElementById(`memberReadingSaveBtn-${idx}`);
+    if (!saveBtn) return;
+    const savedReading = Object.prototype.hasOwnProperty.call(memberReadings, memberName) ? memberReadings[memberName] : '';
+    const isDirty = trimJapaneseSpaces(currentVal) !== savedReading;
+    const isRecentlySaved = !isDirty && Boolean(memberReadingSavedUntil[memberName] && Date.now() < memberReadingSavedUntil[memberName]);
+    saveBtn.classList.toggle('dirty', isDirty);
+    saveBtn.classList.toggle('saved', isRecentlySaved);
+    saveBtn.textContent = isRecentlySaved ? '✓ 保存済' : '💾 保存';
+  }
+
+  function getReadingInputContext(inputEl) {
+    if (!inputEl) return null;
+    if (inputEl.id === 'newMemberReading') {
+      return {
+        kind: 'new',
+        inputEl,
+        errorEl: document.getElementById('newMemberReadingError'),
+        memberName: null,
+        idx: -1
+      };
+    }
+    if (inputEl.classList.contains('member-reading-input')) {
+      const idx = parseInt(inputEl.dataset.memberIdx, 10);
+      const name = !isNaN(idx) ? allMembers[idx] : undefined;
+      if (name === undefined) return null;
+      return {
+        kind: 'member',
+        inputEl,
+        errorEl: document.getElementById(`memberReadingError-${idx}`),
+        memberName: name,
+        idx
+      };
+    }
+    return null;
+  }
+
+  function applyReadingConversionIfChanged(inputEl) {
+    const before = inputEl.value;
+    const after = katakanaToHiragana(before);
+    if (after === before) return before;
+    const selStart = inputEl.selectionStart;
+    const selEnd = inputEl.selectionEnd;
+    inputEl.value = after;
+    if (typeof selStart === 'number' && typeof selEnd === 'number') {
+      try {
+        inputEl.setSelectionRange(selStart, selEnd);
+      } catch (e) {}
+    }
+    return after;
+  }
+
+  function processReadingFieldChange(ctx, options = {}) {
+    if (!ctx || !ctx.inputEl) return { valid: true, value: '', error: '' };
+    const convertKatakana = options.convertKatakana !== false;
+    const showInvalidError = options.showInvalidError !== false;
+
+    if (convertKatakana) {
+      applyReadingConversionIfChanged(ctx.inputEl);
+    }
+
+    const currentVal = ctx.inputEl.value;
+    if (ctx.kind === 'member') {
+      const savedReading = Object.prototype.hasOwnProperty.call(memberReadings, ctx.memberName) ? memberReadings[ctx.memberName] : '';
+      if (currentVal !== savedReading) {
+        memberReadingDrafts[ctx.memberName] = currentVal;
+        delete memberReadingSavedUntil[ctx.memberName];
+      } else {
+        delete memberReadingDrafts[ctx.memberName];
+      }
+      updateMemberSaveButtonUI(ctx.idx, ctx.memberName, currentVal);
+    }
+
+    const res = validateReadingInput(currentVal, { trimForSave: false });
+    if (res.valid) {
+      if (ctx.kind === 'new') {
+        clearNewMemberReadingError();
+      } else {
+        delete memberReadingErrors[ctx.memberName];
+        if (ctx.errorEl) {
+          ctx.errorEl.textContent = '';
+          ctx.errorEl.style.display = 'none';
+        }
+        ctx.inputEl.classList.remove('input-error');
+      }
+    } else if (showInvalidError) {
+      if (ctx.kind === 'new') {
+        showNewMemberReadingError(res.error);
+      } else {
+        memberReadingErrors[ctx.memberName] = res.error;
+        if (ctx.errorEl) {
+          ctx.errorEl.textContent = res.error;
+          ctx.errorEl.style.display = 'block';
+        }
+        ctx.inputEl.classList.add('input-error');
+      }
+    }
+    return res;
+  }
+
+  function initReadingInputListeners() {
+    const newReadingEl = document.getElementById('newMemberReading');
+    if (newReadingEl && !newReadingEl.dataset.readingBound) {
+      newReadingEl.dataset.readingBound = '1';
+      newReadingEl.addEventListener('compositionstart', () => {
+        newReadingEl.dataset.composing = '1';
+      });
+      newReadingEl.addEventListener('compositionend', () => {
+        newReadingEl.dataset.composing = '0';
+        processReadingFieldChange(getReadingInputContext(newReadingEl), { convertKatakana: true, showInvalidError: true });
+      });
+      newReadingEl.addEventListener('input', (e) => {
+        if (e.isComposing || newReadingEl.dataset.composing === '1') return;
+        const ctx = getReadingInputContext(newReadingEl);
+        const hasErr = Boolean(ctx && ctx.errorEl && ctx.errorEl.style.display !== 'none');
+        const isPaste = e.inputType === 'insertFromPaste' || e.inputType === 'insertFromDrop';
+        processReadingFieldChange(ctx, { convertKatakana: true, showInvalidError: isPaste || hasErr });
+      });
+      newReadingEl.addEventListener('blur', () => {
+        newReadingEl.dataset.composing = '0';
+        processReadingFieldChange(getReadingInputContext(newReadingEl), { convertKatakana: true, showInvalidError: true });
+      });
+    }
+
+    const memberListEl = document.getElementById('memberList');
+    if (memberListEl && !memberListEl.dataset.readingBound) {
+      memberListEl.dataset.readingBound = '1';
+      memberListEl.addEventListener('compositionstart', (e) => {
+        if (!e.target || !e.target.classList || !e.target.classList.contains('member-reading-input')) return;
+        e.target.dataset.composing = '1';
+      });
+      memberListEl.addEventListener('compositionend', (e) => {
+        if (!e.target || !e.target.classList || !e.target.classList.contains('member-reading-input')) return;
+        e.target.dataset.composing = '0';
+        processReadingFieldChange(getReadingInputContext(e.target), { convertKatakana: true, showInvalidError: true });
+      });
+      memberListEl.addEventListener('input', (e) => {
+        if (!e.target || !e.target.classList || !e.target.classList.contains('member-reading-input')) return;
+        const ctx = getReadingInputContext(e.target);
+        if (!ctx) return;
+        if (e.isComposing || e.target.dataset.composing === '1') {
+          delete memberReadingSavedUntil[ctx.memberName];
+          updateMemberSaveButtonUI(ctx.idx, ctx.memberName, e.target.value);
+          return;
+        }
+        const hasErr = Boolean(memberReadingErrors[ctx.memberName]);
+        const isPaste = e.inputType === 'insertFromPaste' || e.inputType === 'insertFromDrop';
+        processReadingFieldChange(ctx, { convertKatakana: true, showInvalidError: isPaste || hasErr });
+      });
+      memberListEl.addEventListener('focusout', (e) => {
+        if (!e.target || !e.target.classList || !e.target.classList.contains('member-reading-input')) return;
+        e.target.dataset.composing = '0';
+        processReadingFieldChange(getReadingInputContext(e.target), { convertKatakana: true, showInvalidError: true });
+      });
+    }
+  }
+
+  window.testNewMemberReading = function() {
+    if (isSpeakingNewMember()) {
+      stopSpeech();
+      return;
+    }
+    if (!isSpeechSynthesisSupported()) {
+      alert(SPEECH_UNSUPPORTED_MSG);
+      return;
+    }
+    const nameInput = document.getElementById('newMember');
+    const readingInput = document.getElementById('newMemberReading');
+    if (readingInput) readingInput.dataset.composing = '0';
+    const ctx = getReadingInputContext(readingInput);
+    const liveRes = ctx ? processReadingFieldChange(ctx, { convertKatakana: true, showInvalidError: true }) : { valid: true, value: '' };
+    if (!liveRes.valid) {
+      if (readingInput) readingInput.focus();
+      return;
+    }
+    const readingVal = trimJapaneseSpaces(readingInput ? readingInput.value : '');
+    const displayName = nameInput ? nameInput.value.trim() : '';
+    const targetName = readingVal || displayName;
+    if (!targetName) {
+      alert('テスト再生する名前または読みを入力してください。');
+      return;
+    }
+    speakJapaneseText(`${targetName}さん`, { type: 'new-member' });
+  };
+
+  window.testMemberReading = function(idx) {
+    const memberName = allMembers[idx];
+    if (memberName === undefined) return;
+    if (isSpeakingMember(memberName)) {
+      stopSpeech();
+      return;
+    }
+    if (!isSpeechSynthesisSupported()) {
+      alert(SPEECH_UNSUPPORTED_MSG);
+      return;
+    }
+    const readingInput = document.getElementById(`memberReadingInput-${idx}`);
+    let readingVal = '';
+    if (readingInput) {
+      readingInput.dataset.composing = '0';
+      const ctx = getReadingInputContext(readingInput);
+      const liveRes = processReadingFieldChange(ctx, { convertKatakana: true, showInvalidError: true });
+      if (!liveRes.valid) {
+        readingInput.focus();
+        return;
+      }
+      readingVal = trimJapaneseSpaces(readingInput.value);
+    } else if (Object.prototype.hasOwnProperty.call(memberReadings, memberName)) {
+      readingVal = trimJapaneseSpaces(memberReadings[memberName]);
+    }
+    const targetName = readingVal || memberName;
+    if (!targetName) return;
+    speakJapaneseText(`${targetName}さん`, { type: 'member', memberName });
+  };
+
+  window.saveMemberReading = function(idx) {
+    const memberName = allMembers[idx];
+    if (memberName === undefined) return;
+    const readingInput = document.getElementById(`memberReadingInput-${idx}`);
+    if (!readingInput) return;
+
+    readingInput.dataset.composing = '0';
+    const res = validateReadingInput(readingInput.value, { trimForSave: true });
+    if (!res.valid) {
+      readingInput.value = res.value;
+      memberReadingDrafts[memberName] = res.value;
+      memberReadingErrors[memberName] = res.error;
+      const errEl = document.getElementById(`memberReadingError-${idx}`);
+      if (errEl) {
+        errEl.textContent = res.error;
+        errEl.style.display = 'block';
+      }
+      readingInput.classList.add('input-error');
+      readingInput.focus();
+      return;
+    }
+
+    readingInput.value = res.value;
+    readingInput.classList.remove('input-error');
+    const errEl = document.getElementById(`memberReadingError-${idx}`);
+    if (errEl) {
+      errEl.textContent = '';
+      errEl.style.display = 'none';
+    }
+    delete memberReadingDrafts[memberName];
+    delete memberReadingErrors[memberName];
+
+    if (res.value) {
+      memberReadings[memberName] = res.value;
+    } else if (Object.prototype.hasOwnProperty.call(memberReadings, memberName)) {
+      delete memberReadings[memberName];
+    }
+
+    const statusEl = document.getElementById(`memberReadingStatus-${idx}`);
+    if (statusEl) {
+      statusEl.textContent = res.value ? `読み: ${res.value}` : 'デフォルト読み';
+      statusEl.classList.toggle('has-reading', Boolean(res.value));
+    }
+
+    const expireAt = Date.now() + 1600;
+    memberReadingSavedUntil[memberName] = expireAt;
+    updateMemberSaveButtonUI(idx, memberName, res.value);
+    setTimeout(() => {
+      if (memberReadingSavedUntil[memberName] === expireAt) {
+        delete memberReadingSavedUntil[memberName];
+        const currentIdx = allMembers.indexOf(memberName);
+        if (currentIdx !== -1) {
+          const curInput = document.getElementById(`memberReadingInput-${currentIdx}`);
+          updateMemberSaveButtonUI(currentIdx, memberName, curInput ? curInput.value : (memberReadings[memberName] || ''));
+        }
+      }
+    }, 1650);
+
+    saveData();
+  };
+
+  initSpeechVoices();
+  initReadingInputListeners();
+  window.addEventListener('DOMContentLoaded', () => {
+    initSpeechVoices();
+    initReadingInputListeners();
+  });
+  window.addEventListener('pagehide', () => {
+    stopSpeech();
+  });
+  window.addEventListener('beforeunload', () => {
+    stopSpeech();
+  });
+
   function saveData() { 
     if(window.fbSave) window.fbSave({
-      allMembers, schedule, showingRounds,
+      allMembers, memberReadings, schedule, showingRounds,
       currentSlots: schedule.length > 0 ? currentSlots : [],
       historyData, matchDateStr,
       allCourts, eventSchedules, activeMatchCourtMeta
@@ -4321,6 +5271,15 @@
   function loadData(data) {
     if(!data) return;
     allMembers = data.allMembers || []; 
+    const rawReadings = (data.memberReadings && typeof data.memberReadings === 'object' && !Array.isArray(data.memberReadings))
+      ? data.memberReadings
+      : {};
+    const cleanedReadings = {};
+    Object.keys(rawReadings).forEach(k => {
+      const val = typeof rawReadings[k] === 'string' ? trimJapaneseSpaces(rawReadings[k]) : '';
+      if (k && val) cleanedReadings[k] = val;
+    });
+    memberReadings = cleanedReadings;
     schedule = data.schedule || [];
     showingRounds = data.showingRounds || 5; 
     historyData = data.historyData || {};
@@ -4413,7 +5372,7 @@
 
   window.startRoomSync = (rId) => {
     roomRef = doc(db, firestoreRoomsCollection, rId);
-    window.fbSave = (data) => setDoc(roomRef, data, { merge: true });
+    window.fbSave = (data) => setDoc(roomRef, data, { mergeFields: Object.keys(data) });
     
     if(unsubscribe) unsubscribe();
     unsubscribe = onSnapshot(roomRef, (snap) => { 
