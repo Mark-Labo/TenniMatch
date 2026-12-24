@@ -614,6 +614,11 @@
       word-break: normal;
       line-height: 1.35;
     }
+    .setup-court-unset {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text-muted);
+    }
     .setup-court-edit-toggle {
       margin-left: auto;
       flex-shrink: 0;
@@ -4588,6 +4593,7 @@
 
       const parts = [];
       if (courtText) parts.push(`<span>${escapeHtml(courtText)}</span>`);
+      else parts.push('<span class="setup-court-unset">未設定</span>');
       if (cleanSurface) parts.push(getSurfaceBadgeHtml(cleanSurface));
       summaryEl.innerHTML = parts.join('');
     }
