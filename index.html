@@ -2,10 +2,24 @@
 <html lang="ja">
 <head>
   <meta charset="utf-8" />
-  <title>🎾TenniMatch v4.9.11 </title>
+  <title>🎾TenniMatch v4.9.12 </title>
   <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no" />
 
-  <link rel="manifest" href="manifest.json">
+  <script>
+    (function () {
+      const isTest = /\/test\.html?$/i.test(window.location.pathname);
+      const link = document.createElement('link');
+      link.rel = 'manifest';
+      link.href = isTest ? 'manifest_test.json' : 'manifest.json';
+      document.head.appendChild(link);
+      if (isTest) {
+        const titleMeta = document.createElement('meta');
+        titleMeta.name = 'apple-mobile-web-app-title';
+        titleMeta.content = 'TenniMatch試験';
+        document.head.appendChild(titleMeta);
+      }
+    })();
+  </script>
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <link rel="apple-touch-icon" href="icon-192.png">
@@ -627,11 +641,6 @@
     const storagePrefix = isTestEnv ? "test_" : "";
     const baseManifestFile = isTestEnv ? "manifest_test.json" : "manifest.json";
 
-    const initialManifestLink = document.querySelector('link[rel="manifest"]');
-    if (initialManifestLink && isTestEnv) {
-      initialManifestLink.setAttribute('href', 'manifest_test.json');
-    }
-
     let refreshing = false;
     if ('serviceWorker' in navigator) {
       navigator.serviceWorker.addEventListener('controllerchange', () => {
@@ -645,35 +654,38 @@
         const roomId = params.get("room");
         const manifestTag = document.querySelector('link[rel="manifest"]');
         
-        if (manifestTag) {
-          if (roomId) {
-            try {
-              const res = await fetch(baseManifestFile);
-              const baseManifest = res.ok ? await res.json() : {};
-              const dynamicManifest = {
-                ...baseManifest,
-                "name": `TenniMatch - ${roomId}${isTestEnv ? " (試験)" : ""}`,
-                "short_name": roomId,
-                "start_url": window.location.href,
-                "display": baseManifest.display || "standalone",
-                "icons": baseManifest.icons || [
-                  { "src": "icon-192.png", "sizes": "192x192", "type": "image/png" },
-                  { "src": "icon-512.png", "sizes": "512x512", "type": "image/png" }
-                ]
-              };
-              const blob = new Blob([JSON.stringify(dynamicManifest)], {type: 'application/json'});
-              manifestTag.setAttribute('href', URL.createObjectURL(blob));
-            } catch (e) {
-              manifestTag.setAttribute('href', baseManifestFile);
-            }
-          } else {
+        if (manifestTag && roomId) {
+          try {
+            const res = await fetch(baseManifestFile);
+            const baseManifest = res.ok ? await res.json() : {};
+            const baseIcons = baseManifest.icons || [
+              { "src": "icon-192.png", "sizes": "192x192", "type": "image/png" },
+              { "src": "icon-512.png", "sizes": "512x512", "type": "image/png" }
+            ];
+            const absoluteIcons = baseIcons.map(icon => ({
+              ...icon,
+              src: new URL(icon.src, window.location.href).href
+            }));
+            const dynamicManifest = {
+              ...baseManifest,
+              "id": window.location.href,
+              "name": `TenniMatch - ${roomId}${isTestEnv ? " (試験)" : ""}`,
+              "short_name": isTestEnv ? `${roomId}(試験)` : roomId,
+              "start_url": window.location.href,
+              "scope": new URL("./", window.location.href).href,
+              "display": baseManifest.display || "standalone",
+              "icons": absoluteIcons
+            };
+            const blob = new Blob([JSON.stringify(dynamicManifest)], {type: 'application/json'});
+            manifestTag.setAttribute('href', URL.createObjectURL(blob));
+          } catch (e) {
             manifestTag.setAttribute('href', baseManifestFile);
           }
         }
 
         navigator.serviceWorker.register('sw.js')
           .then(reg => {
-            console.log('v4.9.11 PWA Registered!');
+            console.log('v4.9.12 PWA Registered!');
             reg.addEventListener('updatefound', () => {
               const installingWorker = reg.installing;
               installingWorker.addEventListener('statechange', () => {
@@ -692,7 +704,7 @@
     window.addEventListener('DOMContentLoaded', () => {
       const headerTitle = document.getElementById('headerTitle');
       if (headerTitle && isTestEnv) {
-        headerTitle.innerHTML = '🎾TenniMatch v4.9.11 <span class="env-badge">試験環境</span>';
+        headerTitle.innerHTML = '🎾TenniMatch v4.9.12 <span class="env-badge">試験環境</span>';
       }
     });
   </script>
@@ -700,7 +712,7 @@
 <body>
 
 <header>
-  <div id="headerTitle">🎾TenniMatch v4.9.11</div>
+  <div id="headerTitle">🎾TenniMatch v4.9.12</div>
   <div id="roomInfo" style="display:none;">
     <span>部屋: <strong id="roomIdDisplay">---</strong></span>
     <button class="small outline" onclick="openShareModal()">🔗URLの共有</button>
