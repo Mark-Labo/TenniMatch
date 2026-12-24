@@ -2,7 +2,7 @@
 <html lang="ja">
 <head>
   <meta charset="utf-8" />
-  <title>🎾TenniMatch v4.9.12 </title>
+  <title>🎾TenniMatch v5.0.0 </title>
   <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no" />
 
   <script>
@@ -110,8 +110,11 @@
     /* === v4.9.11 組合せ表示の刷新：チームごとの横長行で名前を広く表示（文字サイズ拡大時も折り返して切れない） === */
     .match-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
     .match-head-title { font-weight: 700; color: var(--text-muted); font-size: 13px; letter-spacing: 0.5px; }
-    button.combo-edit-btn { background: #fff; color: var(--text-muted); border: 1px solid var(--border); font-size: 12px; font-weight: 600; padding: 6px 12px; border-radius: 16px; margin-left: auto; }
+    .match-head-actions { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-left: auto; max-width: 100%; }
+    button.combo-edit-btn { background: #fff; color: var(--text-muted); border: 1px solid var(--border); font-size: 12px; font-weight: 600; padding: 6px 12px; border-radius: 16px; max-width: 100%; overflow-wrap: anywhere; }
     button.combo-edit-btn.active { background: var(--success); color: #fff; border-color: var(--success); }
+    button.speak-match-btn { background: #e8f0fe; color: var(--primary); border: 1px solid #aecbfa; font-size: 12px; font-weight: 700; padding: 6px 12px; border-radius: 16px; max-width: 100%; overflow-wrap: anywhere; }
+    button.speak-match-btn.speaking { background: var(--danger); color: #fff; border-color: var(--danger); }
     .match-card.combo-editing { border-left-color: var(--secondary); }
     .combo-edit-hint { font-size: 12px; color: #92400e; background: #fef3c7; border: 1px solid #f59e0b; border-radius: 8px; padding: 6px 10px; margin-bottom: 10px; line-height: 1.5; }
     .dup-warn { display: none; font-size: 12px; font-weight: 700; color: var(--danger-text); background: var(--danger-bg); border-radius: 8px; padding: 6px 10px; margin-bottom: 10px; }
@@ -634,6 +637,142 @@
       opacity: 0.9;
     }
 
+    /* === v5.0.0 メンバー登録・音声テスト・修正モーダルUI === */
+    .member-add-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: stretch;
+      margin-bottom: 8px;
+    }
+    .member-add-row input[type="text"] {
+      flex: 1 1 160px;
+      min-width: 0;
+      width: auto;
+      margin-bottom: 0;
+    }
+    .member-add-btn {
+      flex: 0 0 auto;
+      white-space: nowrap;
+      padding: 12px 18px;
+    }
+    .member-add-reading-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+    .member-add-reading-row input[type="text"] {
+      flex: 1 1 150px;
+      min-width: 0;
+      width: auto;
+      margin-bottom: 0;
+      padding: 10px 12px;
+      font-size: 16px;
+    }
+    .member-add-reading-row .speak-test-btn {
+      flex: 0 0 auto;
+      padding: 10px 12px;
+      font-size: 12px;
+      border-radius: 20px;
+      white-space: nowrap;
+    }
+    .member-list-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      background: #fff;
+      padding: 8px 12px;
+      border-radius: 12px;
+      border: 1px solid #ddd;
+      box-sizing: border-box;
+    }
+    .member-list-name {
+      font-weight: 700;
+      flex: 1 1 80px;
+      min-width: 0;
+      overflow-wrap: anywhere;
+      word-break: normal;
+      line-height: 1.4;
+    }
+    .member-list-btns {
+      display: flex;
+      gap: 5px;
+      flex-wrap: wrap;
+      flex-shrink: 0;
+      margin-left: auto;
+      max-width: 100%;
+    }
+    .member-list-btns button.small {
+      padding: 6px 9px;
+      font-size: 11.5px;
+      white-space: nowrap;
+    }
+    .member-edit-field {
+      margin-bottom: 12px;
+    }
+    .member-edit-field label {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 5px;
+    }
+    .member-edit-field input[type="text"] {
+      margin-bottom: 0;
+    }
+    .member-edit-test-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+    .member-edit-test-row .speak-test-btn {
+      padding: 8px 14px;
+      font-size: 13px;
+      border-radius: 20px;
+    }
+    .reading-help-note {
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-top: 6px;
+      line-height: 1.45;
+      overflow-wrap: anywhere;
+      word-break: normal;
+    }
+    .reading-error-msg {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--danger-text);
+      background: var(--danger-bg);
+      border: 1px solid #f5c2c7;
+      border-radius: 8px;
+      padding: 6px 10px;
+      margin-top: 8px;
+      line-height: 1.45;
+      overflow-wrap: anywhere;
+      word-break: normal;
+    }
+    input[type="text"].input-error {
+      border-color: var(--danger) !important;
+      background: #fff5f5 !important;
+    }
+    button.speak-test-btn {
+      background: #e8f0fe;
+      color: var(--primary);
+      border: 1px solid #aecbfa;
+      font-weight: 700;
+      max-width: 100%;
+      overflow-wrap: anywhere;
+    }
+    button.speak-test-btn.speaking {
+      background: var(--danger);
+      color: #fff;
+      border-color: var(--danger);
+    }
+
   </style>
   <script>
     const isTestEnv = /\/test\.html?$/i.test(window.location.pathname);
@@ -685,7 +824,7 @@
 
         navigator.serviceWorker.register('sw.js')
           .then(reg => {
-            console.log('v4.9.12 PWA Registered!');
+            console.log('v5.0.0 PWA Registered!');
             reg.addEventListener('updatefound', () => {
               const installingWorker = reg.installing;
               installingWorker.addEventListener('statechange', () => {
@@ -704,7 +843,7 @@
     window.addEventListener('DOMContentLoaded', () => {
       const headerTitle = document.getElementById('headerTitle');
       if (headerTitle && isTestEnv) {
-        headerTitle.innerHTML = '🎾TenniMatch v4.9.12 <span class="env-badge">試験環境</span>';
+        headerTitle.innerHTML = '🎾TenniMatch v5.0.0 <span class="env-badge">試験環境</span>';
       }
     });
   </script>
@@ -712,7 +851,7 @@
 <body>
 
 <header>
-  <div id="headerTitle">🎾TenniMatch v4.9.12</div>
+  <div id="headerTitle">🎾TenniMatch v5.0.0</div>
   <div id="roomInfo" style="display:none;">
     <span>部屋: <strong id="roomIdDisplay">---</strong></span>
     <button class="small outline" onclick="openShareModal()">🔗URLの共有</button>
@@ -760,11 +899,16 @@
 
 <div id="screen-register" class="screen">
   <div class="card">
-    <h3>メンバー登録</h3>
-    <div style="display: flex; gap: 8px;">
-      <input id="newMember" type="text" placeholder="名前を入力">
-      <button onclick="addMember()" style="height:52px;">追加</button>
+    <h3 style="margin-top:0;">メンバー登録</h3>
+    <div class="member-add-row">
+      <input id="newMember" type="text" placeholder="名前を入力" autocomplete="off">
+      <button type="button" class="member-add-btn" onclick="addMember()">追加</button>
     </div>
+    <div class="member-add-reading-row">
+      <input id="newMemberReading" type="text" placeholder="読み（任意・ひらがな）" autocomplete="off">
+      <button type="button" id="btnTestNewMember" class="small speak-test-btn" onclick="testNewMemberReading()">🔊音声テスト</button>
+    </div>
+    <div id="newMemberReadingError" class="reading-error-msg" style="display:none;"></div>
     <div id="memberList" style="margin-top:15px; display:flex; flex-direction:column; gap:8px;"></div>
     <button onclick="showScreen('menu')" class="outline" style="width:100%; margin-top:20px;">🔙 メニューに戻る</button>
   </div>
@@ -1050,9 +1194,38 @@
   </div>
 </div>
 
+<!-- メンバー編集モーダル（名前・読み修正＆音声テスト） -->
+<div id="memberEditModal" class="tm-modal-overlay">
+  <div class="tm-modal-card" style="max-width:400px;">
+    <div class="tm-modal-header">
+      <h3 class="tm-modal-title">👤 メンバー情報を修正</h3>
+      <button type="button" class="tm-modal-close" onclick="closeMemberEditModal()">×</button>
+    </div>
+    <div class="member-edit-field">
+      <label for="editMemberNameInput">名前（表示名）</label>
+      <input id="editMemberNameInput" type="text" placeholder="名前を入力" autocomplete="off">
+    </div>
+    <div class="member-edit-field">
+      <label for="editMemberReadingInput">読み（任意・ひらがな）</label>
+      <input id="editMemberReadingInput" type="text" placeholder="例: つのだ（空欄で自動読み）" autocomplete="off">
+      <div class="reading-help-note">※空欄のまま保存できます（全角ひらがな・「ー」・スペースのみ。カタカナは自動変換）</div>
+    </div>
+    <div class="member-edit-test-row">
+      <button type="button" id="btnTestEditMember" class="small speak-test-btn" onclick="testEditMemberReading()">🔊音声テスト</button>
+    </div>
+    <div id="editMemberReadingError" class="reading-error-msg" style="display:none;"></div>
+    <div style="display:flex; gap:8px; margin-top:14px;">
+      <button type="button" onclick="saveMemberEdit()" style="flex:1;">✅ 保存</button>
+      <button type="button" onclick="closeMemberEditModal()" class="outline" style="flex:1;">キャンセル</button>
+    </div>
+  </div>
+</div>
+
 
 <script>
   let allMembers = [], currentSlots = [], schedule = [], showingRounds = 5;
+  let memberReadings = {}; // v5.0.0: { "表示名": "よみがな" }
+  let editingMemberOldName = "";
   let historyData = {}; 
   window.editMode = {};
   window.comboEditMode = {}; // v4.9.11: MATCHごとの組合せ編集モード
@@ -1301,11 +1474,25 @@
         window.backupSetupState = null;
     }
 
+    const prevActiveScreen = document.querySelector('.screen.active');
+    const isScreenChanged = !prevActiveScreen || prevActiveScreen.id !== ('screen-' + id);
+    if (isScreenChanged) {
+      stopSpeech();
+      if (prevActiveScreen && prevActiveScreen.id === 'screen-register') {
+        closeMemberEditModal();
+        clearReadingFieldError('newMemberReading', 'newMemberReadingError');
+      }
+    }
+
     const isFromMenu = document.getElementById('screen-menu').classList.contains('active');
 
     document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
     document.getElementById('screen-' + id).classList.add('active');
     
+    if(id === 'register') {
+      refreshJapaneseVoice();
+      renderMemberList();
+    }
     if(id === 'setup') { 
       const pc = document.getElementById('playerCount');
       if(!pc.options.length) updateCourtLimit(false);
@@ -1336,6 +1523,7 @@
       renderScheduleManageScreen();
     }
     if(id === 'match') {
+        refreshJapaneseVoice();
         renderMatches();
         document.getElementById('post-reset-nav').style.display = (schedule.length === 0) ? 'block' : 'none';
         document.getElementById('match-control-btns').style.display = (schedule.length === 0) ? 'none' : 'flex';
@@ -1354,59 +1542,191 @@
   }
 
   function addMember() {
-    const val = document.getElementById('newMember').value.trim();
-    if(val && !allMembers.includes(val)) {
-      allMembers.push(val); document.getElementById('newMember').value = "";
-      renderMemberList(); saveData();
+    const nameInput = document.getElementById('newMember');
+    const readingInput = document.getElementById('newMemberReading');
+    const val = nameInput ? nameInput.value.trim() : '';
+    if (!val) {
+      alert('名前を入力してください。');
+      if (nameInput) nameInput.focus();
+      return;
     }
+    if (allMembers.includes(val)) {
+      alert('同じ名前のメンバーが既に登録されています。');
+      if (nameInput) nameInput.focus();
+      return;
+    }
+
+    const rawReading = readingInput ? readingInput.value : '';
+    if (readingInput) readingInput.dataset.composing = '0';
+    const readingRes = validateReadingInput(rawReading, { trimForSave: true });
+    if (!readingRes.valid) {
+      if (readingInput) {
+        readingInput.value = readingRes.value;
+        readingInput.classList.add('input-error');
+        readingInput.focus();
+      }
+      showReadingFieldError('newMemberReading', 'newMemberReadingError', readingRes.error);
+      return;
+    }
+
+    if (isSpeakingNewMember()) stopSpeech();
+    allMembers.push(val);
+    if (readingRes.value) {
+      memberReadings[val] = readingRes.value;
+    } else if (Object.prototype.hasOwnProperty.call(memberReadings, val)) {
+      delete memberReadings[val];
+    }
+    if (nameInput) nameInput.value = '';
+    if (readingInput) {
+      readingInput.value = '';
+      readingInput.classList.remove('input-error');
+    }
+    clearReadingFieldError('newMemberReading', 'newMemberReadingError');
+    renderMemberList();
+    saveData();
   }
 
   window.editMemberName = function(idx) {
+    const targetName = allMembers[idx];
+    if (targetName === undefined) return;
+    stopSpeech();
+    editingMemberOldName = targetName;
+    const nameInput = document.getElementById('editMemberNameInput');
+    const readingInput = document.getElementById('editMemberReadingInput');
+    if (nameInput) nameInput.value = targetName;
+    if (readingInput) {
+      readingInput.dataset.composing = '0';
+      readingInput.value = Object.prototype.hasOwnProperty.call(memberReadings, targetName) ? memberReadings[targetName] : '';
+      readingInput.classList.remove('input-error');
+    }
+    clearReadingFieldError('editMemberReadingInput', 'editMemberReadingError');
+    const modal = document.getElementById('memberEditModal');
+    if (modal) modal.style.display = 'flex';
+  };
+
+  window.closeMemberEditModal = function() {
+    if (isSpeakingEditMember()) stopSpeech();
+    editingMemberOldName = '';
+    clearReadingFieldError('editMemberReadingInput', 'editMemberReadingError');
+    const modal = document.getElementById('memberEditModal');
+    if (modal) modal.style.display = 'none';
+  };
+
+  window.saveMemberEdit = function() {
+    if (!editingMemberOldName) return;
+    const idx = allMembers.indexOf(editingMemberOldName);
+    if (idx === -1) {
+      alert('対象のメンバーが見つかりませんでした（他の端末で変更された可能性があります）。');
+      closeMemberEditModal();
+      renderMemberList();
+      return;
+    }
+
     const oldName = allMembers[idx];
-    const newName = prompt('名前を修正:', oldName);
-    if(!newName || newName === oldName) return;
-    
-    allMembers[idx] = newName;
-    currentSlots = currentSlots.map(s => s === oldName ? newName : s);
-    schedule.forEach(r => {
-      if(r.roundParticipants) r.roundParticipants = r.roundParticipants.map(p => p === oldName ? newName : p);
-      r.matches.forEach(m => {
-        m.team1.forEach(p => { if(p.name === oldName) p.name = newName; });
-        m.team2.forEach(p => { if(p.name === oldName) p.name = newName; });
-      });
-    });
-    Object.keys(historyData).forEach(date => {
-      historyData[date].forEach(m => {
-        m.team1.forEach(p => { if(p.name === oldName) p.name = newName; });
-        m.team2.forEach(p => { if(p.name === oldName) p.name = newName; });
-      });
-    });
-    eventSchedules.forEach(ev => {
-      if (ev.responses && Object.prototype.hasOwnProperty.call(ev.responses, oldName)) {
-        ev.responses[newName] = ev.responses[oldName];
-        delete ev.responses[oldName];
+    const nameInput = document.getElementById('editMemberNameInput');
+    const readingInput = document.getElementById('editMemberReadingInput');
+    const newName = nameInput ? nameInput.value.trim() : '';
+    if (!newName) {
+      alert('名前を入力してください。');
+      if (nameInput) nameInput.focus();
+      return;
+    }
+    if (allMembers.some((m, i) => i !== idx && m === newName)) {
+      alert('同じ名前のメンバーが既に登録されています。');
+      if (nameInput) nameInput.focus();
+      return;
+    }
+
+    const rawReading = readingInput ? readingInput.value : '';
+    if (readingInput) readingInput.dataset.composing = '0';
+    const readingRes = validateReadingInput(rawReading, { trimForSave: true });
+    if (!readingRes.valid) {
+      if (readingInput) {
+        readingInput.value = readingRes.value;
+        readingInput.classList.add('input-error');
+        readingInput.focus();
       }
-    });
+      showReadingFieldError('editMemberReadingInput', 'editMemberReadingError', readingRes.error);
+      return;
+    }
+
+    if (isSpeakingEditMember() || isSpeakingMember(oldName)) stopSpeech();
+
+    const isNameChanged = (newName !== oldName);
+    if (isNameChanged) {
+      allMembers[idx] = newName;
+      if (Object.prototype.hasOwnProperty.call(memberReadings, oldName)) {
+        delete memberReadings[oldName];
+      }
+      currentSlots = currentSlots.map(s => s === oldName ? newName : s);
+      schedule.forEach(r => {
+        if(r.roundParticipants) r.roundParticipants = r.roundParticipants.map(p => p === oldName ? newName : p);
+        r.matches.forEach(m => {
+          m.team1.forEach(p => { if(p.name === oldName) p.name = newName; });
+          m.team2.forEach(p => { if(p.name === oldName) p.name = newName; });
+        });
+      });
+      Object.keys(historyData).forEach(date => {
+        historyData[date].forEach(m => {
+          m.team1.forEach(p => { if(p.name === oldName) p.name = newName; });
+          m.team2.forEach(p => { if(p.name === oldName) p.name = newName; });
+        });
+      });
+      eventSchedules.forEach(ev => {
+        if (ev.responses && Object.prototype.hasOwnProperty.call(ev.responses, oldName)) {
+          ev.responses[newName] = ev.responses[oldName];
+          delete ev.responses[oldName];
+        }
+      });
+    }
+
+    if (readingRes.value) {
+      memberReadings[newName] = readingRes.value;
+    } else if (Object.prototype.hasOwnProperty.call(memberReadings, newName)) {
+      delete memberReadings[newName];
+    }
+
+    closeMemberEditModal();
     renderMemberList();
-    if(schedule.length > 0) renderMatches();
-    if(document.getElementById('screen-schedule').classList.contains('active')) renderScheduleScreen();
-    if(document.getElementById('screen-schedule-manage').classList.contains('active')) renderScheduleManageScreen();
-    if(document.getElementById('screen-stats').classList.contains('active')) renderStats();
-    if(document.getElementById('screen-history-edit').classList.contains('active')) renderHistoryMatches();
+    if(isNameChanged) {
+      if(schedule.length > 0) renderMatches();
+      if(document.getElementById('screen-schedule').classList.contains('active')) renderScheduleScreen();
+      if(document.getElementById('screen-schedule-manage').classList.contains('active')) renderScheduleManageScreen();
+      if(document.getElementById('screen-stats').classList.contains('active')) renderStats();
+      if(document.getElementById('screen-history-edit').classList.contains('active')) renderHistoryMatches();
+    }
+    saveData();
+  };
+
+  window.deleteMember = function(idx) {
+    const name = allMembers[idx];
+    if (name === undefined) return;
+    if (!confirm(`${name}を削除しますか？`)) return;
+    if (isSpeakingMember(name)) stopSpeech();
+    if (editingMemberOldName === name) closeMemberEditModal();
+    allMembers.splice(idx, 1);
+    if (Object.prototype.hasOwnProperty.call(memberReadings, name)) {
+      delete memberReadings[name];
+    }
+    renderMemberList();
     saveData();
   };
 
   function renderMemberList() {
     const list = document.getElementById('memberList');
-    if(!list) return;
-    list.innerHTML = allMembers.map((m, i) => `
-      <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; background:#fff; padding:8px 12px; border-radius:12px; border:1px solid #ddd;">
-        <span style="font-weight:bold; flex:1; min-width:0; overflow-wrap:anywhere; word-break:normal; line-height:1.4;">${m}</span>
-        <div style="display:flex; gap:5px; flex-shrink:0;">
-          <button class="small outline" onclick="editMemberName(${i})">修正</button>
-          <button class="small danger" onclick="if(confirm('${m}を削除?')){allMembers.splice(${i},1);renderMemberList();saveData();}">削除</button>
+    if (!list) return;
+    list.innerHTML = allMembers.map((m, i) => {
+      const isSpeaking = isSpeakingMember(m);
+      return `
+      <div class="member-list-item">
+        <span class="member-list-name">${escapeHtml(m)}</span>
+        <div class="member-list-btns">
+          <button type="button" class="small speak-test-btn ${isSpeaking ? 'speaking' : ''}" data-speak-member-idx="${i}" onclick="testMemberReading(${i})">${isSpeaking ? '⏹ 停止' : '🔊音声テスト'}</button>
+          <button type="button" class="small outline" onclick="editMemberName(${i})">修正</button>
+          <button type="button" class="small danger" onclick="deleteMember(${i})">削除</button>
         </div>
-      </div>`).join('');
+      </div>`;
+    }).join('');
     renderMemberButtons();
   }
 
@@ -1510,6 +1830,7 @@
 
   function resetAllMatches() {
     if(confirm("【注意】この日のスコアは実績に保存されずに消去されます。\n本当にリセットしますか？")) { 
+      stopSpeech();
       schedule=[]; showingRounds=5; window.editMode={}; window.comboEditMode={}; matchDateStr="";
       activeMatchCourtMeta = null; activeTodayEventId = "";
       setupCourtDraft = { courtId: "", courtName: "", courtSurface: "", courtNumber: "", sourceLabel: "" };
@@ -1544,6 +1865,7 @@
       if(!historyData[dateKey]) historyData[dateKey] = [];
       historyData[dateKey] = historyData[dateKey].concat(matchesToSave);
       
+      stopSpeech();
       schedule=[]; showingRounds=5; window.editMode={}; window.comboEditMode={}; matchDateStr="";
       activeMatchCourtMeta = null; activeTodayEventId = "";
       setupCourtDraft = { courtId: "", courtName: "", courtSurface: "", courtNumber: "", sourceLabel: "" };
@@ -1654,6 +1976,7 @@
     if (warn) warn.style.display = dups.size > 0 ? 'block' : 'none';
   };
   window.startComboEdit = function(ri) {
+    if (isSpeakingMatch(ri)) stopSpeech();
     window.comboEditMode[ri] = true;
     renderMatches();
   };
@@ -1726,12 +2049,16 @@
     schedule.forEach((r, ri) => {
       if(ri >= showingRounds) return;
       const isComboEdit = !!window.comboEditMode[ri];
+      const isSpeakingThisRound = isSpeakingMatch(ri);
       let roundHtml = `<div class="card match-card ${isComboEdit ? 'combo-editing' : ''}">
         <div class="match-head">
           <span class="match-head-title">MATCH ${ri+1}</span>
-          ${isComboEdit
-            ? `<button type="button" class="combo-edit-btn active" onclick="finishComboEdit(${ri})">✓ 編集完了</button>`
-            : `<button type="button" class="combo-edit-btn" onclick="startComboEdit(${ri})">✏️ 組合せ編集</button>`}
+          <div class="match-head-actions">
+            ${isComboEdit
+              ? `<button type="button" class="combo-edit-btn active" onclick="finishComboEdit(${ri})">✓ 編集完了</button>`
+              : `<button type="button" class="speak-match-btn ${isSpeakingThisRound ? 'speaking' : ''}" data-speak-round="${ri}" onclick="toggleSpeakMatch(${ri})">${isSpeakingThisRound ? '⏹ 停止' : '🔊 読み上げ'}</button>
+                 <button type="button" class="combo-edit-btn" onclick="startComboEdit(${ri})">✏️ 組合せ編集</button>`}
+          </div>
         </div>
         ${isComboEdit ? `<div class="combo-edit-hint">名前をタップして選手を変更できます。終わったら「編集完了」を押してください。</div>
           <div class="dup-warn" id="dupwarn-${ri}">⚠️ 同じ選手が重複しています</div>` : ''}`;
@@ -4309,9 +4636,554 @@
     return null;
   }
 
+  // =========================================================================
+  // v5.0.0 音声読み上げ（Web Speech API）・メンバー読み（ひらがな）管理
+  // =========================================================================
+  const HIRAGANA_READING_REGEX = /^[\u3041-\u3094\u30FC \u3000]*$/;
+  const READING_INVALID_MSG = '読みは全角ひらがな・「ー」・スペースのみで入力してください（漢字・英数字・記号は使用できません）。';
+  const SPEECH_UNSUPPORTED_MSG = 'お使いのブラウザは音声読み上げ機能に対応していません。';
+  const NOVELTY_VOICE_REGEX = /\b(eddy|flo|grandma|grandpa|reed|rocko|sandy|shelley|superstar|wobble|zarvox|bahh|bells|boing|bubbles|cellos|good news|jester|organ|trinoids|whisper|bad news|albert|kathy|ralph)\b/i;
+
+  let cachedJaVoice = null;
+  let speechVoicesPrimed = false;
+  let activeSpeechState = null; // null | { type: 'match', roundIndex } | { type: 'member', memberName } | { type: 'new-member' } | { type: 'edit-member' }
+  let speechSessionId = 0;
+  let currentSpeechUtterance = null;
+  let speechChunkTimer = null;
+  let speechWatchdogTimer = null;
+  let speechWatchdogStartTimer = null;
+
+  function katakanaToHiragana(str) {
+    return String(str ?? '').replace(/[\u30A1-\u30F4]/g, ch =>
+      String.fromCharCode(ch.charCodeAt(0) - 0x60)
+    );
+  }
+
+  function trimJapaneseSpaces(str) {
+    return String(str ?? '').replace(/^[\s\u3000]+|[\s\u3000]+$/g, '');
+  }
+
+  function validateReadingInput(rawValue, options = {}) {
+    const trimForSave = Boolean(options.trimForSave);
+    const converted = katakanaToHiragana(rawValue);
+    const target = trimForSave ? trimJapaneseSpaces(converted) : converted;
+    if (!target) {
+      return { valid: true, value: '', error: '' };
+    }
+    if (!HIRAGANA_READING_REGEX.test(target)) {
+      return { valid: false, value: converted, error: READING_INVALID_MSG };
+    }
+    return { valid: true, value: target, error: '' };
+  }
+
+  function getSpokenPlayerName(displayName) {
+    const key = String(displayName ?? '').trim();
+    if (!key) return '';
+    if (Object.prototype.hasOwnProperty.call(memberReadings, key)) {
+      const reading = trimJapaneseSpaces(memberReadings[key]);
+      if (reading) return reading;
+    }
+    return key;
+  }
+
+  // 音声テストと試合組合せ読み上げで完全に同一の文字列・発話単位（「〇〇さん」）を使うことで
+  // 漢字の読み推定の文脈依存によるバラつき（例: 角田 → かくだ / つのだ）を防ぐ
+  function buildPlayerSpeechText(nameOrReading) {
+    const clean = trimJapaneseSpaces(nameOrReading);
+    return clean ? `${clean}さん` : '';
+  }
+
+  function buildMatchSpeechSegments(ri) {
+    const r = schedule[ri];
+    if (!r || !Array.isArray(r.matches) || r.matches.length === 0) return [];
+    const segments = [`マッチ${ri + 1}`];
+    const pushTeam = (team) => {
+      (team || []).forEach(p => {
+        const spoken = buildPlayerSpeechText(getSpokenPlayerName(p && p.name));
+        if (spoken) segments.push(spoken);
+      });
+    };
+
+    if (r.matches.length === 1) {
+      const m = r.matches[0];
+      pushTeam(m.team1);
+      segments.push('たい');
+      pushTeam(m.team2);
+    } else {
+      r.matches.forEach((m, mi) => {
+        segments.push(`コート${mi + 1}`);
+        pushTeam(m.team1);
+        segments.push('たい');
+        pushTeam(m.team2);
+      });
+    }
+
+    const playing = r.matches.flatMap(m => [...(m.team1 || []), ...(m.team2 || [])].map(p => p.name));
+    const resting = (r.roundParticipants || []).filter(n => !playing.includes(n));
+    if (resting.length > 0) {
+      segments.push('休みは');
+      resting.forEach(n => {
+        const spoken = buildPlayerSpeechText(getSpokenPlayerName(n));
+        if (spoken) segments.push(spoken);
+      });
+      segments.push('です');
+    }
+    return segments;
+  }
+
+  function isSpeechSynthesisSupported() {
+    return typeof window !== 'undefined'
+      && 'speechSynthesis' in window
+      && !!window.speechSynthesis
+      && typeof window.SpeechSynthesisUtterance === 'function';
+  }
+
+  function normalizeSpeechLang(lang) {
+    return String(lang || '').replace(/_/g, '-').toLowerCase();
+  }
+
+  function pickJapaneseVoice(voices) {
+    if (!Array.isArray(voices) || voices.length === 0) return null;
+    const jaVoices = voices.filter(v => {
+      const lang = normalizeSpeechLang(v && v.lang);
+      return lang === 'ja' || lang === 'ja-jp' || lang.startsWith('ja-');
+    });
+    if (jaVoices.length === 0) return null;
+
+    const scoreVoice = (v) => {
+      const lang = normalizeSpeechLang(v.lang);
+      const name = String(v.name || '');
+      let score = 0;
+      if (lang === 'ja-jp') score += 1000;
+      else if (lang === 'ja' || lang.startsWith('ja-')) score += 500;
+      if (NOVELTY_VOICE_REGEX.test(name)) score -= 400;
+      if (v.default) score += 200;
+      if (v.localService) score += 100;
+      // 画面間・再生間で同じ標準日本語音声が確定的に選ばれるよう優先順位を明示
+      if (/^kyoko/i.test(name)) score += 60;
+      else if (/google\s*日本語/i.test(name)) score += 55;
+      else if (/^o-ren/i.test(name)) score += 50;
+      else if (/^hattori/i.test(name)) score += 45;
+      else if (/nanami|haruka|ayumi|ichiro/i.test(name)) score += 40;
+      return score;
+    };
+
+    return [...jaVoices].sort((a, b) => {
+      const diff = scoreVoice(b) - scoreVoice(a);
+      if (diff !== 0) return diff;
+      return String(a.voiceURI || a.name || '').localeCompare(String(b.voiceURI || b.name || ''));
+    })[0] || null;
+  }
+
+  function refreshJapaneseVoice() {
+    if (!isSpeechSynthesisSupported()) return null;
+    try {
+      const voices = window.speechSynthesis.getVoices();
+      const picked = pickJapaneseVoice(voices);
+      if (picked) cachedJaVoice = picked;
+      return cachedJaVoice;
+    } catch (e) {
+      return cachedJaVoice;
+    }
+  }
+
+  function initSpeechVoices() {
+    if (speechVoicesPrimed || !isSpeechSynthesisSupported()) return;
+    speechVoicesPrimed = true;
+    const synth = window.speechSynthesis;
+    refreshJapaneseVoice();
+    const onVoicesChanged = () => { refreshJapaneseVoice(); };
+    try {
+      if (typeof synth.addEventListener === 'function') {
+        synth.addEventListener('voiceschanged', onVoicesChanged);
+      } else if ('onvoiceschanged' in synth) {
+        synth.onvoiceschanged = onVoicesChanged;
+      }
+    } catch (e) {}
+
+    // iOS Safari / Android Chrome で getVoices() が遅延するケースに備えて数回だけ軽量リトライ
+    let retryCount = 0;
+    const retryLoadVoices = () => {
+      if (cachedJaVoice || retryCount >= 6) return;
+      retryCount++;
+      refreshJapaneseVoice();
+      if (!cachedJaVoice) {
+        setTimeout(retryLoadVoices, 300 * retryCount);
+      }
+    };
+    if (!cachedJaVoice) {
+      setTimeout(retryLoadVoices, 200);
+    }
+  }
+
+  function isSpeakingMatch(ri) {
+    return Boolean(activeSpeechState && activeSpeechState.type === 'match' && activeSpeechState.roundIndex === ri);
+  }
+
+  function isSpeakingMember(memberName) {
+    return Boolean(activeSpeechState && activeSpeechState.type === 'member' && activeSpeechState.memberName === memberName);
+  }
+
+  function isSpeakingNewMember() {
+    return Boolean(activeSpeechState && activeSpeechState.type === 'new-member');
+  }
+
+  function isSpeakingEditMember() {
+    return Boolean(activeSpeechState && activeSpeechState.type === 'edit-member');
+  }
+
+  function clearSpeechWatchdog() {
+    if (speechWatchdogStartTimer) {
+      clearTimeout(speechWatchdogStartTimer);
+      speechWatchdogStartTimer = null;
+    }
+    if (speechWatchdogTimer) {
+      clearInterval(speechWatchdogTimer);
+      speechWatchdogTimer = null;
+    }
+  }
+
+  function clearSpeechTimers() {
+    if (speechChunkTimer) {
+      clearTimeout(speechChunkTimer);
+      speechChunkTimer = null;
+    }
+    clearSpeechWatchdog();
+  }
+
+  function updateSpeechButtonsUI() {
+    document.querySelectorAll('button.speak-match-btn[data-speak-round]').forEach(btn => {
+      const ri = parseInt(btn.getAttribute('data-speak-round'), 10);
+      const speaking = isSpeakingMatch(ri);
+      btn.classList.toggle('speaking', speaking);
+      btn.textContent = speaking ? '⏹ 停止' : '🔊 読み上げ';
+    });
+
+    const newTestBtn = document.getElementById('btnTestNewMember');
+    if (newTestBtn) {
+      const speakingNew = isSpeakingNewMember();
+      newTestBtn.classList.toggle('speaking', speakingNew);
+      newTestBtn.textContent = speakingNew ? '⏹ 停止' : '🔊音声テスト';
+    }
+
+    const editTestBtn = document.getElementById('btnTestEditMember');
+    if (editTestBtn) {
+      const speakingEdit = isSpeakingEditMember();
+      editTestBtn.classList.toggle('speaking', speakingEdit);
+      editTestBtn.textContent = speakingEdit ? '⏹ 停止' : '🔊音声テスト';
+    }
+
+    document.querySelectorAll('button.speak-test-btn[data-speak-member-idx]').forEach(btn => {
+      const idx = parseInt(btn.getAttribute('data-speak-member-idx'), 10);
+      const name = !isNaN(idx) ? allMembers[idx] : undefined;
+      const speaking = name !== undefined && isSpeakingMember(name);
+      btn.classList.toggle('speaking', speaking);
+      btn.textContent = speaking ? '⏹ 停止' : '🔊音声テスト';
+    });
+  }
+
+  function stopSpeech() {
+    speechSessionId++;
+    clearSpeechTimers();
+    activeSpeechState = null;
+    currentSpeechUtterance = null;
+    if (isSpeechSynthesisSupported()) {
+      try {
+        window.speechSynthesis.cancel();
+      } catch (e) {}
+    }
+    updateSpeechButtonsUI();
+  }
+
+  function speakJapaneseSequence(segments, nextState) {
+    if (!isSpeechSynthesisSupported()) {
+      alert(SPEECH_UNSUPPORTED_MSG);
+      return false;
+    }
+    const queue = (Array.isArray(segments) ? segments : [segments])
+      .map(s => String(s || '').trim())
+      .filter(Boolean);
+    if (queue.length === 0) return false;
+
+    const synth = window.speechSynthesis;
+    const mySession = ++speechSessionId;
+    clearSpeechTimers();
+    activeSpeechState = nextState;
+
+    const jaVoice = refreshJapaneseVoice();
+    updateSpeechButtonsUI();
+
+    try {
+      if (synth.paused) synth.resume();
+      synth.cancel();
+    } catch (e) {}
+
+    const finishIfCurrent = () => {
+      if (mySession !== speechSessionId) return;
+      clearSpeechTimers();
+      activeSpeechState = null;
+      currentSpeechUtterance = null;
+      updateSpeechButtonsUI();
+    };
+
+    const speakChunkAt = (idx) => {
+      if (mySession !== speechSessionId) return;
+      if (idx >= queue.length) {
+        finishIfCurrent();
+        return;
+      }
+      clearSpeechWatchdog();
+
+      const utterance = new window.SpeechSynthesisUtterance(queue[idx]);
+      utterance.lang = 'ja-JP';
+      if (jaVoice) {
+        utterance.voice = jaVoice;
+      }
+      utterance.rate = 1.0;
+      utterance.pitch = 1.0;
+      utterance.volume = 1.0;
+
+      // WebKit / Chromium のGCによる onend 未発火対策として参照を保持
+      currentSpeechUtterance = utterance;
+
+      let chunkDone = false;
+      const advanceNext = () => {
+        if (chunkDone || mySession !== speechSessionId) return;
+        chunkDone = true;
+        clearSpeechWatchdog();
+        if (idx + 1 >= queue.length) {
+          finishIfCurrent();
+          return;
+        }
+        // iOS 17/18 Safari での連続再生ロック対策として微小バッファを入れて次チャンクを再生
+        speechChunkTimer = setTimeout(() => {
+          speechChunkTimer = null;
+          speakChunkAt(idx + 1);
+        }, 40);
+      };
+
+      utterance.onend = advanceNext;
+      utterance.onerror = (ev) => {
+        if (mySession !== speechSessionId) return;
+        const errCode = ev && ev.error ? String(ev.error) : '';
+        if (errCode === 'canceled' || errCode === 'interrupted') {
+          return;
+        }
+        finishIfCurrent();
+      };
+
+      try {
+        synth.speak(utterance);
+      } catch (e) {
+        finishIfCurrent();
+        if (idx === 0) {
+          alert('音声の読み上げに失敗しました。端末の音量やブラウザ設定をご確認ください。');
+        }
+        return;
+      }
+
+      // モバイル環境で稀に onend が発火しない場合でも進行・停止表示が固まらないよう保護
+      speechWatchdogStartTimer = setTimeout(() => {
+        if (mySession !== speechSessionId || chunkDone) return;
+        let idleTicks = 0;
+        speechWatchdogTimer = setInterval(() => {
+          if (mySession !== speechSessionId || chunkDone) {
+            clearSpeechWatchdog();
+            return;
+          }
+          if (!synth.speaking && !synth.pending) {
+            idleTicks++;
+            if (idleTicks >= 2) {
+              advanceNext();
+            }
+          } else {
+            idleTicks = 0;
+          }
+        }, 700);
+      }, 1200);
+    };
+
+    // 初回チャンクはユーザータップの同期処理内で開始（iOS Safari の自動再生制限対応）
+    speakChunkAt(0);
+    return true;
+  }
+
+  window.toggleSpeakMatch = function(ri) {
+    if (window.comboEditMode[ri]) return;
+    if (isSpeakingMatch(ri)) {
+      stopSpeech();
+      return;
+    }
+    const segments = buildMatchSpeechSegments(ri);
+    if (!segments.length) return;
+    speakJapaneseSequence(segments, { type: 'match', roundIndex: ri });
+  };
+
+  function showReadingFieldError(inputId, errorId, msg) {
+    const errEl = document.getElementById(errorId);
+    const inputEl = document.getElementById(inputId);
+    if (errEl) {
+      errEl.textContent = msg || '';
+      errEl.style.display = msg ? 'block' : 'none';
+    }
+    if (inputEl) {
+      inputEl.classList.toggle('input-error', Boolean(msg));
+    }
+  }
+
+  function clearReadingFieldError(inputId, errorId) {
+    showReadingFieldError(inputId, errorId, '');
+  }
+
+  function applyReadingConversionIfChanged(inputEl) {
+    const before = inputEl.value;
+    const after = katakanaToHiragana(before);
+    if (after === before) return before;
+    const selStart = inputEl.selectionStart;
+    const selEnd = inputEl.selectionEnd;
+    inputEl.value = after;
+    if (typeof selStart === 'number' && typeof selEnd === 'number') {
+      try {
+        inputEl.setSelectionRange(selStart, selEnd);
+      } catch (e) {}
+    }
+    return after;
+  }
+
+  function processReadingInputElement(inputId, errorId, options = {}) {
+    const inputEl = document.getElementById(inputId);
+    if (!inputEl) return { valid: true, value: '', error: '' };
+    const convertKatakana = options.convertKatakana !== false;
+    const showInvalidError = options.showInvalidError !== false;
+
+    if (convertKatakana) {
+      applyReadingConversionIfChanged(inputEl);
+    }
+
+    const res = validateReadingInput(inputEl.value, { trimForSave: false });
+    if (res.valid) {
+      clearReadingFieldError(inputId, errorId);
+    } else if (showInvalidError) {
+      showReadingFieldError(inputId, errorId, res.error);
+    }
+    return res;
+  }
+
+  function bindReadingInputField(inputId, errorId) {
+    const inputEl = document.getElementById(inputId);
+    if (!inputEl || inputEl.dataset.readingBound) return;
+    inputEl.dataset.readingBound = '1';
+    inputEl.addEventListener('compositionstart', () => {
+      inputEl.dataset.composing = '1';
+    });
+    inputEl.addEventListener('compositionend', () => {
+      inputEl.dataset.composing = '0';
+      processReadingInputElement(inputId, errorId, { convertKatakana: true, showInvalidError: true });
+    });
+    inputEl.addEventListener('input', (e) => {
+      if (e.isComposing || inputEl.dataset.composing === '1') return;
+      const errEl = document.getElementById(errorId);
+      const hasErr = Boolean(errEl && errEl.style.display !== 'none');
+      const isPaste = e.inputType === 'insertFromPaste' || e.inputType === 'insertFromDrop';
+      processReadingInputElement(inputId, errorId, { convertKatakana: true, showInvalidError: isPaste || hasErr });
+    });
+    inputEl.addEventListener('blur', () => {
+      inputEl.dataset.composing = '0';
+      processReadingInputElement(inputId, errorId, { convertKatakana: true, showInvalidError: true });
+    });
+  }
+
+  function initReadingInputListeners() {
+    bindReadingInputField('newMemberReading', 'newMemberReadingError');
+    bindReadingInputField('editMemberReadingInput', 'editMemberReadingError');
+  }
+
+  window.testNewMemberReading = function() {
+    if (isSpeakingNewMember()) {
+      stopSpeech();
+      return;
+    }
+    if (!isSpeechSynthesisSupported()) {
+      alert(SPEECH_UNSUPPORTED_MSG);
+      return;
+    }
+    const nameInput = document.getElementById('newMember');
+    const readingInput = document.getElementById('newMemberReading');
+    if (readingInput) readingInput.dataset.composing = '0';
+    const liveRes = processReadingInputElement('newMemberReading', 'newMemberReadingError', { convertKatakana: true, showInvalidError: true });
+    if (!liveRes.valid) {
+      if (readingInput) readingInput.focus();
+      return;
+    }
+    const readingVal = trimJapaneseSpaces(readingInput ? readingInput.value : '');
+    const displayName = nameInput ? nameInput.value.trim() : '';
+    const targetText = buildPlayerSpeechText(readingVal || displayName);
+    if (!targetText) {
+      alert('テスト再生する名前または読みを入力してください。');
+      return;
+    }
+    speakJapaneseSequence([targetText], { type: 'new-member' });
+  };
+
+  window.testEditMemberReading = function() {
+    if (isSpeakingEditMember()) {
+      stopSpeech();
+      return;
+    }
+    if (!isSpeechSynthesisSupported()) {
+      alert(SPEECH_UNSUPPORTED_MSG);
+      return;
+    }
+    const nameInput = document.getElementById('editMemberNameInput');
+    const readingInput = document.getElementById('editMemberReadingInput');
+    if (readingInput) readingInput.dataset.composing = '0';
+    const liveRes = processReadingInputElement('editMemberReadingInput', 'editMemberReadingError', { convertKatakana: true, showInvalidError: true });
+    if (!liveRes.valid) {
+      if (readingInput) readingInput.focus();
+      return;
+    }
+    const readingVal = trimJapaneseSpaces(readingInput ? readingInput.value : '');
+    const displayName = nameInput ? nameInput.value.trim() : '';
+    const targetText = buildPlayerSpeechText(readingVal || displayName);
+    if (!targetText) {
+      alert('テスト再生する名前または読みを入力してください。');
+      return;
+    }
+    speakJapaneseSequence([targetText], { type: 'edit-member' });
+  };
+
+  window.testMemberReading = function(idx) {
+    const memberName = allMembers[idx];
+    if (memberName === undefined) return;
+    if (isSpeakingMember(memberName)) {
+      stopSpeech();
+      return;
+    }
+    if (!isSpeechSynthesisSupported()) {
+      alert(SPEECH_UNSUPPORTED_MSG);
+      return;
+    }
+    const targetText = buildPlayerSpeechText(getSpokenPlayerName(memberName));
+    if (!targetText) return;
+    speakJapaneseSequence([targetText], { type: 'member', memberName });
+  };
+
+  initSpeechVoices();
+  initReadingInputListeners();
+  window.addEventListener('DOMContentLoaded', () => {
+    initSpeechVoices();
+    initReadingInputListeners();
+  });
+  window.addEventListener('pagehide', () => {
+    stopSpeech();
+  });
+  window.addEventListener('beforeunload', () => {
+    stopSpeech();
+  });
+
   function saveData() { 
     if(window.fbSave) window.fbSave({
-      allMembers, schedule, showingRounds,
+      allMembers, memberReadings, schedule, showingRounds,
       currentSlots: schedule.length > 0 ? currentSlots : [],
       historyData, matchDateStr,
       allCourts, eventSchedules, activeMatchCourtMeta
@@ -4321,6 +5193,15 @@
   function loadData(data) {
     if(!data) return;
     allMembers = data.allMembers || []; 
+    const rawReadings = (data.memberReadings && typeof data.memberReadings === 'object' && !Array.isArray(data.memberReadings))
+      ? data.memberReadings
+      : {};
+    const cleanedReadings = {};
+    Object.keys(rawReadings).forEach(k => {
+      const val = typeof rawReadings[k] === 'string' ? trimJapaneseSpaces(rawReadings[k]) : '';
+      if (k && val) cleanedReadings[k] = val;
+    });
+    memberReadings = cleanedReadings;
     schedule = data.schedule || [];
     showingRounds = data.showingRounds || 5; 
     historyData = data.historyData || {};
@@ -4413,7 +5294,7 @@
 
   window.startRoomSync = (rId) => {
     roomRef = doc(db, firestoreRoomsCollection, rId);
-    window.fbSave = (data) => setDoc(roomRef, data, { merge: true });
+    window.fbSave = (data) => setDoc(roomRef, data, { mergeFields: Object.keys(data) });
     
     if(unsubscribe) unsubscribe();
     unsubscribe = onSnapshot(roomRef, (snap) => { 
