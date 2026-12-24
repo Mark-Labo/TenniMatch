@@ -2,7 +2,7 @@
 <html lang="ja">
 <head>
   <meta charset="utf-8" />
-  <title>🎾TenniMatch v5.0.0 </title>
+  <title>🎾TenniMatch v5.0.01 </title>
   <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no" />
 
   <script>
@@ -583,23 +583,48 @@
       background: #f8f9fa;
       border: 1px solid var(--border);
       border-radius: 12px;
-      padding: 10px 12px;
-      margin-bottom: 14px;
+      padding: 8px 12px;
+      margin-bottom: 12px;
       box-sizing: border-box;
     }
-    .setup-court-header {
+    .setup-court-summary-row {
       display: flex;
       flex-wrap: wrap;
-      justify-content: space-between;
       align-items: center;
-      gap: 6px;
-      margin-bottom: 8px;
+      gap: 6px 8px;
     }
-    .setup-court-header label {
+    .setup-court-label {
       font-size: 12px;
       font-weight: 700;
       color: var(--text-muted);
-      margin: 0;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .setup-court-summary-val {
+      flex: 1 1 100px;
+      min-width: 0;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 5px;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--text-main);
+      overflow-wrap: anywhere;
+      word-break: normal;
+      line-height: 1.35;
+    }
+    .setup-court-edit-toggle {
+      margin-left: auto;
+      flex-shrink: 0;
+      padding: 5px 11px;
+      font-size: 12px;
+      white-space: nowrap;
+    }
+    .setup-court-edit-panel {
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1px dashed var(--border);
     }
     .setup-court-chips {
       display: flex;
@@ -824,7 +849,7 @@
 
         navigator.serviceWorker.register('sw.js')
           .then(reg => {
-            console.log('v5.0.0 PWA Registered!');
+            console.log('v5.0.01 PWA Registered!');
             reg.addEventListener('updatefound', () => {
               const installingWorker = reg.installing;
               installingWorker.addEventListener('statechange', () => {
@@ -843,7 +868,7 @@
     window.addEventListener('DOMContentLoaded', () => {
       const headerTitle = document.getElementById('headerTitle');
       if (headerTitle && isTestEnv) {
-        headerTitle.innerHTML = '🎾TenniMatch v5.0.0 <span class="env-badge">試験環境</span>';
+        headerTitle.innerHTML = '🎾TenniMatch v5.0.01 <span class="env-badge">試験環境</span>';
       }
     });
   </script>
@@ -851,7 +876,7 @@
 <body>
 
 <header>
-  <div id="headerTitle">🎾TenniMatch v5.0.0</div>
+  <div id="headerTitle">🎾TenniMatch v5.0.01</div>
   <div id="roomInfo" style="display:none;">
     <span>部屋: <strong id="roomIdDisplay">---</strong></span>
     <button class="small outline" onclick="openShareModal()">🔗URLの共有</button>
@@ -906,7 +931,7 @@
     </div>
     <div class="member-add-reading-row">
       <input id="newMemberReading" type="text" placeholder="読み（任意・ひらがな）" autocomplete="off">
-      <button type="button" id="btnTestNewMember" class="small speak-test-btn" onclick="testNewMemberReading()">🔊音声テスト</button>
+      <button type="button" id="btnTestNewMember" class="small speak-test-btn" onclick="testNewMemberReading()">🔊テスト</button>
     </div>
     <div id="newMemberReadingError" class="reading-error-msg" style="display:none;"></div>
     <div id="memberList" style="margin-top:15px; display:flex; flex-direction:column; gap:8px;"></div>
@@ -972,15 +997,19 @@
     </div>
     <div id="todayScheduleBanner" class="today-setup-banner" style="display:none;"></div>
     <div id="setupCourtBox" class="setup-court-box">
-      <div class="setup-court-header">
-        <label>🏟️ 開催コート・サーフェイス（任意）</label>
+      <div class="setup-court-summary-row">
+        <span class="setup-court-label">🏟️ 開催コート</span>
+        <div id="setupCourtSummaryVal" class="setup-court-summary-val"></div>
+        <button type="button" id="btnToggleSetupCourtEdit" class="small outline setup-court-edit-toggle" onclick="toggleSetupCourtEdit()">編集</button>
       </div>
-      <div class="court-surface-row">
-        <input type="text" id="setupCourtName" placeholder="コート名（手入力可）" oninput="onSetupCourtNameInput(this.value)">
-        <select id="setupCourtSurface" onchange="onSetupCourtSurfaceChange(this.value)" aria-label="サーフェイス選択"></select>
+      <div id="setupCourtEditPanel" class="setup-court-edit-panel" style="display:none;">
+        <div class="court-surface-row">
+          <input type="text" id="setupCourtName" placeholder="コート名（手入力可）" oninput="onSetupCourtNameInput(this.value)">
+          <select id="setupCourtSurface" onchange="onSetupCourtSurfaceChange(this.value)" aria-label="サーフェイス選択"></select>
+        </div>
+        <div id="setupCourtChips" class="setup-court-chips" style="display:none;"></div>
+        <div id="setupCourtSourceHint" style="font-size:11px; color:var(--text-muted); margin-top:6px; display:none;"></div>
       </div>
-      <div id="setupCourtChips" class="setup-court-chips" style="display:none;"></div>
-      <div id="setupCourtSourceHint" style="font-size:11px; color:var(--text-muted); margin-top:6px; display:none;"></div>
     </div>
     <div style="display: flex; gap: 10px; margin-bottom: 15px;">
       <div style="flex:1;"><label>コート面数</label><select id="courtCount" onchange="updateCourtLimit(true)"><option value="1">1面</option><option value="2">2面</option></select></div>
@@ -1211,7 +1240,7 @@
       <div class="reading-help-note">※空欄のまま保存できます（全角ひらがな・「ー」・スペースのみ。カタカナは自動変換）</div>
     </div>
     <div class="member-edit-test-row">
-      <button type="button" id="btnTestEditMember" class="small speak-test-btn" onclick="testEditMemberReading()">🔊音声テスト</button>
+      <button type="button" id="btnTestEditMember" class="small speak-test-btn" onclick="testEditMemberReading()">🔊テスト</button>
     </div>
     <div id="editMemberReadingError" class="reading-error-msg" style="display:none;"></div>
     <div style="display:flex; gap:8px; margin-top:14px;">
@@ -1253,6 +1282,7 @@
   let activeMatchCourtMeta = null;
   let activeTodayEventId = "";
   let setupCourtDraft = { courtId: "", courtName: "", courtSurface: "", courtNumber: "", sourceLabel: "" };
+  let isSetupCourtEditing = false; // v5.0.01: 組合せ生成画面の開催コート編集欄の表示切替
   let newCourtSurface = "オムニ";
   let editingCourtIdx = -1;
   let editingCourtSurface = "オムニ";
@@ -1494,6 +1524,9 @@
       renderMemberList();
     }
     if(id === 'setup') { 
+      if (isScreenChanged) {
+        isSetupCourtEditing = false;
+      }
       const pc = document.getElementById('playerCount');
       if(!pc.options.length) updateCourtLimit(false);
       const hasSchedule = schedule.length > 0;
@@ -1721,7 +1754,7 @@
       <div class="member-list-item">
         <span class="member-list-name">${escapeHtml(m)}</span>
         <div class="member-list-btns">
-          <button type="button" class="small speak-test-btn ${isSpeaking ? 'speaking' : ''}" data-speak-member-idx="${i}" onclick="testMemberReading(${i})">${isSpeaking ? '⏹ 停止' : '🔊音声テスト'}</button>
+          <button type="button" class="small speak-test-btn ${isSpeaking ? 'speaking' : ''}" data-speak-member-idx="${i}" onclick="testMemberReading(${i})">${isSpeaking ? '⏹ 停止' : '🔊テスト'}</button>
           <button type="button" class="small outline" onclick="editMemberName(${i})">修正</button>
           <button type="button" class="small danger" onclick="deleteMember(${i})">削除</button>
         </div>
@@ -4540,6 +4573,38 @@
     }).join('');
   }
 
+  function renderSetupCourtSummary() {
+    const summaryEl = document.getElementById('setupCourtSummaryVal');
+    const panelEl = document.getElementById('setupCourtEditPanel');
+    const toggleBtn = document.getElementById('btnToggleSetupCourtEdit');
+    if (summaryEl) {
+      const cleanName = (setupCourtDraft.courtName || '').trim();
+      const circled = formatCourtNumbersCircled(setupCourtDraft.courtNumber);
+      const cleanSurface = (setupCourtDraft.courtSurface || '').trim();
+      let courtText = '';
+      if (cleanName && circled) courtText = `${cleanName}${circled}`;
+      else if (cleanName) courtText = cleanName;
+      else if (circled) courtText = `コート${circled}`;
+
+      const parts = [];
+      if (courtText) parts.push(`<span>${escapeHtml(courtText)}</span>`);
+      if (cleanSurface) parts.push(getSurfaceBadgeHtml(cleanSurface));
+      summaryEl.innerHTML = parts.join('');
+    }
+    if (panelEl) {
+      panelEl.style.display = isSetupCourtEditing ? 'block' : 'none';
+    }
+    if (toggleBtn) {
+      toggleBtn.textContent = isSetupCourtEditing ? '完了' : '編集';
+      toggleBtn.classList.toggle('outline', !isSetupCourtEditing);
+    }
+  }
+
+  window.toggleSetupCourtEdit = function() {
+    isSetupCourtEditing = !isSetupCourtEditing;
+    renderSetupCourtInputs();
+  };
+
   function renderSetupCourtInputs() {
     const nameEl = document.getElementById('setupCourtName');
     const surfEl = document.getElementById('setupCourtSurface');
@@ -4565,6 +4630,7 @@
         hintEl.textContent = '';
       }
     }
+    renderSetupCourtSummary();
   }
 
   window.onSetupCourtNameInput = function(val) {
@@ -4584,10 +4650,12 @@
     renderSetupCourtChipsOnly();
     const hintEl = document.getElementById('setupCourtSourceHint');
     if (hintEl) { hintEl.style.display = 'none'; hintEl.textContent = ''; }
+    renderSetupCourtSummary();
   };
 
   window.onSetupCourtSurfaceChange = function(val) {
     setupCourtDraft.courtSurface = val || '';
+    renderSetupCourtSummary();
   };
 
   window.selectSetupRegisteredCourt = function(courtId) {
@@ -4863,14 +4931,14 @@
     if (newTestBtn) {
       const speakingNew = isSpeakingNewMember();
       newTestBtn.classList.toggle('speaking', speakingNew);
-      newTestBtn.textContent = speakingNew ? '⏹ 停止' : '🔊音声テスト';
+      newTestBtn.textContent = speakingNew ? '⏹ 停止' : '🔊テスト';
     }
 
     const editTestBtn = document.getElementById('btnTestEditMember');
     if (editTestBtn) {
       const speakingEdit = isSpeakingEditMember();
       editTestBtn.classList.toggle('speaking', speakingEdit);
-      editTestBtn.textContent = speakingEdit ? '⏹ 停止' : '🔊音声テスト';
+      editTestBtn.textContent = speakingEdit ? '⏹ 停止' : '🔊テスト';
     }
 
     document.querySelectorAll('button.speak-test-btn[data-speak-member-idx]').forEach(btn => {
@@ -4878,7 +4946,7 @@
       const name = !isNaN(idx) ? allMembers[idx] : undefined;
       const speaking = name !== undefined && isSpeakingMember(name);
       btn.classList.toggle('speaking', speaking);
-      btn.textContent = speaking ? '⏹ 停止' : '🔊音声テスト';
+      btn.textContent = speaking ? '⏹ 停止' : '🔊テスト';
     });
   }
 
