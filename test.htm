@@ -2,7 +2,7 @@
 <html lang="ja">
 <head>
   <meta charset="utf-8" />
-  <title>🎾TenniMatch v5.0.01 </title>
+  <title>🎾TenniMatch v5.0.02 </title>
   <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no" />
 
   <script>
@@ -196,29 +196,81 @@
     .chip-btn.surface-sel-clay.selected { background: #d97706; border-color: #d97706; color: #fff; }
     .chip-btn.surface-sel-other.selected { background: #5f6368; border-color: #5f6368; color: #fff; }
 
-    /* 月切替ナビ（前月◁ 27年1月 ▷翌月） */
-    .month-nav-bar {
-      display: flex; align-items: center; justify-content: space-between; gap: 6px;
-      background: #f1f4f9; border: 1px solid var(--border); border-radius: 12px;
-      padding: 6px 8px; margin-bottom: 10px; box-sizing: border-box;
+    /* スケジュール一覧 月区切り・過去月選択パネル・ディープリンク案内（v5.0.02） */
+    .schedule-month-sep td {
+      background: #edf3fc; color: var(--primary-dark); font-size: 12.5px; font-weight: 700;
+      padding: 6px 10px; border-top: 1.5px solid #d2e3fc; border-bottom: 1px solid #d2e3fc;
+      text-align: left; line-height: 1.3;
     }
-    .month-nav-btn {
-      background: #fff; color: var(--primary); border: 1.5px solid #aecbfa;
-      border-radius: 10px; padding: 7px 10px; font-size: 12.5px; font-weight: 700;
-      cursor: pointer; white-space: nowrap; flex-shrink: 0; line-height: 1.2;
+    .schedule-month-sep:first-child td { border-top: none; }
+    .sch-month-sep-inner {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 4px 8px;
     }
-    .month-nav-btn:active { background: #e8f0fe; }
-    .month-nav-center {
-      flex: 1 1 0; min-width: 0; text-align: center;
-      display: flex; flex-direction: column; align-items: center; justify-content: center;
+    .sch-month-sep-left {
+      display: inline-flex; flex-wrap: wrap; align-items: center; gap: 6px;
     }
-    .month-nav-label {
-      font-size: 16px; font-weight: 700; color: var(--text-main); line-height: 1.25;
-      cursor: pointer; white-space: nowrap;
+    .sch-month-badge {
+      display: inline-block; font-size: 10.5px; font-weight: 700; padding: 1px 6px;
+      border-radius: 999px; line-height: 1.35; white-space: nowrap;
     }
-    .month-nav-sub {
-      font-size: 10.5px; color: var(--primary); text-decoration: underline;
-      cursor: pointer; margin-top: 2px; line-height: 1.2;
+    .sch-month-badge.is-current { background: #1a73e8; color: #fff; }
+    .sch-month-badge.is-next { background: #34a853; color: #fff; }
+    .sch-month-count {
+      font-size: 11px; font-weight: 600; color: var(--text-muted); white-space: nowrap;
+    }
+    .past-events-panel {
+      background: #f5f6f8; border: 1px solid var(--border); border-radius: 12px;
+      padding: 10px; margin-bottom: 12px; box-sizing: border-box;
+    }
+    .past-month-bar {
+      display: flex; align-items: center; gap: 6px; margin-bottom: 8px;
+    }
+    .past-month-step-btn {
+      flex: 0 0 auto; background: #fff; color: var(--primary); border: 1.5px solid #aecbfa;
+      border-radius: 10px; padding: 7px 11px; font-size: 13px; font-weight: 700;
+      line-height: 1.2; min-width: 38px;
+    }
+    .past-month-step-btn:disabled {
+      background: #f1f3f4; color: #b0b5ba; border-color: #e0e3e7;
+      cursor: not-allowed; transform: none;
+    }
+    .past-month-select {
+      flex: 1 1 0; min-width: 0; width: auto !important; margin-bottom: 0 !important;
+      padding: 7px 10px !important; font-size: 13.5px !important; font-weight: 700;
+      color: var(--text-main); background: #fff !important;
+      border: 1.5px solid #aecbfa !important; border-radius: 10px !important;
+    }
+    .past-month-single-label {
+      font-size: 12.5px; font-weight: 700; color: var(--text-muted);
+      margin-bottom: 8px; padding: 2px 4px;
+    }
+    .schedule-section-label {
+      font-size: 12.5px; font-weight: 700; color: var(--primary);
+      margin: 4px 2px 6px 2px; display: flex; align-items: center; gap: 6px;
+    }
+    .att-month-sep {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 4px 8px; background: #edf3fc; color: var(--primary-dark);
+      border: 1px solid #d2e3fc; border-radius: 9px; padding: 6px 10px;
+      margin: 12px 0 8px 0; font-size: 12.5px; font-weight: 700; line-height: 1.3;
+    }
+    .att-month-sep:first-child { margin-top: 0; }
+    .att-summary-bar {
+      font-size: 12px; font-weight: 700; padding: 7px 10px; border-radius: 10px;
+      margin-bottom: 10px; line-height: 1.45;
+    }
+    .att-summary-bar.has-unanswered {
+      background: #fef7e0; color: #9a5700; border: 1px solid #fde68a;
+    }
+    .att-summary-bar.all-answered {
+      background: #e6f4ea; color: #137333; border: 1px solid #a8dab5;
+    }
+    .lobby-deeplink-notice {
+      background: #e6f4ea; border: 1.5px solid #a8dab5; color: #137333;
+      border-radius: 10px; padding: 9px 11px; margin-bottom: 12px;
+      font-size: 12.5px; font-weight: 700; line-height: 1.5;
+      overflow-wrap: anywhere; word-break: normal;
     }
 
     /* 週末チップの土日色分け */
@@ -835,12 +887,14 @@
               ...icon,
               src: new URL(icon.src, window.location.href).href
             }));
+            const baseUrl = window.location.origin + window.location.pathname;
+            const canonicalRoomUrl = baseUrl + "?room=" + encodeURIComponent(roomId);
             const dynamicManifest = {
               ...baseManifest,
-              "id": window.location.href,
+              "id": canonicalRoomUrl,
               "name": `TenniMatch - ${roomId}${isTestEnv ? " (試験)" : ""}`,
               "short_name": isTestEnv ? `${roomId}(試験)` : roomId,
-              "start_url": window.location.href,
+              "start_url": canonicalRoomUrl,
               "scope": new URL("./", window.location.href).href,
               "display": baseManifest.display || "standalone",
               "icons": absoluteIcons
@@ -854,7 +908,7 @@
 
         navigator.serviceWorker.register('sw.js')
           .then(reg => {
-            console.log('v5.0.01 PWA Registered!');
+            console.log('v5.0.02 PWA Registered!');
             reg.addEventListener('updatefound', () => {
               const installingWorker = reg.installing;
               installingWorker.addEventListener('statechange', () => {
@@ -873,7 +927,7 @@
     window.addEventListener('DOMContentLoaded', () => {
       const headerTitle = document.getElementById('headerTitle');
       if (headerTitle && isTestEnv) {
-        headerTitle.innerHTML = '🎾TenniMatch v5.0.01 <span class="env-badge">試験環境</span>';
+        headerTitle.innerHTML = '🎾TenniMatch v5.0.02 <span class="env-badge">試験環境</span>';
       }
     });
   </script>
@@ -881,7 +935,7 @@
 <body>
 
 <header>
-  <div id="headerTitle">🎾TenniMatch v5.0.01</div>
+  <div id="headerTitle">🎾TenniMatch v5.0.02</div>
   <div id="roomInfo" style="display:none;">
     <span>部屋: <strong id="roomIdDisplay">---</strong></span>
     <button class="small outline" onclick="openShareModal()">🔗URLの共有</button>
@@ -892,24 +946,32 @@
 <div id="screen-lobby" class="screen active">
   <div class="card" style="text-align: center;">
     <h2 style="color: var(--primary); margin-top: 0;">🎾 TenniMatch ロビー</h2>
-    <p style="font-size: 12px; color: var(--text-muted);">部屋を作成するか、既存の部屋に入室してください。</p>
-
-    <div style="margin-top: 20px; text-align: left; background: #f8f9fa; padding: 15px; border-radius: 12px; border: 1px solid var(--border);">
-      <h3 style="margin-top:0; font-size:15px;">🚪 既存の部屋に入る</h3>
-      <input type="text" id="joinRoomId" placeholder="部屋名を入力">
-      <input type="password" id="joinRoomPw" placeholder="パスワードを入力">
-      <button onclick="handleJoinRoom()" class="secondary" style="width:100%;">入室する</button>
+    <div id="lobbyAutoLoginBox" style="display:none; padding: 24px 12px; color: var(--text-muted); font-size: 14px; line-height: 1.7;">
+      <div id="lobbyAutoLoginMsg" style="font-weight: 700; color: var(--primary);">⏳ 部屋へ自動入室中...</div>
     </div>
+    <div id="lobbyFormArea">
+      <p style="font-size: 12px; color: var(--text-muted);">部屋を作成するか、既存の部屋に入室してください。</p>
 
-    <div style="margin-top: 20px; text-align: left; background: #f8f9fa; padding: 15px; border-radius: 12px; border: 1px solid var(--border);">
-      <h3 style="margin-top:0; font-size:15px;">🆕 新しく部屋を作る</h3>
-      <input type="text" id="newRoomId" placeholder="希望の部屋名 (空欄で自動生成)">
-      <input type="password" id="newRoomPw" placeholder="パスワードを設定 (必須)">
-      <p style="font-size: 11px; color: var(--danger-text); font-weight: bold; margin-top: -8px; margin-bottom: 12px;">※部屋毎に共通です。メンバーに共有できるパスワードにして下さい。</p>
-      <button onclick="handleCreateRoom()" style="width:100%;">✨ 部屋を作成</button>
+      <div style="margin-top: 20px; text-align: left; background: #f8f9fa; padding: 15px; border-radius: 12px; border: 1px solid var(--border);">
+        <h3 style="margin-top:0; font-size:15px;">🚪 既存の部屋に入る</h3>
+        <div id="lobbyDeepLinkNotice" class="lobby-deeplink-notice" style="display:none;"></div>
+        <form onsubmit="event.preventDefault(); handleJoinRoom();">
+          <input type="text" id="joinRoomId" name="username" autocomplete="username" placeholder="部屋名を入力">
+          <input type="password" id="joinRoomPw" name="password" autocomplete="current-password" placeholder="パスワードを入力">
+          <button type="submit" class="secondary" style="width:100%;">入室する</button>
+        </form>
+      </div>
+
+      <div style="margin-top: 20px; text-align: left; background: #f8f9fa; padding: 15px; border-radius: 12px; border: 1px solid var(--border);">
+        <h3 style="margin-top:0; font-size:15px;">🆕 新しく部屋を作る</h3>
+        <input type="text" id="newRoomId" placeholder="希望の部屋名 (空欄で自動生成)">
+        <input type="password" id="newRoomPw" placeholder="パスワードを設定 (必須)">
+        <p style="font-size: 11px; color: var(--danger-text); font-weight: bold; margin-top: -8px; margin-bottom: 12px;">※部屋毎に共通です。メンバーに共有できるパスワードにして下さい。</p>
+        <button onclick="handleCreateRoom()" style="width:100%;">✨ 部屋を作成</button>
+      </div>
+
+      <button class="outline" onclick="shareFromLobby()" style="width:100%; margin-top: 20px;">🔗 URLの共有</button>
     </div>
-
-    <button class="outline" onclick="shareFromLobby()" style="width:100%; margin-top: 20px;">🔗 URLの共有</button>
   </div>
 </div>
 
@@ -976,7 +1038,6 @@
       <button onclick="showScreen('schedule-manage')" class="outline small" style="width:100%; padding:9px 12px; font-size:13px;">✏️ 開催日の編集・削除</button>
     </div>
 
-    <div id="scheduleMonthNav" class="month-nav-bar"></div>
     <div id="scheduleTableArea"></div>
 
     <button onclick="showScreen('menu')" class="outline" style="width:100%; margin-top:18px;">🔙 メニューに戻る</button>
@@ -987,7 +1048,6 @@
   <div class="card" style="padding: 16px 14px;">
     <h3 style="margin:0 0 10px 0; color:var(--primary);">✏️ 開催日の編集・削除</h3>
     <p style="font-size:12px; color:var(--text-muted); margin:0 0 12px 0;">日時・コート・メモの修正や、開催日の削除を行えます。</p>
-    <div id="manageMonthNav" class="month-nav-bar"></div>
     <button onclick="openEventWizard()" style="width:100%; margin-bottom:12px; padding:11px 12px; font-size:13.5px;">➕ 開催日を新規登録</button>
     <div id="manageEventsArea"></div>
     <button onclick="showScreen('schedule')" class="outline" style="width:100%; margin-top:18px;">🔙 スケジュール一覧に戻る</button>
@@ -1137,12 +1197,14 @@
     
     <div id="shareButtons" style="display:flex; flex-direction:column; gap:12px; margin-top:20px;">
       <button id="btnShareRoom" onclick="executeShare('room')">現在の部屋を共有</button>
+      <button id="btnShareSchedule" class="success" onclick="executeShare('schedule')">スケジュール登録画面を共有</button>
       <button id="btnShareTool" class="secondary" onclick="executeShare('tool')">当ツールのURLのみを共有</button>
     </div>
 
     <div id="qrContainer" style="display:none; margin-top:20px; background:#f8f9fa; padding:15px; border-radius:12px; border:1px solid var(--border);">
       <div id="qrText" style="font-size:13px; color:var(--text-main); font-weight:bold; margin-bottom:10px;"></div>
       <img id="qrImage" src="" alt="QR Code" style="width:160px; height:160px; margin:0 auto; display:none;">
+      <div id="qrSubNote" style="display:none; font-size:11.5px; color:var(--text-muted); margin-top:10px; line-height:1.5; text-align:left;"></div>
     </div>
   </div>
 </div>
@@ -1293,9 +1355,16 @@
   let editingCourtSurface = "オムニ";
   let expandedEventIds = {};
   let showPastEvents = false; // スケジュール一覧で過去日程を表示するか（初期は折り畳み）
-  let scheduleViewYear = new Date().getFullYear();
-  let scheduleViewMonth = new Date().getMonth();
+  let selectedPastMonthKey = ""; // v5.0.02: スケジュール一覧で表示中の過去月（YYYY-MM）
+  let showPastManageEvents = false; // v5.0.02: 開催日編集画面で過去日程を表示するか（初期は折り畳み）
+  let selectedPastManageMonthKey = ""; // v5.0.02: 開催日編集画面で表示中の過去月（YYYY-MM）
   let lastSyncedSlotsJson = "";
+
+  // v5.0.02: 直接URL遷移（ディープリンク）制御用
+  const ALLOWED_DEEP_LINK_SCREENS = ["schedule"];
+  let pendingTargetScreen = "";
+  let pendingTargetRoom = "";
+  let isRoomDataLoaded = false;
 
   // ウィザード状態
   let eventWizardState = {
@@ -1318,8 +1387,6 @@
   let attendanceModalState = {
     step: "member",
     memberName: "",
-    viewYear: new Date().getFullYear(),
-    viewMonth: new Date().getMonth(),
     draft: {},
     openComments: {}
   };
@@ -1327,31 +1394,89 @@
   // 参加者フォロー期間状態
   let followUpPeriod = "1week";
 
+  function safeGetStorage(key) {
+    try { return localStorage.getItem(key); } catch (e) { return null; }
+  }
+
+  function safeSetStorage(key, val) {
+    try { localStorage.setItem(key, val); } catch (e) {}
+  }
+
+  function setLobbyAutoLoginState(isLoading, targetRoomId = "") {
+    const box = document.getElementById("lobbyAutoLoginBox");
+    const msg = document.getElementById("lobbyAutoLoginMsg");
+    const formArea = document.getElementById("lobbyFormArea");
+    if (!box || !formArea) return;
+    if (isLoading) {
+      if (msg) {
+        const roomLabel = targetRoomId ? `「${targetRoomId}」` : "部屋";
+        msg.textContent = pendingTargetScreen === "schedule"
+          ? `⏳ ${roomLabel}のスケジュール画面を開いています...`
+          : `⏳ ${roomLabel}へ自動入室しています...`;
+      }
+      box.style.display = "block";
+      formArea.style.display = "none";
+    } else {
+      box.style.display = "none";
+      formArea.style.display = "block";
+    }
+  }
+
+  function updateLobbyDeepLinkNotice() {
+    const noticeEl = document.getElementById("lobbyDeepLinkNotice");
+    if (!noticeEl) return;
+    if (pendingTargetScreen === "schedule") {
+      const targetName = pendingTargetRoom || document.getElementById("joinRoomId")?.value.trim() || "この部屋";
+      noticeEl.innerHTML = `📅「${escapeHtml(targetName)}」のスケジュール登録画面を開くには、部屋のパスワードを入力してください。<br><span style="font-size:11.5px; font-weight:500;">※一度入室するとパスワードが記憶され、2回目以降は自動でスケジュール画面が開きます。</span>`;
+      noticeEl.style.display = "block";
+    } else {
+      noticeEl.innerHTML = "";
+      noticeEl.style.display = "none";
+    }
+  }
+
   window.initApp = async function() {
     const params = new URLSearchParams(window.location.search);
-    const urlRoom = params.get("room");
+    const urlRoom = (params.get("room") || "").trim();
+    const rawScreen = (params.get("screen") || "").trim();
+    const urlScreen = ALLOWED_DEEP_LINK_SCREENS.includes(rawScreen) ? rawScreen : "";
+
+    // LINEの外部ブラウザ誘導用パラメータは読み込み後にURL表示から除去する
+    if (params.has("openExternalBrowser")) {
+      params.delete("openExternalBrowser");
+      const qs = params.toString();
+      history.replaceState({}, "", location.pathname + (qs ? "?" + qs : ""));
+    }
+
+    pendingTargetScreen = urlScreen;
+    pendingTargetRoom = urlRoom;
 
     if (urlRoom) {
       document.getElementById("joinRoomId").value = urlRoom;
       await checkLocalMemory(urlRoom);
     } else {
-      const localRoom = localStorage.getItem(storagePrefix + "lastTenniMatchRoom");
+      const localRoom = safeGetStorage(storagePrefix + "lastTenniMatchRoom");
       if (localRoom) {
         await checkLocalMemory(localRoom);
       } else {
+        setLobbyAutoLoginState(false);
+        updateLobbyDeepLinkNotice();
         showScreen('lobby');
       }
     }
   };
 
   async function checkLocalMemory(targetRoomId) {
-    const savedPw = localStorage.getItem(storagePrefix + "pw_" + targetRoomId);
+    const savedPw = safeGetStorage(storagePrefix + "pw_" + targetRoomId);
     if (savedPw) {
       document.getElementById("joinRoomId").value = targetRoomId;
       document.getElementById("joinRoomPw").value = savedPw;
+      setLobbyAutoLoginState(true, targetRoomId);
       await handleJoinRoom(true);
     } else {
       document.getElementById("joinRoomId").value = targetRoomId;
+      setLobbyAutoLoginState(false);
+      updateLobbyDeepLinkNotice();
       showScreen('lobby');
     }
   }
@@ -1367,24 +1492,45 @@
       alert("⚠️ その部屋名は既に使われています。別の名前にしてください。");
       return;
     }
+    pendingTargetScreen = "";
+    pendingTargetRoom = "";
     enterRoomSuccess(rId, pw);
   }
 
   async function handleJoinRoom(isAuto = false) {
     const rId = document.getElementById("joinRoomId").value.trim();
     const pw = document.getElementById("joinRoomPw").value;
-    if(!rId || !pw) { 
-      if(!isAuto) alert("部屋名とパスワードを入力してください"); 
+    if(!rId || !pw) {
+      setLobbyAutoLoginState(false);
+      updateLobbyDeepLinkNotice();
+      if(!isAuto) alert("部屋名とパスワードを入力してください");
       return;
     }
 
-    const status = await window.checkRoomAuth(rId, pw);
+    let status = "";
+    try {
+      status = await window.checkRoomAuth(rId, pw);
+    } catch (err) {
+      setLobbyAutoLoginState(false);
+      updateLobbyDeepLinkNotice();
+      if(!isAuto) alert("⚠️ 通信に失敗しました。電波状況をご確認のうえ再度お試しください。");
+      else showScreen('lobby');
+      return;
+    }
+
     if(status === "NOT_FOUND") {
+      setLobbyAutoLoginState(false);
+      updateLobbyDeepLinkNotice();
       if(!isAuto) alert("⚠️ 部屋が見つかりません。名前を確認してください。");
       else showScreen('lobby');
       return;
     }
     if(status === "WRONG_PW") {
+      setLobbyAutoLoginState(false);
+      if (isAuto) {
+        document.getElementById("joinRoomPw").value = "";
+      }
+      updateLobbyDeepLinkNotice();
       if(!isAuto) alert("⚠️ パスワードが間違っています。");
       else showScreen('lobby');
       return;
@@ -1395,19 +1541,35 @@
 
   function enterRoomSuccess(rId, pw) {
     roomId = rId;
-    
-    localStorage.setItem(storagePrefix + "lastTenniMatchRoom", rId);
-    localStorage.setItem(storagePrefix + "pw_" + rId, pw);
+    isRoomDataLoaded = false;
 
+    safeSetStorage(storagePrefix + "lastTenniMatchRoom", rId);
+    safeSetStorage(storagePrefix + "pw_" + rId, pw);
+
+    setLobbyAutoLoginState(false);
     document.getElementById('roomIdDisplay').textContent = roomId;
     document.getElementById('roomInfo').style.display = 'flex';
 
+    const shouldOpenTarget = Boolean(
+      pendingTargetScreen && (!pendingTargetRoom || pendingTargetRoom === rId)
+    );
+    const initialScreen = shouldOpenTarget ? pendingTargetScreen : 'menu';
+    pendingTargetScreen = "";
+    pendingTargetRoom = "";
+    updateLobbyDeepLinkNotice();
+
     const params = new URLSearchParams(window.location.search);
     params.set("room", roomId);
+    params.delete("openExternalBrowser");
+    if (initialScreen === 'schedule') {
+      params.set("screen", "schedule");
+    } else {
+      params.delete("screen");
+    }
     history.replaceState({}, "", location.pathname + "?" + params.toString());
 
     window.startRoomSync(roomId);
-    showScreen('menu');
+    showScreen(initialScreen);
   }
 
   function logoutRoom() {
@@ -1520,9 +1682,20 @@
     }
 
     const isFromMenu = document.getElementById('screen-menu').classList.contains('active');
+    const isFromLobby = document.getElementById('screen-lobby').classList.contains('active');
 
     document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
     document.getElementById('screen-' + id).classList.add('active');
+
+    // ディープリンクで開いた後に他画面へ戻った場合は screen パラメータを解除する
+    if (roomId && id !== 'schedule' && id !== 'schedule-manage' && id !== 'lobby') {
+      const curParams = new URLSearchParams(window.location.search);
+      if (curParams.has('screen')) {
+        curParams.delete('screen');
+        const qs = curParams.toString();
+        history.replaceState({}, "", location.pathname + (qs ? "?" + qs : ""));
+      }
+    }
     
     if(id === 'register') {
       refreshJapaneseVoice();
@@ -1549,15 +1722,17 @@
       renderCourtList();
     }
     if(id === 'schedule') {
-      if (isFromMenu) {
-        const nowD = new Date();
-        scheduleViewYear = nowD.getFullYear();
-        scheduleViewMonth = nowD.getMonth();
+      if (isFromMenu || isFromLobby) {
         showPastEvents = false;
+        selectedPastMonthKey = "";
       }
       renderScheduleScreen();
     }
     if(id === 'schedule-manage') {
+      if (isScreenChanged) {
+        showPastManageEvents = false;
+        selectedPastManageMonthKey = "";
+      }
       renderScheduleManageScreen();
     }
     if(id === 'match') {
@@ -2786,6 +2961,15 @@
     document.getElementById('shareModal').style.display = 'flex';
     document.getElementById('shareButtons').style.display = 'flex';
     document.getElementById('qrContainer').style.display = 'none';
+    const subNoteEl = document.getElementById('qrSubNote');
+    if (subNoteEl) {
+      subNoteEl.textContent = '';
+      subNoteEl.style.display = 'none';
+    }
+    const btnRoom = document.getElementById('btnShareRoom');
+    const btnSchedule = document.getElementById('btnShareSchedule');
+    if (btnRoom) btnRoom.style.display = roomId ? '' : 'none';
+    if (btnSchedule) btnSchedule.style.display = roomId ? '' : 'none';
     document.getElementById('shareModalTitle').innerText = '🔗 URLの共有';
   };
 
@@ -2793,34 +2977,91 @@
     document.getElementById('shareModal').style.display = 'none';
   };
 
+  function copyTextFallback(text) {
+    try {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      ta.style.left = '-9999px';
+      document.body.appendChild(ta);
+      ta.select();
+      ta.setSelectionRange(0, 99999);
+      const ok = document.execCommand('copy');
+      document.body.removeChild(ta);
+      return Boolean(ok);
+    } catch (e) {
+      return false;
+    }
+  }
+
   window.executeShare = function(type) {
     const BASE_URL = window.location.origin + window.location.pathname;
+    const encodedRoom = roomId ? encodeURIComponent(roomId) : "";
+    const roomUrl = encodedRoom ? (BASE_URL + "?room=" + encodedRoom) : BASE_URL;
+    const scheduleUrl = encodedRoom
+      ? (BASE_URL + "?room=" + encodedRoom + "&screen=schedule&openExternalBrowser=1")
+      : BASE_URL;
+
     let urlToCopy = "";
     let urlForQR = "";
+    let qrTitle = "";
+    let alertLabel = "";
+    let subNote = "";
 
-    const roomUrl = roomId ? (BASE_URL + "?room=" + roomId) : BASE_URL;
-
-    if(type === 'room') {
+    if (type === 'room') {
       urlToCopy = roomUrl;
       urlForQR = roomUrl;
-      document.getElementById('qrText').innerText = "【この部屋のQRコード】";
+      qrTitle = "【この部屋のQRコード】";
+      alertLabel = "部屋の";
+    } else if (type === 'schedule') {
+      urlToCopy = scheduleUrl;
+      urlForQR = scheduleUrl;
+      qrTitle = "【スケジュール登録画面のQRコード】";
+      alertLabel = "スケジュール登録画面の";
+      subNote = "💡 LINEで共有すると標準ブラウザで開き、パスワード記憶後は2回目から自動でスケジュール画面が開きます。";
     } else if (type === 'tool') {
       urlToCopy = BASE_URL;
-      urlForQR = BASE_URL; 
-      document.getElementById('qrText').innerText = "【当ツールのQRコード】";
+      urlForQR = BASE_URL;
+      qrTitle = "【当ツールのQRコード】";
+      alertLabel = "ツールの";
     }
 
-    navigator.clipboard.writeText(urlToCopy).then(() => {
-      alert((type === 'room' ? "部屋の" : "ツールの") + "URLをコピーしました！");
+    const showQrResult = (copiedOk) => {
+      document.getElementById('qrText').innerText = qrTitle;
+      const subNoteEl = document.getElementById('qrSubNote');
+      if (subNoteEl) {
+        subNoteEl.textContent = subNote;
+        subNoteEl.style.display = subNote ? 'block' : 'none';
+      }
       document.getElementById('qrImage').src = "https://api.qrserver.com/v1/create-qr-code/?size=160x160&data=" + encodeURIComponent(urlForQR);
       document.getElementById('shareButtons').style.display = 'none';
       document.getElementById('qrContainer').style.display = 'block';
       document.getElementById('qrImage').style.display = 'block';
       document.getElementById('qrText').style.display = 'block';
-      document.getElementById('shareModalTitle').innerText = '✅ コピー完了';
-    }).catch(err => {
-      alert("コピーに失敗しました。");
-    });
+      document.getElementById('shareModalTitle').innerText = copiedOk ? '✅ コピー完了' : '🔗 QRコード';
+    };
+
+    const onCopied = () => {
+      alert(alertLabel + "URLをコピーしました！");
+      showQrResult(true);
+    };
+
+    const onFallback = () => {
+      if (copyTextFallback(urlToCopy)) {
+        onCopied();
+      } else {
+        alert("コピーに失敗しました。QRコードをご利用ください。");
+        showQrResult(false);
+      }
+    };
+
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(urlToCopy).then(onCopied).catch(onFallback);
+    } else {
+      onFallback();
+    }
   };
 
   window.shareFromLobby = function() {
@@ -3106,47 +3347,88 @@
     saveData();
   };
 
-  // --- スケジュール一覧画面（前月◁ 27年1月 ▷翌月 ＋ シンプル一覧表） ---
-  function formatShortYearMonth(year, month) {
-    return `${String(year).slice(-2)}年${month + 1}月`;
-  }
-
+  // --- スケジュール一覧画面（開催予定日 縦一列表示 ＋ 月別選択式の過去分折り畳み） ---
   function getYearMonthKey(year, month) {
     return `${year}-${String(month + 1).padStart(2, '0')}`;
   }
 
-  function renderMonthNavBarHtml(year, month, changeFnName, resetFnName) {
-    const now = new Date();
-    const isCurrentMonth = (year === now.getFullYear() && month === now.getMonth());
-    return `
-      <button type="button" class="month-nav-btn" onclick="${changeFnName}(-1)">前月◁</button>
-      <div class="month-nav-center">
-        <span class="month-nav-label" onclick="${resetFnName}()">${escapeHtml(formatShortYearMonth(year, month))}</span>
-        ${!isCurrentMonth ? `<span class="month-nav-sub" onclick="${resetFnName}()">今月に戻る</span>` : ''}
-      </div>
-      <button type="button" class="month-nav-btn" onclick="${changeFnName}(1)">▷翌月</button>
-    `;
+  function formatYearMonthLabel(ymKey, shortYear = false) {
+    const parts = String(ymKey || '').split('-').map(Number);
+    if (parts.length !== 2 || isNaN(parts[0]) || isNaN(parts[1])) return '日付未設定';
+    const yStr = shortYear ? String(parts[0]).slice(-2) : String(parts[0]);
+    return `${yStr}年${parts[1]}月`;
   }
 
-  window.changeScheduleMonth = function(delta) {
-    const d = new Date(scheduleViewYear, scheduleViewMonth + delta, 1);
-    scheduleViewYear = d.getFullYear();
-    scheduleViewMonth = d.getMonth();
-    renderScheduleScreen();
-    if (document.getElementById('screen-schedule-manage').classList.contains('active')) {
-      renderScheduleManageScreen();
-    }
-  };
-
-  window.resetScheduleToCurrentMonth = function() {
+  function getMonthRelationBadgeHtml(ymKey) {
     const now = new Date();
-    scheduleViewYear = now.getFullYear();
-    scheduleViewMonth = now.getMonth();
-    renderScheduleScreen();
-    if (document.getElementById('screen-schedule-manage').classList.contains('active')) {
-      renderScheduleManageScreen();
+    const curYm = getYearMonthKey(now.getFullYear(), now.getMonth());
+    const nextD = new Date(now.getFullYear(), now.getMonth() + 1, 1);
+    const nextYm = getYearMonthKey(nextD.getFullYear(), nextD.getMonth());
+    if (ymKey === curYm) return '<span class="sch-month-badge is-current">今月</span>';
+    if (ymKey === nextYm) return '<span class="sch-month-badge is-next">翌月</span>';
+    return '';
+  }
+
+  function groupEventsByMonthAsc(sortedEvents) {
+    const groups = [];
+    const byKey = {};
+    sortedEvents.forEach(ev => {
+      const rawYm = String(ev.date || '').slice(0, 7);
+      const ymKey = /^\d{4}-\d{2}$/.test(rawYm) ? rawYm : 'unknown';
+      if (!byKey[ymKey]) {
+        byKey[ymKey] = { ymKey, events: [] };
+        groups.push(byKey[ymKey]);
+      }
+      byKey[ymKey].events.push(ev);
+    });
+    return groups;
+  }
+
+  function getPastEventsByMonth(sortedAll, todayKey) {
+    const pastEvents = sortedAll.filter(ev => String(ev.date || '') < todayKey);
+    const byMonth = {};
+    pastEvents.forEach(ev => {
+      const rawYm = String(ev.date || '').slice(0, 7);
+      const ymKey = /^\d{4}-\d{2}$/.test(rawYm) ? rawYm : 'unknown';
+      if (!byMonth[ymKey]) byMonth[ymKey] = [];
+      byMonth[ymKey].push(ev);
+    });
+    const monthKeysDesc = Object.keys(byMonth).sort((a, b) => b.localeCompare(a));
+    return { pastEvents, byMonth, monthKeysDesc };
+  }
+
+  function buildPastToggleLabel(isOpen, monthKeysDesc, byMonth) {
+    if (isOpen) return '▲ 過去分を非表示';
+    const latestYm = monthKeysDesc[0];
+    const latestCount = latestYm ? byMonth[latestYm].length : 0;
+    const latestLabel = formatYearMonthLabel(latestYm, true);
+    if (monthKeysDesc.length <= 1) {
+      return `▼ 過去分を表示（${latestLabel}: ${latestCount}件）`;
     }
-  };
+    return `▼ 過去分を表示（${latestLabel}: ${latestCount}件 / 全${monthKeysDesc.length}ヶ月）`;
+  }
+
+  function buildPastMonthControlHtml(monthKeysDesc, byMonth, activeYm, stepFnName, selectFnName) {
+    if (monthKeysDesc.length <= 1) {
+      const cnt = byMonth[activeYm] ? byMonth[activeYm].length : 0;
+      return `<div class="past-month-single-label">📁 ${escapeHtml(formatYearMonthLabel(activeYm, false))}の過去分（${cnt}件）</div>`;
+    }
+    const curIdx = monthKeysDesc.indexOf(activeYm);
+    const disableOlder = curIdx >= monthKeysDesc.length - 1;
+    const disableNewer = curIdx <= 0;
+    const optionsHtml = monthKeysDesc.map(ym => {
+      const cnt = byMonth[ym].length;
+      const sel = ym === activeYm ? 'selected' : '';
+      return `<option value="${escapeHtml(ym)}" ${sel}>${escapeHtml(formatYearMonthLabel(ym, false))}（${cnt}件）</option>`;
+    }).join('');
+    return `
+      <div class="past-month-bar">
+        <button type="button" class="past-month-step-btn" onclick="${stepFnName}(1)" ${disableOlder ? 'disabled' : ''} aria-label="前の過去月">◀</button>
+        <select class="past-month-select" onchange="${selectFnName}(this.value)" aria-label="表示する過去月を選択">${optionsHtml}</select>
+        <button type="button" class="past-month-step-btn" onclick="${stepFnName}(-1)" ${disableNewer ? 'disabled' : ''} aria-label="次の過去月">▶</button>
+      </div>
+    `;
+  }
 
   function renderEventDetailPanelHtml(ev, bd) {
     const renderTagList = (items, cls) => {
@@ -3188,48 +3470,8 @@
     `;
   }
 
-  window.renderScheduleScreen = function() {
-    const navEl = document.getElementById('scheduleMonthNav');
-    const areaEl = document.getElementById('scheduleTableArea');
-    if (!areaEl) return;
-
-    if (navEl) {
-      navEl.innerHTML = renderMonthNavBarHtml(
-        scheduleViewYear, scheduleViewMonth,
-        'changeScheduleMonth', 'resetScheduleToCurrentMonth'
-      );
-    }
-
-    const ymKey = getYearMonthKey(scheduleViewYear, scheduleViewMonth);
-    const todayKey = getTodayDateKey();
-    const monthEvents = sortEventsAsc(eventSchedules).filter(ev => String(ev.date || '').slice(0, 7) === ymKey);
-
-    if (!monthEvents.length) {
-      areaEl.innerHTML = `
-        <div style="text-align:center; padding:22px 14px; background:#f8f9fa; border:1px dashed var(--border); border-radius:12px; color:var(--text-muted); font-size:13px; line-height:1.6;">
-          ${escapeHtml(formatShortYearMonth(scheduleViewYear, scheduleViewMonth))} の開催予定はありません。<br>
-          「前月◁」「▷翌月」で月を切り替えるか、「➕ 開催日を登録」から追加してください。
-        </div>`;
-      return;
-    }
-
-    // 過去日程は初期状態で折り畳み、ボタンで表示/非表示を切り替える
-    const pastCount = monthEvents.filter(ev => ev.date < todayKey).length;
-    const visibleEvents = showPastEvents ? monthEvents : monthEvents.filter(ev => ev.date >= todayKey);
-    const pastToggleHtml = pastCount > 0
-      ? `<button type="button" class="past-toggle-btn ${showPastEvents ? 'open' : ''}" onclick="togglePastEvents()">${showPastEvents ? '▲ 過去分を非表示' : `▼ 過去分を表示（${pastCount}件）`}</button>`
-      : '';
-
-    if (!visibleEvents.length) {
-      areaEl.innerHTML = `
-        ${pastToggleHtml}
-        <div class="schedule-all-past-note">
-          ${escapeHtml(formatShortYearMonth(scheduleViewYear, scheduleViewMonth))} の開催予定はすべて終了しています。
-        </div>`;
-      return;
-    }
-
-    const rowsHtml = visibleEvents.map(ev => {
+  function buildScheduleTableHtml(events, todayKey, withMonthSeparators) {
+    const renderEventRow = (ev) => {
       const isToday = ev.date === todayKey;
       const isPast = ev.date < todayKey;
       const isExpanded = Boolean(expandedEventIds[ev.id]);
@@ -3269,10 +3511,33 @@
         </tr>
         ${detailRowHtml}
       `;
-    }).join('');
+    };
 
-    areaEl.innerHTML = `
-      ${pastToggleHtml}
+    let rowsHtml = '';
+    if (withMonthSeparators) {
+      const groups = groupEventsByMonthAsc(events);
+      rowsHtml = groups.map(grp => {
+        const badgeHtml = getMonthRelationBadgeHtml(grp.ymKey);
+        const sepHtml = `
+          <tr class="schedule-month-sep">
+            <td colspan="5">
+              <div class="sch-month-sep-inner">
+                <span class="sch-month-sep-left">
+                  <span>📅 ${escapeHtml(formatYearMonthLabel(grp.ymKey, false))}</span>
+                  ${badgeHtml}
+                </span>
+                <span class="sch-month-count">${grp.events.length}件</span>
+              </div>
+            </td>
+          </tr>
+        `;
+        return sepHtml + grp.events.map(renderEventRow).join('');
+      }).join('');
+    } else {
+      rowsHtml = events.map(renderEventRow).join('');
+    }
+
+    return `
       <div class="schedule-table-wrap">
         <table class="schedule-table">
           <thead>
@@ -3290,6 +3555,78 @@
         </table>
       </div>
     `;
+  }
+
+  window.renderScheduleScreen = function() {
+    const areaEl = document.getElementById('scheduleTableArea');
+    if (!areaEl) return;
+
+    if (!isRoomDataLoaded) {
+      areaEl.innerHTML = `
+        <div style="text-align:center; padding:24px 14px; background:#f8f9fa; border:1px dashed var(--border); border-radius:12px; color:var(--text-muted); font-size:13px;">
+          ⏳ スケジュールを読み込み中...
+        </div>`;
+      return;
+    }
+
+    const sortedAll = sortEventsAsc(eventSchedules);
+    if (!sortedAll.length) {
+      areaEl.innerHTML = `
+        <div style="text-align:center; padding:22px 14px; background:#f8f9fa; border:1px dashed var(--border); border-radius:12px; color:var(--text-muted); font-size:13px; line-height:1.6;">
+          開催予定はまだ登録されていません。<br>
+          「➕ 開催日を登録」から追加してください。
+        </div>`;
+      return;
+    }
+
+    const todayKey = getTodayDateKey();
+    const upcomingEvents = sortedAll.filter(ev => String(ev.date || '') >= todayKey);
+    const { pastEvents, byMonth, monthKeysDesc } = getPastEventsByMonth(sortedAll, todayKey);
+
+    let pastSectionHtml = '';
+    if (pastEvents.length > 0) {
+      if (!selectedPastMonthKey || !byMonth[selectedPastMonthKey]) {
+        selectedPastMonthKey = monthKeysDesc[0];
+      }
+      const toggleLabel = buildPastToggleLabel(showPastEvents, monthKeysDesc, byMonth);
+      const toggleBtnHtml = `<button type="button" class="past-toggle-btn ${showPastEvents ? 'open' : ''}" onclick="togglePastEvents()">${escapeHtml(toggleLabel)}</button>`;
+      if (showPastEvents) {
+        const activePastEvents = byMonth[selectedPastMonthKey] || [];
+        const pastControlHtml = buildPastMonthControlHtml(
+          monthKeysDesc, byMonth, selectedPastMonthKey,
+          'stepPastScheduleMonth', 'selectPastScheduleMonth'
+        );
+        pastSectionHtml = `
+          ${toggleBtnHtml}
+          <div class="past-events-panel">
+            ${pastControlHtml}
+            ${buildScheduleTableHtml(activePastEvents, todayKey, false)}
+          </div>
+        `;
+      } else {
+        pastSectionHtml = toggleBtnHtml;
+      }
+    }
+
+    let upcomingSectionHtml = '';
+    if (upcomingEvents.length > 0) {
+      const sectionLabelHtml = (pastEvents.length > 0 && showPastEvents)
+        ? `<div class="schedule-section-label">📅 今後の開催予定（${upcomingEvents.length}件）</div>`
+        : '';
+      upcomingSectionHtml = `
+        ${sectionLabelHtml}
+        ${buildScheduleTableHtml(upcomingEvents, todayKey, true)}
+      `;
+    } else {
+      upcomingSectionHtml = `
+        <div class="schedule-all-past-note">
+          今後の開催予定はありません。<br>
+          「➕ 開催日を登録」から追加してください。
+        </div>
+      `;
+    }
+
+    areaEl.innerHTML = pastSectionHtml + upcomingSectionHtml;
   };
 
   window.toggleEventDetail = function(eventId) {
@@ -3302,32 +3639,26 @@
     renderScheduleScreen();
   };
 
-  // --- 開催日の編集・削除 専用画面 ---
-  window.renderScheduleManageScreen = function() {
-    const navEl = document.getElementById('manageMonthNav');
-    const areaEl = document.getElementById('manageEventsArea');
-    if (!areaEl) return;
+  window.selectPastScheduleMonth = function(ymKey) {
+    selectedPastMonthKey = ymKey || '';
+    renderScheduleScreen();
+  };
 
-    if (navEl) {
-      navEl.innerHTML = renderMonthNavBarHtml(
-        scheduleViewYear, scheduleViewMonth,
-        'changeScheduleMonth', 'resetScheduleToCurrentMonth'
-      );
-    }
-
-    const ymKey = getYearMonthKey(scheduleViewYear, scheduleViewMonth);
+  window.stepPastScheduleMonth = function(delta) {
     const todayKey = getTodayDateKey();
-    const monthEvents = sortEventsAsc(eventSchedules).filter(ev => String(ev.date || '').slice(0, 7) === ymKey);
+    const { monthKeysDesc } = getPastEventsByMonth(sortEventsAsc(eventSchedules), todayKey);
+    if (!monthKeysDesc.length) return;
+    let curIdx = monthKeysDesc.indexOf(selectedPastMonthKey);
+    if (curIdx === -1) curIdx = 0;
+    const nextIdx = curIdx + delta;
+    if (nextIdx < 0 || nextIdx >= monthKeysDesc.length) return;
+    selectedPastMonthKey = monthKeysDesc[nextIdx];
+    renderScheduleScreen();
+  };
 
-    if (!monthEvents.length) {
-      areaEl.innerHTML = `
-        <div style="text-align:center; padding:20px 14px; background:#f8f9fa; border:1px dashed var(--border); border-radius:12px; color:var(--text-muted); font-size:13px; line-height:1.6;">
-          ${escapeHtml(formatShortYearMonth(scheduleViewYear, scheduleViewMonth))} の開催予定はありません。
-        </div>`;
-      return;
-    }
-
-    areaEl.innerHTML = monthEvents.map(ev => {
+  // --- 開催日の編集・削除 専用画面 ---
+  function buildManageEventItemsHtml(events, todayKey) {
+    return events.map(ev => {
       const isPast = ev.date < todayKey;
       const dowCls = getDowClass(ev.date);
       const timeLabel = formatTimeLabel(ev);
@@ -3356,6 +3687,106 @@
         </div>
       `;
     }).join('');
+  }
+
+  window.renderScheduleManageScreen = function() {
+    const areaEl = document.getElementById('manageEventsArea');
+    if (!areaEl) return;
+
+    if (!isRoomDataLoaded) {
+      areaEl.innerHTML = `
+        <div style="text-align:center; padding:20px 14px; background:#f8f9fa; border:1px dashed var(--border); border-radius:12px; color:var(--text-muted); font-size:13px;">
+          ⏳ スケジュールを読み込み中...
+        </div>`;
+      return;
+    }
+
+    const sortedAll = sortEventsAsc(eventSchedules);
+    if (!sortedAll.length) {
+      areaEl.innerHTML = `
+        <div style="text-align:center; padding:20px 14px; background:#f8f9fa; border:1px dashed var(--border); border-radius:12px; color:var(--text-muted); font-size:13px; line-height:1.6;">
+          登録されている開催予定はありません。
+        </div>`;
+      return;
+    }
+
+    const todayKey = getTodayDateKey();
+    const upcomingEvents = sortedAll.filter(ev => String(ev.date || '') >= todayKey);
+    const { pastEvents, byMonth, monthKeysDesc } = getPastEventsByMonth(sortedAll, todayKey);
+
+    let pastSectionHtml = '';
+    if (pastEvents.length > 0) {
+      if (!selectedPastManageMonthKey || !byMonth[selectedPastManageMonthKey]) {
+        selectedPastManageMonthKey = monthKeysDesc[0];
+      }
+      const toggleLabel = buildPastToggleLabel(showPastManageEvents, monthKeysDesc, byMonth);
+      const toggleBtnHtml = `<button type="button" class="past-toggle-btn ${showPastManageEvents ? 'open' : ''}" onclick="togglePastManageEvents()">${escapeHtml(toggleLabel)}</button>`;
+      if (showPastManageEvents) {
+        const activePastEvents = byMonth[selectedPastManageMonthKey] || [];
+        const pastControlHtml = buildPastMonthControlHtml(
+          monthKeysDesc, byMonth, selectedPastManageMonthKey,
+          'stepPastManageMonth', 'selectPastManageMonth'
+        );
+        pastSectionHtml = `
+          ${toggleBtnHtml}
+          <div class="past-events-panel">
+            ${pastControlHtml}
+            ${buildManageEventItemsHtml(activePastEvents, todayKey)}
+          </div>
+        `;
+      } else {
+        pastSectionHtml = toggleBtnHtml;
+      }
+    }
+
+    let upcomingSectionHtml = '';
+    if (upcomingEvents.length > 0) {
+      const sectionLabelHtml = (pastEvents.length > 0 && showPastManageEvents)
+        ? `<div class="schedule-section-label">📅 今後の開催予定（${upcomingEvents.length}件）</div>`
+        : '';
+      const groups = groupEventsByMonthAsc(upcomingEvents);
+      const groupedHtml = groups.map(grp => `
+        <div class="att-month-sep">
+          <span class="sch-month-sep-left">
+            <span>📅 ${escapeHtml(formatYearMonthLabel(grp.ymKey, false))}</span>
+            ${getMonthRelationBadgeHtml(grp.ymKey)}
+          </span>
+          <span class="sch-month-count">${grp.events.length}件</span>
+        </div>
+        ${buildManageEventItemsHtml(grp.events, todayKey)}
+      `).join('');
+      upcomingSectionHtml = sectionLabelHtml + groupedHtml;
+    } else {
+      upcomingSectionHtml = `
+        <div class="schedule-all-past-note">
+          今後の開催予定はありません。
+        </div>
+      `;
+    }
+
+    areaEl.innerHTML = pastSectionHtml + upcomingSectionHtml;
+  };
+
+  window.togglePastManageEvents = function() {
+    showPastManageEvents = !showPastManageEvents;
+    renderScheduleManageScreen();
+  };
+
+  window.selectPastManageMonth = function(ymKey) {
+    selectedPastManageMonthKey = ymKey || '';
+    renderScheduleManageScreen();
+  };
+
+  window.stepPastManageMonth = function(delta) {
+    const todayKey = getTodayDateKey();
+    const { monthKeysDesc } = getPastEventsByMonth(sortEventsAsc(eventSchedules), todayKey);
+    if (!monthKeysDesc.length) return;
+    let curIdx = monthKeysDesc.indexOf(selectedPastManageMonthKey);
+    if (curIdx === -1) curIdx = 0;
+    const nextIdx = curIdx + delta;
+    if (nextIdx < 0 || nextIdx >= monthKeysDesc.length) return;
+    selectedPastManageMonthKey = monthKeysDesc[nextIdx];
+    renderScheduleManageScreen();
   };
 
   window.deleteEventSchedule = function(eventId) {
@@ -3471,6 +3902,10 @@
   }
 
   window.openEventWizard = function(editId = null) {
+    if (!isRoomDataLoaded) {
+      alert('データを読み込み中です。少し待ってから再度お試しください。');
+      return;
+    }
     const now = new Date();
     if (editId) {
       const ev = eventSchedules.find(e => e.id === editId);
@@ -3493,15 +3928,9 @@
       };
       document.getElementById('eventWizardTitle').textContent = '✏️ 開催日を編集';
     } else {
-      // 現在スケジュール画面で開いている月（当月以降ならその月）を初期表示
+      // 今月（週末が全て登録済みなら翌月）を初期表示
       let initYear = now.getFullYear();
       let initMonth = now.getMonth();
-      const viewDate = new Date(scheduleViewYear, scheduleViewMonth, 1);
-      const curMonthStart = new Date(now.getFullYear(), now.getMonth(), 1);
-      if (viewDate >= curMonthStart) {
-        initYear = scheduleViewYear;
-        initMonth = scheduleViewMonth;
-      }
 
       let weekends = getMonthUnregisteredWeekends(initYear, initMonth, null, 4);
       let defaultDate = weekends[0] ? weekends[0].key : '';
@@ -3889,11 +4318,11 @@
       courtSurface: resolvedSurface
     });
 
-    // 登録・編集した日程の月をスケジュール表示月に合わせる
-    const savedDate = formatDateKeyToDate(st.date);
-    if (savedDate) {
-      scheduleViewYear = savedDate.getFullYear();
-      scheduleViewMonth = savedDate.getMonth();
+    // 過去日を保存した場合は過去月選択をその月に合わせる
+    if (st.date && st.date < getTodayDateKey()) {
+      const savedYm = String(st.date).slice(0, 7);
+      selectedPastMonthKey = savedYm;
+      selectedPastManageMonthKey = savedYm;
     }
 
     eventSchedules = sortEventsAsc(eventSchedules);
@@ -3938,13 +4367,15 @@
     }
   };
 
-  // --- 出欠入力モーダル（ログイン不要・前月◁ 27年1月 ▷翌月ナビ対応） ---
+  // --- 出欠入力モーダル（ログイン不要・今後の全予定を縦一列表示） ---
   window.openAttendanceModal = function() {
+    if (!isRoomDataLoaded) {
+      alert('データを読み込み中です。少し待ってから再度お試しください。');
+      return;
+    }
     attendanceModalState = {
       step: 'member',
       memberName: '',
-      viewYear: scheduleViewYear,
-      viewMonth: scheduleViewMonth,
       draft: {},
       openComments: {}
     };
@@ -3956,38 +4387,12 @@
     document.getElementById('attendanceModal').style.display = 'none';
   };
 
-  window.changeAttendanceMonth = function(delta) {
-    const d = new Date(attendanceModalState.viewYear, attendanceModalState.viewMonth + delta, 1);
-    attendanceModalState.viewYear = d.getFullYear();
-    attendanceModalState.viewMonth = d.getMonth();
-    renderAttendanceModal();
-    const card = document.querySelector('#attendanceModal .tm-modal-card');
-    if (card) card.scrollTop = 0;
-  };
-
-  window.resetAttendanceToCurrentMonth = function() {
-    const now = new Date();
-    attendanceModalState.viewYear = now.getFullYear();
-    attendanceModalState.viewMonth = now.getMonth();
-    renderAttendanceModal();
-    const card = document.querySelector('#attendanceModal .tm-modal-card');
-    if (card) card.scrollTop = 0;
-  };
-
-  window.jumpAttendanceToMonthKey = function(ym) {
-    const parts = String(ym || '').split('-').map(Number);
-    if (parts.length !== 2 || isNaN(parts[0]) || isNaN(parts[1])) return;
-    attendanceModalState.viewYear = parts[0];
-    attendanceModalState.viewMonth = parts[1] - 1;
-    renderAttendanceModal();
-    const card = document.querySelector('#attendanceModal .tm-modal-card');
-    if (card) card.scrollTop = 0;
-  };
-
-  function renderAttendanceModal() {
+  function renderAttendanceModal(options = {}) {
     const titleEl = document.getElementById('attendanceModalTitle');
     const bodyEl = document.getElementById('attendanceModalBody');
+    const card = document.querySelector('#attendanceModal .tm-modal-card');
     if (!bodyEl) return;
+    const prevScrollTop = (options.preserveScroll && card) ? card.scrollTop : 0;
 
     if (attendanceModalState.step === 'member') {
       titleEl.textContent = '✋ 自分の名前をタップ';
@@ -3998,10 +4403,11 @@
           </div>
           <button class="outline" style="width:100%;" onclick="closeAttendanceModal()">閉じる</button>
         `;
+        if (card) card.scrollTop = 0;
         return;
       }
 
-      const lastPicked = localStorage.getItem(storagePrefix + 'myTenniMatchName_attendance') || '';
+      const lastPicked = safeGetStorage(storagePrefix + 'myTenniMatchName_attendance') || '';
       const lastPickedIdx = lastPicked ? allMembers.indexOf(lastPicked) : -1;
       const quickLastHtml = lastPickedIdx !== -1 ? `
         <div style="background:#e6f4ea; border:1px solid #a8dab5; border-radius:12px; padding:10px 12px; margin-bottom:14px;">
@@ -4018,86 +4424,89 @@
         </div>
         <button type="button" class="outline" style="width:100%;" onclick="closeAttendanceModal()">閉じる</button>
       `;
+      if (card) card.scrollTop = 0;
     } else {
       const mName = attendanceModalState.memberName;
       titleEl.textContent = `✋ ${mName} さんの出欠`;
       const todayKey = getTodayDateKey();
-      const ymKey = getYearMonthKey(attendanceModalState.viewYear, attendanceModalState.viewMonth);
       const upcomingAll = sortEventsAsc(eventSchedules).filter(ev => String(ev.date || '') >= todayKey);
-      const targetEvents = upcomingAll.filter(ev => String(ev.date || '').slice(0, 7) === ymKey);
 
-      // 他の月に未回答の今後の予定があるかチェック（ナビ補助用）
-      const otherUnansweredMonths = {};
-      upcomingAll.forEach(ev => {
-        const evYm = String(ev.date || '').slice(0, 7);
-        if (evYm === ymKey) return;
+      const unansweredCount = upcomingAll.filter(ev => {
         const dr = attendanceModalState.draft[ev.id];
-        if (!dr || !dr.status) {
-          otherUnansweredMonths[evYm] = (otherUnansweredMonths[evYm] || 0) + 1;
-        }
-      });
-      const otherUnansweredKeys = Object.keys(otherUnansweredMonths).sort();
-      const otherHintHtml = otherUnansweredKeys.length > 0 ? `
-        <div style="font-size:11.5px; color:#9a5700; background:#fef7e0; border:1px solid #fde68a; border-radius:10px; padding:7px 10px; margin-bottom:10px; line-height:1.5;">
-          未回答のある他の月：
-          ${otherUnansweredKeys.map(k => {
-            const [yy, mm] = k.split('-').map(Number);
-            return `<a href="javascript:void(0)" onclick="jumpAttendanceToMonthKey('${k}'); return false;" style="color:#1a73e8; font-weight:700; text-decoration:underline; margin-right:8px;">${String(yy).slice(-2)}年${mm}月(${otherUnansweredMonths[k]}件)</a>`;
-          }).join('')}
-        </div>
-      ` : '';
+        return !(dr && dr.status);
+      }).length;
 
-      const navHtml = `
-        <div class="month-nav-bar" style="margin-bottom:10px;">
-          ${renderMonthNavBarHtml(
-            attendanceModalState.viewYear, attendanceModalState.viewMonth,
-            'changeAttendanceMonth', 'resetAttendanceToCurrentMonth'
-          )}
-        </div>
-      `;
+      const summaryBarHtml = upcomingAll.length > 0
+        ? (unansweredCount > 0
+          ? `<div class="att-summary-bar has-unanswered">📅 今後の予定 ${upcomingAll.length}件（未回答 ${unansweredCount}件）</div>`
+          : `<div class="att-summary-bar all-answered">✅ 今後の予定 ${upcomingAll.length}件 すべて回答済み</div>`)
+        : '';
 
       let rowsHtml = '';
-      if (!targetEvents.length) {
+      if (!upcomingAll.length) {
         rowsHtml = `
           <div style="text-align:center; padding:18px 12px; background:#f8f9fa; border:1px dashed var(--border); border-radius:12px; color:var(--text-muted); font-size:13px; margin-bottom:10px; line-height:1.6;">
-            ${escapeHtml(formatShortYearMonth(attendanceModalState.viewYear, attendanceModalState.viewMonth))} に今後入力できる予定はありません。<br>
-            「前月◁」「▷翌月」で別の月を確認できます。
+            今後入力できる開催予定はありません。
           </div>
         `;
       } else {
-        rowsHtml = targetEvents.map(ev => {
-          const dr = attendanceModalState.draft[ev.id] || { status: '', comment: '' };
-          const st = dr.status || '';
-          const commentOpen = Boolean(attendanceModalState.openComments[ev.id] || dr.comment);
-          const dowCls = getDowClass(ev.date);
-          const timeLabel = formatTimeLabel(ev);
-          return `
-            <div class="att-input-row">
-              <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:6px;">
-                <div style="flex:1; min-width:0;">
-                  <div style="display:flex; flex-wrap:wrap; align-items:baseline; gap:4px 7px; font-weight:700; font-size:14.5px; line-height:1.3;">
-                    <span class="${dowCls}">${escapeHtml(formatDisplayDate(ev.date))}</span>
-                    ${timeLabel ? `<span style="font-size:13.5px; color:var(--text-main);">${escapeHtml(timeLabel)}</span>` : ''}
-                  </div>
-                  <div style="font-size:12px; color:var(--text-muted); margin-top:2px; display:flex; flex-wrap:wrap; align-items:center; gap:4px 6px; overflow-wrap:anywhere; line-height:1.35;">
-                    <span>🏟️ ${escapeHtml(formatCourtLabel(ev))}</span>
-                    ${ev.memo ? `<span class="event-memo-inline">📝 ${escapeHtml(ev.memo)}</span>` : ''}
-                  </div>
-                </div>
-                <button type="button" class="small muted" style="padding:3px 7px; font-size:11px; flex-shrink:0;" onclick="toggleAttendanceCommentInput('${ev.id}')">💬メモ</button>
-              </div>
-              <div class="att-choice-group">
-                <button type="button" class="att-choice-btn ${st === '○' ? 'sel-ok' : ''}" onclick="setAttendanceDraftStatus('${ev.id}','○')">◯</button>
-                <button type="button" class="att-choice-btn ${st === '△' ? 'sel-maybe' : ''}" onclick="setAttendanceDraftStatus('${ev.id}','△')">△</button>
-                <button type="button" class="att-choice-btn ${st === '×' ? 'sel-ng' : ''}" onclick="setAttendanceDraftStatus('${ev.id}','×')">×</button>
-              </div>
-              ${commentOpen ? `
-                <input type="text" value="${escapeHtml(dr.comment || '')}" placeholder="例: 8時から参加、途中抜け など（任意）"
-                  oninput="updateAttendanceDraftComment('${ev.id}', this.value)"
-                  style="margin-top:7px; margin-bottom:0; padding:8px 10px; font-size:13px;">
-              ` : ''}
+        const groups = groupEventsByMonthAsc(upcomingAll);
+        rowsHtml = groups.map(grp => {
+          const monthUnanswered = grp.events.filter(ev => {
+            const dr = attendanceModalState.draft[ev.id];
+            return !(dr && dr.status);
+          }).length;
+          const monthStatusHtml = monthUnanswered > 0
+            ? `<span class="sch-month-count" style="color:#9a5700;">未回答 ${monthUnanswered}件 / ${grp.events.length}件</span>`
+            : `<span class="sch-month-count" style="color:#137333;">回答済 ${grp.events.length}件</span>`;
+
+          const sepHtml = `
+            <div class="att-month-sep">
+              <span class="sch-month-sep-left">
+                <span>📅 ${escapeHtml(formatYearMonthLabel(grp.ymKey, false))}</span>
+                ${getMonthRelationBadgeHtml(grp.ymKey)}
+              </span>
+              ${monthStatusHtml}
             </div>
           `;
+
+          const itemRowsHtml = grp.events.map(ev => {
+            const dr = attendanceModalState.draft[ev.id] || { status: '', comment: '' };
+            const st = dr.status || '';
+            const commentOpen = Boolean(attendanceModalState.openComments[ev.id] || dr.comment);
+            const dowCls = getDowClass(ev.date);
+            const timeLabel = formatTimeLabel(ev);
+            return `
+              <div class="att-input-row">
+                <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:6px;">
+                  <div style="flex:1; min-width:0;">
+                    <div style="display:flex; flex-wrap:wrap; align-items:baseline; gap:4px 7px; font-weight:700; font-size:14.5px; line-height:1.3;">
+                      <span class="${dowCls}">${escapeHtml(formatDisplayDate(ev.date))}</span>
+                      ${ev.date === todayKey ? '<span class="sch-today-tag">本日</span>' : ''}
+                      ${timeLabel ? `<span style="font-size:13.5px; color:var(--text-main);">${escapeHtml(timeLabel)}</span>` : ''}
+                    </div>
+                    <div style="font-size:12px; color:var(--text-muted); margin-top:2px; display:flex; flex-wrap:wrap; align-items:center; gap:4px 6px; overflow-wrap:anywhere; line-height:1.35;">
+                      <span>🏟️ ${escapeHtml(formatCourtLabel(ev))}</span>
+                      ${ev.memo ? `<span class="event-memo-inline">📝 ${escapeHtml(ev.memo)}</span>` : ''}
+                    </div>
+                  </div>
+                  <button type="button" class="small muted" style="padding:3px 7px; font-size:11px; flex-shrink:0;" onclick="toggleAttendanceCommentInput('${ev.id}')">💬メモ</button>
+                </div>
+                <div class="att-choice-group">
+                  <button type="button" class="att-choice-btn ${st === '○' ? 'sel-ok' : ''}" onclick="setAttendanceDraftStatus('${ev.id}','○')">◯</button>
+                  <button type="button" class="att-choice-btn ${st === '△' ? 'sel-maybe' : ''}" onclick="setAttendanceDraftStatus('${ev.id}','△')">△</button>
+                  <button type="button" class="att-choice-btn ${st === '×' ? 'sel-ng' : ''}" onclick="setAttendanceDraftStatus('${ev.id}','×')">×</button>
+                </div>
+                ${commentOpen ? `
+                  <input type="text" value="${escapeHtml(dr.comment || '')}" placeholder="例: 8時から参加、途中抜け など（任意）"
+                    oninput="updateAttendanceDraftComment('${ev.id}', this.value)"
+                    style="margin-top:7px; margin-bottom:0; padding:8px 10px; font-size:13px;">
+                ` : ''}
+              </div>
+            `;
+          }).join('');
+
+          return sepHtml + itemRowsHtml;
         }).join('');
       }
 
@@ -4106,22 +4515,24 @@
           <span>◯ / △ / × をタップ（再タップで解除）</span>
           <button type="button" class="small outline" style="flex-shrink:0;" onclick="backToAttendanceMemberSelect()">名前を変更</button>
         </div>
-        ${navHtml}
-        ${otherHintHtml}
+        ${summaryBarHtml}
         ${rowsHtml}
         <div style="display:flex; flex-direction:column; gap:8px; margin-top:12px;">
-          <div style="font-size:11px; color:var(--text-muted); text-align:center;">※月を切り替えて入力した内容もまとめて一括保存されます</div>
           <button type="button" class="success" style="width:100%;" onclick="saveAttendanceDraft()">💾 出欠を保存する</button>
           <button type="button" class="outline" style="width:100%;" onclick="closeAttendanceModal()">キャンセル</button>
         </div>
       `;
+
+      if (card) {
+        card.scrollTop = options.preserveScroll ? prevScrollTop : 0;
+      }
     }
   }
 
   window.selectAttendanceMember = function(memberIdx) {
     const name = allMembers[memberIdx];
     if (!name) return;
-    localStorage.setItem(storagePrefix + 'myTenniMatchName_attendance', name);
+    safeSetStorage(storagePrefix + 'myTenniMatchName_attendance', name);
     const draft = {};
     const openComments = {};
     eventSchedules.forEach(ev => {
@@ -4136,14 +4547,10 @@
     attendanceModalState = {
       step: 'input',
       memberName: name,
-      viewYear: scheduleViewYear,
-      viewMonth: scheduleViewMonth,
       draft: draft,
       openComments: openComments
     };
     renderAttendanceModal();
-    const card = document.querySelector('#attendanceModal .tm-modal-card');
-    if (card) card.scrollTop = 0;
   };
 
   window.backToAttendanceMemberSelect = function() {
@@ -4157,12 +4564,12 @@
     }
     const cur = attendanceModalState.draft[eventId].status;
     attendanceModalState.draft[eventId].status = (cur === status) ? '' : status;
-    renderAttendanceModal();
+    renderAttendanceModal({ preserveScroll: true });
   };
 
   window.toggleAttendanceCommentInput = function(eventId) {
     attendanceModalState.openComments[eventId] = !attendanceModalState.openComments[eventId];
-    renderAttendanceModal();
+    renderAttendanceModal({ preserveScroll: true });
   };
 
   window.updateAttendanceDraftComment = function(eventId, val) {
@@ -4198,6 +4605,10 @@
 
   // --- 参加者フォロー（LINEコピー用テキスト生成） ---
   window.openFollowUpModal = function() {
+    if (!isRoomDataLoaded) {
+      alert('データを読み込み中です。少し待ってから再度お試しください。');
+      return;
+    }
     followUpPeriod = '1week';
     const today = new Date();
     const nextWeek = new Date(today.getFullYear(), today.getMonth(), today.getDate() + 7);
@@ -5264,8 +5675,15 @@
     });
   }
   
+  window.markRoomDataLoaded = function() {
+    isRoomDataLoaded = true;
+    if (document.getElementById('screen-schedule').classList.contains('active')) renderScheduleScreen();
+    if (document.getElementById('screen-schedule-manage').classList.contains('active')) renderScheduleManageScreen();
+  };
+
   function loadData(data) {
     if(!data) return;
+    isRoomDataLoaded = true;
     allMembers = data.allMembers || []; 
     const rawReadings = (data.memberReadings && typeof data.memberReadings === 'object' && !Array.isArray(data.memberReadings))
       ? data.memberReadings
@@ -5372,7 +5790,8 @@
     
     if(unsubscribe) unsubscribe();
     unsubscribe = onSnapshot(roomRef, (snap) => { 
-      if(snap.exists()) loadData(snap.data()); 
+      if(snap.exists()) loadData(snap.data());
+      else if (window.markRoomDataLoaded) window.markRoomDataLoaded();
     });
   };
   if(window.initApp) window.initApp();
