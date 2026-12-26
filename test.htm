@@ -2,7 +2,7 @@
 <html lang="ja">
 <head>
   <meta charset="utf-8" />
-  <title>🎾TenniMatch v5.1.01</title>
+  <title>🎾TenniMatch v5.1.02</title>
   <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no" />
 
   <script>
@@ -1117,11 +1117,13 @@
       padding: 10px 12px;
     }
     .court-box.multi-court .team-row { background: var(--surface); }
-    .team-row.win {
+    .team-row.win,
+    .court-box.multi-court .team-row.win {
       border: 1.5px solid #1b7c4b;
       background: #dff3e7;
     }
-    .team-row.lose {
+    .team-row.lose,
+    .court-box.multi-court .team-row.lose {
       background: #f7f9f8;
       border: 1px solid #d5ddd8;
     }
@@ -2474,7 +2476,7 @@
 
         navigator.serviceWorker.register('sw.js')
           .then(reg => {
-            console.log('v5.1.01 PWA Registered!');
+            console.log('v5.1.02 PWA Registered!');
             reg.addEventListener('updatefound', () => {
               const installingWorker = reg.installing;
               installingWorker.addEventListener('statechange', () => {
@@ -2493,7 +2495,7 @@
     window.addEventListener('DOMContentLoaded', () => {
       const headerTitle = document.getElementById('headerTitle');
       if (headerTitle && isTestEnv) {
-        headerTitle.innerHTML = 'TenniMatch v5.1.01 <span class="env-badge">試験環境</span>';
+        headerTitle.innerHTML = 'TenniMatch v5.1.02 <span class="env-badge">試験環境</span>';
       }
     });
   </script>
@@ -2509,7 +2511,7 @@
           <path d="M5.5 6.5c3 2.5 3 8.5 0 11M18.5 6.5c-3 2.5-3 8.5 0 11"></path>
         </svg>
       </span>
-      <div id="headerTitle">TenniMatch v5.1.01</div>
+      <div id="headerTitle">TenniMatch v5.1.02</div>
     </div>
     <div id="roomInfo" style="display:none;">
       <span class="room-pill" title="現在の部屋"><span class="room-pill-dot"></span><strong id="roomIdDisplay">---</strong></span>
@@ -2821,8 +2823,8 @@
 
     <div class="setup-controls-row">
       <div class="court-seg" role="group" aria-label="コート面数">
-        <button type="button" id="btnCourtSeg1" class="court-seg-btn active" onclick="selectSetupCourtCount('1')">1面</button>
-        <button type="button" id="btnCourtSeg2" class="court-seg-btn" onclick="selectSetupCourtCount('2')">2面</button>
+        <button type="button" id="btnCourtSeg1" class="court-seg-btn active" aria-pressed="true" onclick="selectSetupCourtCount('1')">1面</button>
+        <button type="button" id="btnCourtSeg2" class="court-seg-btn" aria-pressed="false" onclick="selectSetupCourtCount('2')">2面</button>
       </div>
       <div class="player-stepper" role="group" aria-label="参加人数">
         <button type="button" id="btnPlayerMinus" class="stepper-btn" onclick="stepPlayerCount(-1)" aria-label="人数を減らす">−</button>
@@ -3672,6 +3674,19 @@
   }
 
   window.enterSetupFromMatch = function() {
+      const courtSelect = document.getElementById('courtCount');
+      const playerSelect = document.getElementById('playerCount');
+      if (schedule.length > 0 && courtSelect && playerSelect) {
+          const latestRound = schedule[schedule.length - 1];
+          const activeCourts = (latestRound && Array.isArray(latestRound.matches) && latestRound.matches.length >= 2) ? '2' : '1';
+          const minP = activeCourts === '1' ? 4 : 8;
+          const maxP = activeCourts === '1' ? 11 : 16;
+          const activeCount = Math.min(maxP, Math.max(minP, currentSlots.length || minP));
+          courtSelect.value = activeCourts;
+          playerSelect.innerHTML = '';
+          for (let i = minP; i <= maxP; i++) playerSelect.innerHTML += `<option value="${i}">${i}人</option>`;
+          playerSelect.value = String(activeCount);
+      }
       setSetupCourtDraftFromMeta(activeMatchCourtMeta);
       window.backupSetupState = {
           slots: [...currentSlots],
@@ -3713,11 +3728,16 @@
     const clamped = Math.min(maxP, Math.max(minP, isNaN(oldVal) ? minP : oldVal));
     pc.value = String(clamped);
     initSetup(isUserAction);
+    syncSetupControlsUI();
   }
 
   window.selectSetupCourtCount = function(val) {
     const courtSelect = document.getElementById('courtCount');
-    if (!courtSelect || courtSelect.value === val) return;
+    if (!courtSelect) return;
+    if (courtSelect.value === val) {
+      syncSetupControlsUI();
+      return;
+    }
     courtSelect.value = val;
     updateCourtLimit(true);
   };
@@ -3746,8 +3766,14 @@
 
     const b1 = document.getElementById('btnCourtSeg1');
     const b2 = document.getElementById('btnCourtSeg2');
-    if (b1) b1.classList.toggle('active', courts === '1');
-    if (b2) b2.classList.toggle('active', courts === '2');
+    if (b1) {
+      b1.classList.toggle('active', courts === '1');
+      b1.setAttribute('aria-pressed', courts === '1' ? 'true' : 'false');
+    }
+    if (b2) {
+      b2.classList.toggle('active', courts === '2');
+      b2.setAttribute('aria-pressed', courts === '2' ? 'true' : 'false');
+    }
 
     const disp = document.getElementById('playerCountDisplay');
     if (disp) disp.textContent = `${curP}人`;
@@ -4084,7 +4110,7 @@
               selectEl.innerHTML = '';
               for(let i=4; i<=11; i++) selectEl.innerHTML += `<option value="${i}">${i}人</option>`;
           }
-          selectEl.value = oldCount;
+          selectEl.value = String(oldCount);
       } else {
           let newSlots = [];
           for(let i=0; i<newCount; i++) {
@@ -4096,7 +4122,10 @@
       return;
     }
 
-    if (newCount === oldCount) return;
+    if (newCount === oldCount) {
+      syncSetupControlsUI();
+      return;
+    }
 
     if (newCount < oldCount) {
       const actualPlayers = currentSlots.filter(p => p !== null);
@@ -4289,9 +4318,12 @@
       activeMatchCourtMeta = draftCourtMeta;
     }
     const count = finalNames.length;
-    const courts = parseInt(document.getElementById('courtCount').value);
+    const courts = parseInt(document.getElementById('courtCount').value, 10);
     const base = templates[`${courts}_${count}`];
-    if(!base) return;
+    if (!base) {
+      alert(`この設定（${courts}面・${count}人）の組合せを作成できません。面数と人数を確認してください。`);
+      return;
+    }
     
     let nextRoundStart = 0; let oldSchedule = [];
     if(mode === 'continue') {
