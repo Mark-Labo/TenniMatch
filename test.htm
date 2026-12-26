@@ -2,7 +2,7 @@
 <html lang="ja">
 <head>
   <meta charset="utf-8" />
-  <title>🎾TenniMatch v5.0.02 </title>
+  <title>🎾TenniMatch v5.1.00</title>
   <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no" />
 
   <script>
@@ -24,530 +24,1815 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <link rel="apple-touch-icon" href="icon-192.png">
 
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@600;700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
   <style>
+    /* === v5.1.00 案A: Fresh Court Daylight テーマトークン === */
     :root {
-      --primary: #1a73e8;
-      --primary-dark: #1557b0; --secondary: #fbbc04;
-      --danger: #ea4335; --danger-bg: #fce8e6; --danger-text: #d93025;
-      --success: #34a853; --bg: #f0f4f8;
-      --surface: #ffffff; --text-main: #202124; --text-muted: #5f6368;
-      --border: #dadce0;
-      --ad-color: #ff9900; 
-      --ad-color-dark: #e08800;
+      --primary: #004526;
+      --primary-dark: #00311a;
+      --primary-container: #1b5e3a;
+      --primary-soft: #e6f3ea;
+      --court-lime: #d9f94b;
+      --on-court-lime: #152e1e;
+      --secondary: #a23e18;
+      --secondary-bg: #ffdbcf;
+      --secondary-text: #5c1900;
+      --danger: #ba1a1a;
+      --danger-bg: #fce8e6;
+      --danger-text: #ba1a1a;
+      --success: #1b5e3a;
+      --bg: #f4fcef;
+      --surface: #ffffff;
+      --surface-low: #eef6e9;
+      --surface-container: #e8f0e3;
+      --surface-high: #e2ebde;
+      --text-main: #161d16;
+      --text-muted: #404942;
+      --border: #c0c9bf;
+      --border-subtle: rgba(192, 201, 191, 0.72);
+      --shadow-card: 0 2px 10px rgba(0, 69, 38, 0.05);
+      --radius-sm: 10px;
+      --radius-md: 16px;
+      --radius-lg: 20px;
+      --ad-color: #d97706;
+      --ad-color-dark: #b45309;
     }
-    body { margin: 0; font-family: 'Noto Sans JP', sans-serif;
-      background: var(--bg); color: var(--text-main); padding-bottom: 40px; }
-    header { background: var(--surface); padding: 16px; text-align: center;
-      box-shadow: 0 2px 4px rgba(0,0,0,0.05); position: sticky; top: 0; z-index: 100; }
-    #headerTitle { font-size: 18px;
-      font-weight: 700; color: var(--primary); margin-bottom: 4px; }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Noto Sans JP', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--text-main);
+      padding-bottom: 40px;
+      -webkit-font-smoothing: antialiased;
+    }
+    body.has-bottom-nav {
+      padding-bottom: calc(86px + env(safe-area-inset-bottom, 0px));
+    }
+
+    /* ヘッダー（スリム＆高視認） */
+    header {
+      background: rgba(244, 252, 239, 0.94);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border-subtle);
+      padding: 10px 14px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .header-inner {
+      max-width: 600px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .header-brand-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+      flex: 1 1 auto;
+      flex-wrap: wrap;
+    }
+    .brand-mark {
+      width: 30px;
+      height: 30px;
+      border-radius: 999px;
+      background: var(--primary);
+      color: var(--court-lime);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    #headerTitle {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text-main);
+      letter-spacing: -0.01em;
+      line-height: 1.25;
+      margin: 0;
+    }
     .env-badge {
       display: inline-block;
-      background: #fef3c7;
-      color: #92400e;
-      border: 1px solid #f59e0b;
+      background: var(--secondary-bg);
+      color: var(--secondary-text);
+      border: 1px solid rgba(162, 62, 24, 0.35);
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 999px;
+      margin-left: 4px;
+      vertical-align: middle;
+    }
+    #roomInfo {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+      max-width: 100%;
+    }
+    .room-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: var(--surface-high);
+      color: var(--primary);
+      border: 1px solid var(--border-subtle);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      max-width: 150px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .room-pill-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background: var(--primary-container);
+      flex-shrink: 0;
+    }
+    .header-share-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: var(--surface);
+      color: var(--text-main);
+      border: 1px solid var(--border);
+      padding: 6px 11px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      line-height: 1.2;
+      white-space: nowrap;
+    }
+    .header-share-btn svg { color: var(--primary); flex-shrink: 0; }
+
+    /* 常設4タブ ボトムナビゲーション（試合→予定→戦績→管理） */
+    .bottom-nav {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 120;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-top: 1px solid var(--border-subtle);
+      padding: 6px 8px calc(8px + env(safe-area-inset-bottom, 0px));
+      display: none;
+    }
+    .bottom-nav.visible { display: block; }
+    .bottom-nav-inner {
+      max-width: 600px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 4px;
+    }
+    .bnav-btn {
+      position: relative;
+      background: transparent;
+      color: var(--text-muted);
+      border: none;
+      border-radius: 14px;
+      padding: 6px 4px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      font-size: 11.5px;
+      font-weight: 700;
+      line-height: 1.15;
+      cursor: pointer;
+      transition: background 0.15s ease, color 0.15s ease;
+      min-width: 0;
+    }
+    .bnav-btn:active { transform: scale(0.96); }
+    .bnav-btn svg {
+      width: 21px;
+      height: 21px;
+      flex-shrink: 0;
+    }
+    .bnav-btn.active {
+      background: var(--surface-low);
+      color: var(--primary);
+    }
+    .bnav-dot {
+      position: absolute;
+      top: 5px;
+      right: calc(50% - 17px);
+      width: 9px;
+      height: 9px;
+      border-radius: 999px;
+      background: var(--secondary);
+      border: 2px solid var(--surface);
+      display: none;
+    }
+    .bnav-dot.show { display: block; }
+
+    /* 画面コンテナ＆共通カード・フォーム・ボタン */
+    .screen {
+      display: none;
+      animation: fadeIn 0.22s ease;
+      padding: 14px 14px 16px;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+    .screen.active { display: block; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 18px 16px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow-card);
+    }
+    input[type="text"], input[type="password"], input[type="number"], select {
+      width: 100%;
+      box-sizing: border-box;
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 13px;
+      font-size: 16px;
+      margin-bottom: 12px;
+      background: var(--surface);
+      color: var(--text-main);
+      font-family: inherit;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    input[type="text"]:focus, input[type="password"]:focus, input[type="number"]:focus, select:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(0, 69, 38, 0.12);
+    }
+    button {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      padding: 13px 18px;
+      border-radius: 999px;
+      font-size: 15px;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+      transition: background 0.15s ease, transform 0.12s ease, border-color 0.15s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      line-height: 1.3;
+    }
+    button:active { transform: scale(0.97); }
+    button.outline {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      color: var(--text-main);
+    }
+    button.outline-primary {
+      background: var(--surface);
+      border: 1.5px solid var(--primary);
+      color: var(--primary);
+    }
+    button.small { padding: 7px 12px; border-radius: 999px; font-size: 12px; }
+    button.danger-zone {
+      background: var(--danger-bg);
+      color: var(--danger-text);
+      border: 1px solid rgba(186, 26, 26, 0.25);
+      font-size: 12px;
+    }
+    button.danger { background: var(--danger); color: #fff; }
+    button.secondary {
+      background: var(--secondary-bg);
+      color: var(--secondary-text);
+      border: 1px solid rgba(162, 62, 24, 0.2);
+    }
+    button.muted {
+      background: var(--surface-low);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+    button.success { background: var(--primary-container); color: #fff; }
+
+    .svg-ic {
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+    }
+
+    /* ロビー画面 */
+    .lobby-hero {
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-container) 100%);
+      color: #fff;
+      border-radius: var(--radius-lg);
+      padding: 20px 18px;
+      margin-bottom: 16px;
+      text-align: left;
+    }
+    .lobby-hero-kicker {
+      display: inline-block;
+      background: var(--court-lime);
+      color: var(--on-court-lime);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+    .lobby-hero h2 {
+      margin: 0 0 6px;
+      font-size: 20px;
+      line-height: 1.3;
+    }
+    .lobby-hero p {
+      margin: 0;
+      font-size: 12.5px;
+      opacity: 0.9;
+      line-height: 1.5;
+    }
+    .lobby-panel {
+      text-align: left;
+      background: var(--surface-low);
+      padding: 15px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-subtle);
+      margin-bottom: 14px;
+    }
+    .lobby-panel h3 {
+      margin: 0 0 10px;
+      font-size: 15px;
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* 初心者ガイドカード（メンバー未登録時） */
+    .onboarding-card {
+      background: linear-gradient(135deg, #eef8e8 0%, #f7fdec 100%);
+      border: 1.5px solid rgba(0, 69, 38, 0.28);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      margin-bottom: 14px;
+    }
+    .onboarding-badge {
+      display: inline-block;
+      background: var(--court-lime);
+      color: var(--on-court-lime);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 9px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+    }
+    .onboarding-title {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--primary);
+      margin: 0 0 4px;
+    }
+    .onboarding-desc {
+      font-size: 12.5px;
+      color: var(--text-muted);
+      margin: 0 0 12px;
+      line-height: 1.55;
+    }
+    .onboarding-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .onboarding-actions button {
+      flex: 1 1 130px;
+      padding: 10px 12px;
+      font-size: 13px;
+    }
+
+    /* 管理タブハブ ＆ サブナビ */
+    .manage-hero-head {
+      margin-bottom: 14px;
+    }
+    .manage-hero-head h2 {
+      margin: 0 0 4px;
+      font-size: 18px;
+      color: var(--text-main);
+    }
+    .manage-hero-head p {
+      margin: 0;
+      font-size: 12.5px;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+    .manage-menu-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .manage-hub-card {
+      width: 100%;
+      background: var(--surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      text-align: left;
+      color: var(--text-main);
+      box-shadow: var(--shadow-card);
+    }
+    .manage-hub-card.highlight {
+      border-color: rgba(0, 69, 38, 0.35);
+      background: linear-gradient(180deg, #ffffff 0%, #f6fbf3 100%);
+    }
+    .manage-hub-card.danger-card {
+      background: var(--surface);
+      border-color: rgba(186, 26, 26, 0.25);
+    }
+    .manage-hub-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: var(--surface-low);
+      color: var(--primary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .manage-hub-card.danger-card .manage-hub-icon {
+      background: var(--danger-bg);
+      color: var(--danger);
+    }
+    .manage-hub-body {
+      flex: 1 1 auto;
+      min-width: 0;
+    }
+    .manage-hub-title-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 3px;
+    }
+    .manage-hub-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+    .manage-hub-card.danger-card .manage-hub-title { color: var(--danger); }
+    .manage-hub-sub {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text-muted);
+      line-height: 1.45;
+    }
+    .manage-count-pill {
       font-size: 11px;
       font-weight: 700;
       padding: 2px 8px;
       border-radius: 999px;
-      margin-left: 6px;
-      vertical-align: middle;
-    }
-    #roomInfo { font-size: 12px; color: var(--text-muted); display: flex; justify-content: center;
-      align-items: center; gap: 8px; }
-    .screen { display: none; animation: fadeIn 0.3s ease; padding: 12px; max-width: 600px;
-      margin: 0 auto; }
-    .screen.active { display: block; }
-    @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
-    .card { background: var(--surface); border-radius: 16px; padding: 20px; margin-bottom: 16px; box-shadow: 0 2px 12px rgba(0,0,0,0.06); }
-    input[type="text"], input[type="password"], input[type="number"], select { width: 100%; box-sizing: border-box; border: 2px solid var(--border); border-radius: 10px;
-      padding: 14px; font-size: 16px; margin-bottom: 12px; background: #fafafa; }
-    button { background: var(--primary); color: #fff; border: none;
-      padding: 14px 20px; border-radius: 24px; font-size: 15px; font-weight: 700; cursor: pointer; transition: 0.2s; display: inline-flex; align-items: center; justify-content: center;
-      gap: 6px; }
-    button:active { transform: scale(0.96); }
-    button.outline { background: transparent;
-      border: 2px solid var(--primary); color: var(--primary); }
-    button.small { padding: 6px 12px; border-radius: 16px; font-size: 12px; }
-    button.danger-zone { background: var(--danger-bg); color: var(--danger-text); border: 1px solid #f5c2c7; font-size: 11px; }
-    button.danger { background: var(--danger); color: #fff; }
-    button.secondary { background: var(--secondary); color: #000; }
-    button.muted { background: transparent; border: 1px solid var(--border); color: var(--text-muted); font-weight: 400; }
-    
-    .ad-btn {
-      display: block; width: 100%;
-      background: var(--ad-color); color: #fff; 
-      text-align: center; text-decoration: none; padding: 10px; 
-      border-radius: 8px; font-weight: 700; font-size: 13px; margin-bottom: 15px;
-      box-shadow: 0 2px 4px rgba(255, 153, 0, 0.2); transition: 0.2s;
-      box-sizing: border-box; line-height: 1.4;
-    }
-    .ad-btn:active { background: var(--ad-color-dark); transform: translateY(2px); box-shadow: none; }
-    
-    .slot-list { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
-    .slot-item { display: flex; align-items: center; justify-content: center; background: #fff; border: 1px solid var(--border); padding: 8px;
-      border-radius: 8px; font-size: 14px; cursor: pointer; transition: 0.2s; box-sizing: border-box; }
-    .slot-item.empty { width: calc(33.333% - 6px);
-      color: #aaa; background: #f8f9fa; font-weight: bold; }
-    .slot-item.filled { background: #e8f0fe; color: var(--primary); border-color: var(--primary); font-weight: 600;
-      padding: 8px 12px; max-width: 100%; min-width: 0; height: auto; min-height: 36px; line-height: 1.35; overflow-wrap: anywhere; word-break: normal; }
-    
-    .member-pool { display: flex; flex-wrap: wrap; gap: 8px; }
-    .member-btn { background: #eef2f7; border: 1px solid var(--border); border-radius: 20px; padding: 10px 14px; font-size: 14px;
-      color: #333; font-weight: 500; max-width: 100%; overflow-wrap: anywhere; word-break: normal; line-height: 1.35; }
-    .member-btn.assigned { background: var(--primary); color: #fff; border-color: var(--primary); }
-    .match-card { border-radius: 16px; padding: 16px 10px; margin-bottom: 16px; border-left: 6px solid var(--primary); position: relative; }
-    .match-flex { display: flex; justify-content: space-between; align-items: center; gap: 6px; }
-    .team-box { flex: 1 1 0; min-width: 0; text-align: center; font-weight: 600; font-size: 13px; line-height: 1.45; overflow-wrap: anywhere; word-break: normal; }
-    .score-container { flex: 0 0 auto; display: flex; align-items: center; justify-content: center; gap: 4px; white-space: nowrap; }
-    .score-input { width: 50px !important; height: 50px !important; text-align: center; font-size: 22px !important; padding: 0 !important;
-      margin: 0 !important; border-radius: 8px !important; }
-    .score-dropdown { width: 50px !important; height: 24px !important; font-size: 11px !important; padding: 0 4px !important; margin: 0 !important; border-radius: 6px !important; background: #fff; text-align: center; text-align-last: center; }
-    .rest-info { margin-top: 10px; font-size: 13px; color: var(--text-muted); text-align: center;
-      border-top: 1px dashed var(--border); padding-top: 8px; overflow-wrap: anywhere; }
-
-    /* === v4.9.11 組合せ表示の刷新：チームごとの横長行で名前を広く表示（文字サイズ拡大時も折り返して切れない） === */
-    .match-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
-    .match-head-title { font-weight: 700; color: var(--text-muted); font-size: 13px; letter-spacing: 0.5px; }
-    .match-head-actions { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-left: auto; max-width: 100%; }
-    button.combo-edit-btn { background: #fff; color: var(--text-muted); border: 1px solid var(--border); font-size: 12px; font-weight: 600; padding: 6px 12px; border-radius: 16px; max-width: 100%; overflow-wrap: anywhere; }
-    button.combo-edit-btn.active { background: var(--success); color: #fff; border-color: var(--success); }
-    button.speak-match-btn { background: #e8f0fe; color: var(--primary); border: 1px solid #aecbfa; font-size: 12px; font-weight: 700; padding: 6px 12px; border-radius: 16px; max-width: 100%; overflow-wrap: anywhere; }
-    button.speak-match-btn.speaking { background: var(--danger); color: #fff; border-color: var(--danger); }
-    .match-card.combo-editing { border-left-color: var(--secondary); }
-    .combo-edit-hint { font-size: 12px; color: #92400e; background: #fef3c7; border: 1px solid #f59e0b; border-radius: 8px; padding: 6px 10px; margin-bottom: 10px; line-height: 1.5; }
-    .dup-warn { display: none; font-size: 12px; font-weight: 700; color: var(--danger-text); background: var(--danger-bg); border-radius: 8px; padding: 6px 10px; margin-bottom: 10px; }
-    .court-box { background: #f8f9fa; border-radius: 12px; padding: 10px; margin-bottom: 10px; }
-    .court-box.locked { border-left: 4px solid var(--success); }
-    .court-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin-bottom: 8px; }
-    .court-label { font-size: 13px; font-weight: 700; color: var(--primary); }
-    .court-head button.small { margin-left: auto; padding: 5px 12px; }
-    .team-row { display: flex; align-items: center; gap: 8px; background: #fff; border: 1px solid var(--border); border-radius: 10px; padding: 8px 8px 8px 10px; }
-    .team-row.win { border-color: #a8dab5; background: #f1faf3; }
-    .team-players { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 6px; }
-    .player-line { display: flex; align-items: flex-start; gap: 8px; min-width: 0; font-size: 16px; font-weight: 600; line-height: 1.4; }
-    .p-num { flex: 0 0 auto; min-width: 1.5em; height: 1.5em; padding: 0 0.2em; box-sizing: border-box; border-radius: 999px; background: var(--primary); color: #fff;
-      font-size: 0.8em; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; margin-top: 0.15em; }
-    .p-name { flex: 1 1 auto; min-width: 0; overflow-wrap: anywhere; word-break: normal; }
-    select.player-select { flex: 1 1 auto; width: 100%; min-width: 0; margin: 0; padding: 8px 10px; font-size: 16px; font-weight: 600; border-radius: 8px; background: #fff; border: 2px solid var(--secondary); }
-    select.player-select.dup { border-color: var(--danger); background: var(--danger-bg); }
-    .team-score { flex: 0 0 auto; display: flex; align-items: center; gap: 4px; }
-    .team-score:empty { display: none; }
-    .team-score .score-input { width: 52px !important; height: 48px !important; }
-    .score-val { min-width: 1.6em; text-align: center; font-size: 28px; font-weight: 800; line-height: 1.1; padding: 0 6px; }
-    .team-row.win .score-val { color: var(--success); }
-    .team-row.lose .score-val { color: var(--text-muted); }
-    .score-pick { position: relative; flex: 0 0 auto; width: 34px; height: 48px; border: 2px solid var(--border); border-radius: 8px; background: #fff;
-      display: inline-flex; align-items: center; justify-content: center; color: var(--primary); font-size: 14px; box-sizing: border-box; }
-    .score-pick select { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; padding: 0; opacity: 0; border: none; cursor: pointer; font-size: 16px; }
-    .vs-sep { text-align: center; font-size: 11px; font-weight: 800; color: var(--text-muted); letter-spacing: 2px; margin: 4px 0; }
-    .ranking-table { width: 100%; border-collapse: collapse; font-size: 12px; }
-    .ranking-table th { background: #5f6368; color: #fff; padding: 8px 4px; white-space: nowrap; }
-    .ranking-table td { border-bottom: 1px solid var(--border); padding: 12px 4px; text-align: center; }
-    
-    /* === v4.9.00 スケジュール・出欠・コート管理用CSS === */
-    button.success { background: var(--success); color: #fff; }
-    .btn-save-record {
-      flex: 1.8 1 150px;
-      background: linear-gradient(135deg, #34a853, #238c40);
-      color: #fff;
-      font-size: 15px;
-      font-weight: 700;
-      padding: 13px 16px;
-      border-radius: 24px;
-      box-shadow: 0 3px 10px rgba(52, 168, 83, 0.32);
-      line-height: 1.3;
-    }
-    .btn-save-record:active { transform: scale(0.97); box-shadow: 0 1px 4px rgba(52, 168, 83, 0.25); }
-    .btn-discard-record {
-      flex: 0 1 auto;
-      background: #f3f4f6;
-      color: #6b7280;
-      border: 1px solid #d1d5db;
-      font-size: 11px;
-      font-weight: 600;
-      padding: 8px 11px;
-      border-radius: 16px;
-      line-height: 1.3;
+      background: var(--surface-high);
+      color: var(--primary);
       white-space: nowrap;
     }
-    .surface-badge {
-      display: inline-block; font-size: 11px; font-weight: 700; padding: 2px 8px;
-      border-radius: 999px; white-space: nowrap; vertical-align: middle; line-height: 1.4;
+    .manage-count-pill.is-empty {
+      background: var(--court-lime);
+      color: var(--on-court-lime);
     }
-    .surface-omni { background: #e6f4ea; color: #137333; border: 1px solid #a8dab5; }
-    .surface-hard { background: #e8f0fe; color: #1967d2; border: 1px solid #aecbfa; }
-    .surface-clay { background: #fef3e6; color: #b05a00; border: 1px solid #f7c588; }
-    .surface-other { background: #f1f3f4; color: #5f6368; border: 1px solid #dadce0; }
+    .manage-chevron {
+      color: var(--text-muted);
+      flex-shrink: 0;
+    }
+
+    .sub-nav-bar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+    .sub-back-btn {
+      background: var(--surface);
+      color: var(--text-main);
+      border: 1px solid var(--border);
+      padding: 7px 12px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 700;
+    }
+    .sub-seg {
+      flex: 1 1 180px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4px;
+      background: var(--surface-container);
+      padding: 3px;
+      border-radius: 999px;
+    }
+    .sub-seg-btn {
+      background: transparent;
+      color: var(--text-muted);
+      border: none;
+      border-radius: 999px;
+      padding: 7px 10px;
+      font-size: 12.5px;
+      font-weight: 700;
+    }
+    .sub-seg-btn.active {
+      background: var(--surface);
+      color: var(--primary);
+      box-shadow: 0 1px 4px rgba(0, 69, 38, 0.1);
+    }
+
+    /* 組合せ設定（スロット・メンバープール） */
+    .slot-list { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+    .slot-item {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 8px;
+      border-radius: 12px;
+      font-size: 14px;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+    .slot-item.empty {
+      width: calc(33.333% - 6px);
+      color: var(--text-muted);
+      background: var(--surface-low);
+      border-style: dashed;
+      font-weight: 700;
+    }
+    .slot-item.filled {
+      background: var(--primary-soft);
+      color: var(--primary);
+      border-color: rgba(0, 69, 38, 0.38);
+      font-weight: 700;
+      padding: 8px 12px;
+      max-width: 100%;
+      min-width: 0;
+      height: auto;
+      min-height: 36px;
+      line-height: 1.35;
+      overflow-wrap: anywhere;
+      word-break: normal;
+    }
+    .member-pool { display: flex; flex-wrap: wrap; gap: 8px; }
+    .member-btn {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: 999px;
+      padding: 9px 14px;
+      font-size: 14px;
+      color: var(--text-main);
+      font-weight: 600;
+      max-width: 100%;
+      overflow-wrap: anywhere;
+      word-break: normal;
+      line-height: 1.35;
+    }
+    .member-btn.assigned {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    /* 試合進行ヘッダー＆オーバーフローメニュー */
+    .match-session-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+      position: relative;
+      flex-wrap: wrap;
+    }
+    .match-session-meta {
+      flex: 1 1 140px;
+      min-width: 0;
+    }
+    .match-session-title {
+      font-size: 16.5px;
+      font-weight: 700;
+      color: var(--text-main);
+      line-height: 1.3;
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      font-variant-numeric: tabular-nums;
+    }
+    .match-session-sub {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+    .match-session-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+    .btn-save-record {
+      background: var(--primary);
+      color: #fff;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 10px 15px;
+      border-radius: 999px;
+      box-shadow: 0 2px 8px rgba(0, 69, 38, 0.22);
+      white-space: nowrap;
+    }
+    .btn-overflow-icon {
+      width: 40px;
+      height: 40px;
+      padding: 0;
+      border-radius: 999px;
+      background: var(--surface);
+      color: var(--text-main);
+      border: 1.5px solid var(--border);
+      font-size: 18px;
+      flex-shrink: 0;
+    }
+    .match-overflow-menu {
+      position: absolute;
+      right: 0;
+      top: calc(100% + 6px);
+      z-index: 90;
+      min-width: 210px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      box-shadow: 0 10px 28px rgba(0, 45, 24, 0.16);
+      padding: 6px;
+      display: none;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .match-overflow-menu.open { display: flex; }
+    .overflow-menu-item {
+      width: 100%;
+      background: transparent;
+      color: var(--text-main);
+      border: none;
+      border-radius: 10px;
+      padding: 11px 12px;
+      font-size: 13.5px;
+      font-weight: 700;
+      justify-content: flex-start;
+      text-align: left;
+    }
+    .overflow-menu-item:active { background: var(--surface-low); }
+    .overflow-menu-item.danger-item { color: var(--danger); }
+
+    /* コンパクト番号ガイド */
+    .player-guide-bar {
+      background: var(--surface-low);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 9px 12px;
+      margin-bottom: 12px;
+      font-size: 12.5px;
+      color: var(--text-main);
+      line-height: 1.55;
+      overflow-wrap: anywhere;
+    }
+    .player-guide-label {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--primary);
+      margin-right: 6px;
+    }
+
+    /* 試合カード（案A スコアボード刷新・WIN位置修正済み） */
+    .match-card {
+      background: var(--surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 0;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow-card);
+      overflow: hidden;
+      position: relative;
+    }
+    .match-card.combo-editing {
+      border-color: var(--secondary);
+      box-shadow: 0 0 0 2px rgba(162, 62, 24, 0.15);
+    }
+    .match-head {
+      background: var(--surface-low);
+      border-bottom: 1px solid var(--border-subtle);
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .match-head-left {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+    .match-head-title {
+      font-weight: 700;
+      color: var(--primary);
+      font-size: 14px;
+      letter-spacing: 0.03em;
+    }
+    .match-status-pill {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .match-status-pill.is-done {
+      background: var(--court-lime);
+      color: var(--on-court-lime);
+    }
+    .match-status-pill.is-pending {
+      background: var(--secondary-bg);
+      color: var(--secondary-text);
+    }
+    .match-head-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-left: auto;
+      max-width: 100%;
+    }
+    button.combo-edit-btn {
+      background: var(--surface);
+      color: var(--text-main);
+      border: 1px solid var(--border);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 6px 11px;
+      border-radius: 999px;
+      max-width: 100%;
+      overflow-wrap: anywhere;
+    }
+    button.combo-edit-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+    button.speak-match-btn {
+      background: var(--surface);
+      color: var(--text-main);
+      border: 1px solid var(--border);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 6px 11px;
+      border-radius: 999px;
+      max-width: 100%;
+      overflow-wrap: anywhere;
+    }
+    button.speak-match-btn svg { color: var(--primary); }
+    button.speak-match-btn.speaking {
+      background: var(--danger);
+      color: #fff;
+      border-color: var(--danger);
+    }
+    button.speak-match-btn.speaking svg { color: #fff; }
+
+    .match-body { padding: 12px 14px; }
+    .combo-edit-hint {
+      font-size: 12px;
+      color: var(--secondary-text);
+      background: var(--secondary-bg);
+      border-radius: 10px;
+      padding: 8px 10px;
+      margin-bottom: 10px;
+      line-height: 1.5;
+    }
+    .dup-warn {
+      display: none;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--danger-text);
+      background: var(--danger-bg);
+      border-radius: 10px;
+      padding: 7px 10px;
+      margin-bottom: 10px;
+    }
+
+    .court-box {
+      background: transparent;
+      border-radius: 12px;
+      padding: 0;
+      margin-bottom: 12px;
+    }
+    .court-box:last-of-type { margin-bottom: 0; }
+    .court-box.multi-court {
+      background: var(--surface-low);
+      border: 1px solid var(--border-subtle);
+      padding: 10px;
+    }
+    .court-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
+    }
+    .court-label { font-size: 12.5px; font-weight: 700; color: var(--primary); }
+    .court-head button.small { margin-left: auto; padding: 5px 11px; }
+
+    .team-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--surface-low);
+      border: 1px solid transparent;
+      border-radius: 14px;
+      padding: 10px 12px;
+    }
+    .court-box.multi-court .team-row { background: var(--surface); }
+    .team-row.win {
+      border-color: rgba(0, 69, 38, 0.32);
+      background: #edf7eb;
+    }
+    .team-row.lose {
+      background: var(--surface);
+      border-color: var(--border-subtle);
+    }
+    .team-players {
+      flex: 1 1 auto;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .player-line {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      min-width: 0;
+      font-size: 15.5px;
+      font-weight: 700;
+      line-height: 1.4;
+      color: var(--text-main);
+    }
+    .team-row.lose .player-line { font-weight: 500; }
+    .p-num {
+      flex: 0 0 auto;
+      min-width: 1.55em;
+      height: 1.55em;
+      padding: 0 0.2em;
+      border-radius: 999px;
+      background: var(--primary);
+      color: #fff;
+      font-size: 0.78em;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 0.16em;
+    }
+    .team-row.lose .p-num {
+      background: var(--surface-high);
+      color: var(--text-muted);
+    }
+    .p-name {
+      flex: 1 1 auto;
+      min-width: 0;
+      overflow-wrap: anywhere;
+      word-break: normal;
+    }
+    select.player-select {
+      flex: 1 1 auto;
+      width: 100%;
+      min-width: 0;
+      margin: 0;
+      padding: 8px 10px;
+      font-size: 15.5px;
+      font-weight: 600;
+      border-radius: 10px;
+      background: #fff;
+      border: 2px solid var(--secondary);
+    }
+    select.player-select.dup { border-color: var(--danger); background: var(--danger-bg); }
+
+    /* スコア＆WINバッジ（WINは勝利スコア直上に配置し、選手2名の左揃えを崩さない） */
+    .team-score {
+      flex: 0 0 auto;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .team-score:empty { display: none; }
+    .score-badge-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+    }
+    .win-badge {
+      display: inline-block;
+      background: var(--court-lime);
+      color: var(--on-court-lime);
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      padding: 2px 7px;
+      border-radius: 999px;
+      line-height: 1.2;
+      white-space: nowrap;
+    }
+    .score-val {
+      min-width: 46px;
+      height: 46px;
+      border-radius: 12px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'JetBrains Mono', 'Noto Sans JP', monospace;
+      font-variant-numeric: tabular-nums;
+      font-size: 24px;
+      font-weight: 700;
+      line-height: 1;
+      padding: 0 8px;
+      background: var(--surface-container);
+      color: var(--text-muted);
+      border: 1px solid var(--border-subtle);
+    }
+    .team-row.win .score-val {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+    .score-input {
+      width: 50px !important;
+      height: 48px !important;
+      text-align: center;
+      font-family: 'JetBrains Mono', 'Noto Sans JP', monospace;
+      font-size: 22px !important;
+      font-weight: 700;
+      padding: 0 !important;
+      margin: 0 !important;
+      border-radius: 12px !important;
+      border: 2px dashed rgba(0, 69, 38, 0.42) !important;
+      background: var(--surface) !important;
+      color: var(--text-main);
+    }
+    .score-input:focus { border-style: solid !important; border-color: var(--primary) !important; }
+    .score-pick {
+      position: relative;
+      flex: 0 0 auto;
+      width: 34px;
+      height: 48px;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      background: var(--surface);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--primary);
+      font-size: 13px;
+    }
+    .score-pick select {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      margin: 0;
+      padding: 0;
+      opacity: 0;
+      border: none;
+      cursor: pointer;
+      font-size: 16px;
+    }
+    .vs-sep {
+      text-align: center;
+      font-size: 10.5px;
+      font-weight: 700;
+      color: var(--text-muted);
+      letter-spacing: 0.16em;
+      margin: 5px 0;
+    }
+    .match-footer-row {
+      margin-top: 10px;
+      padding-top: 9px;
+      border-top: 1px dashed var(--border-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+    .match-footer-rest {
+      flex: 1 1 auto;
+      min-width: 0;
+      overflow-wrap: anywhere;
+    }
+    .btn-inline-link {
+      background: transparent;
+      border: none;
+      padding: 4px 6px;
+      border-radius: 8px;
+      color: var(--primary);
+      font-size: 12.5px;
+      font-weight: 700;
+      text-decoration: underline;
+      text-underline-offset: 2px;
+      margin-left: auto;
+    }
+
+    /* 今日の暫定1位バナー */
+    .today-leader-bar {
+      width: 100%;
+      background: var(--primary-container);
+      color: #fff;
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      text-align: left;
+      font-size: 13px;
+      font-weight: 700;
+      box-shadow: var(--shadow-card);
+    }
+    .today-leader-bar svg { color: var(--court-lime); flex-shrink: 0; }
+    .today-leader-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* ランキング表・表彰台 */
+    .podium-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .podium-card {
+      background: var(--surface-low);
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      padding: 10px 6px;
+      text-align: center;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      min-width: 0;
+    }
+    .podium-card.is-first {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+    .podium-rank {
+      font-size: 10.5px;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+    .podium-card.is-first .podium-rank { color: var(--court-lime); }
+    .podium-name {
+      font-size: 13px;
+      font-weight: 700;
+      max-width: 100%;
+      overflow-wrap: anywhere;
+      line-height: 1.25;
+    }
+    .podium-val {
+      font-family: 'JetBrains Mono', 'Noto Sans JP', monospace;
+      font-variant-numeric: tabular-nums;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--primary);
+    }
+    .podium-card.is-first .podium-val { color: var(--court-lime); }
+
+    .ranking-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12.5px;
+      font-variant-numeric: tabular-nums;
+    }
+    .ranking-table th {
+      background: var(--surface-low);
+      color: var(--text-muted);
+      font-weight: 700;
+      padding: 9px 4px;
+      white-space: nowrap;
+      border-bottom: 1.5px solid var(--border-subtle);
+    }
+    .ranking-table td {
+      border-bottom: 1px solid var(--surface-container);
+      padding: 11px 4px;
+      text-align: center;
+    }
+
+    /* サーフェイスバッジ */
+    .surface-badge {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 9px;
+      border-radius: 999px;
+      white-space: nowrap;
+      vertical-align: middle;
+      line-height: 1.4;
+    }
+    .surface-omni { background: #e6f4ea; color: #0d5c2b; border: 1px solid #a8dab5; }
+    .surface-hard { background: #e8f0fe; color: #1958b7; border: 1px solid #aecbfa; }
+    .surface-clay { background: #ffece3; color: #9c3812; border: 1px solid #f4bfa6; }
+    .surface-other { background: var(--surface-container); color: var(--text-muted); border: 1px solid var(--border-subtle); }
 
     .chip-group { display: flex; flex-wrap: wrap; gap: 8px; }
     .chip-btn {
-      background: #f1f3f4; color: var(--text-main); border: 1.5px solid var(--border);
-      border-radius: 18px; padding: 8px 12px; font-size: 13px; font-weight: 600;
-      cursor: pointer; line-height: 1.35; max-width: 100%; overflow-wrap: anywhere;
-      word-break: normal; text-align: center; box-sizing: border-box;
+      background: var(--surface-low);
+      color: var(--text-main);
+      border: 1.5px solid var(--border-subtle);
+      border-radius: 999px;
+      padding: 8px 13px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      line-height: 1.35;
+      max-width: 100%;
+      overflow-wrap: anywhere;
+      word-break: normal;
+      text-align: center;
     }
-    .chip-btn.selected {
-      background: var(--primary); color: #fff; border-color: var(--primary);
-    }
-    .chip-btn.surface-sel-omni.selected { background: #1e8e3e; border-color: #1e8e3e; color: #fff; }
-    .chip-btn.surface-sel-hard.selected { background: #1a73e8; border-color: #1a73e8; color: #fff; }
-    .chip-btn.surface-sel-clay.selected { background: #d97706; border-color: #d97706; color: #fff; }
-    .chip-btn.surface-sel-other.selected { background: #5f6368; border-color: #5f6368; color: #fff; }
-
-    /* スケジュール一覧 月区切り・過去月選択パネル・ディープリンク案内（v5.0.02） */
-    .schedule-month-sep td {
-      background: #edf3fc; color: var(--primary-dark); font-size: 12.5px; font-weight: 700;
-      padding: 6px 10px; border-top: 1.5px solid #d2e3fc; border-bottom: 1px solid #d2e3fc;
-      text-align: left; line-height: 1.3;
-    }
-    .schedule-month-sep:first-child td { border-top: none; }
-    .sch-month-sep-inner {
-      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
-      gap: 4px 8px;
-    }
-    .sch-month-sep-left {
-      display: inline-flex; flex-wrap: wrap; align-items: center; gap: 6px;
-    }
-    .sch-month-badge {
-      display: inline-block; font-size: 10.5px; font-weight: 700; padding: 1px 6px;
-      border-radius: 999px; line-height: 1.35; white-space: nowrap;
-    }
-    .sch-month-badge.is-current { background: #1a73e8; color: #fff; }
-    .sch-month-badge.is-next { background: #34a853; color: #fff; }
-    .sch-month-count {
-      font-size: 11px; font-weight: 600; color: var(--text-muted); white-space: nowrap;
-    }
-    .past-events-panel {
-      background: #f5f6f8; border: 1px solid var(--border); border-radius: 12px;
-      padding: 10px; margin-bottom: 12px; box-sizing: border-box;
-    }
-    .past-month-bar {
-      display: flex; align-items: center; gap: 6px; margin-bottom: 8px;
-    }
-    .past-month-step-btn {
-      flex: 0 0 auto; background: #fff; color: var(--primary); border: 1.5px solid #aecbfa;
-      border-radius: 10px; padding: 7px 11px; font-size: 13px; font-weight: 700;
-      line-height: 1.2; min-width: 38px;
-    }
-    .past-month-step-btn:disabled {
-      background: #f1f3f4; color: #b0b5ba; border-color: #e0e3e7;
-      cursor: not-allowed; transform: none;
-    }
-    .past-month-select {
-      flex: 1 1 0; min-width: 0; width: auto !important; margin-bottom: 0 !important;
-      padding: 7px 10px !important; font-size: 13.5px !important; font-weight: 700;
-      color: var(--text-main); background: #fff !important;
-      border: 1.5px solid #aecbfa !important; border-radius: 10px !important;
-    }
-    .past-month-single-label {
-      font-size: 12.5px; font-weight: 700; color: var(--text-muted);
-      margin-bottom: 8px; padding: 2px 4px;
-    }
-    .schedule-section-label {
-      font-size: 12.5px; font-weight: 700; color: var(--primary);
-      margin: 4px 2px 6px 2px; display: flex; align-items: center; gap: 6px;
-    }
-    .att-month-sep {
-      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
-      gap: 4px 8px; background: #edf3fc; color: var(--primary-dark);
-      border: 1px solid #d2e3fc; border-radius: 9px; padding: 6px 10px;
-      margin: 12px 0 8px 0; font-size: 12.5px; font-weight: 700; line-height: 1.3;
-    }
-    .att-month-sep:first-child { margin-top: 0; }
-    .att-summary-bar {
-      font-size: 12px; font-weight: 700; padding: 7px 10px; border-radius: 10px;
-      margin-bottom: 10px; line-height: 1.45;
-    }
-    .att-summary-bar.has-unanswered {
-      background: #fef7e0; color: #9a5700; border: 1px solid #fde68a;
-    }
-    .att-summary-bar.all-answered {
-      background: #e6f4ea; color: #137333; border: 1px solid #a8dab5;
-    }
-    .lobby-deeplink-notice {
-      background: #e6f4ea; border: 1.5px solid #a8dab5; color: #137333;
-      border-radius: 10px; padding: 9px 11px; margin-bottom: 12px;
-      font-size: 12.5px; font-weight: 700; line-height: 1.5;
-      overflow-wrap: anywhere; word-break: normal;
-    }
-
-    /* 週末チップの土日色分け */
+    .chip-btn.selected { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .chip-btn.surface-sel-omni.selected { background: #146c43; border-color: #146c43; color: #fff; }
+    .chip-btn.surface-sel-hard.selected { background: #1d5dc8; border-color: #1d5dc8; color: #fff; }
+    .chip-btn.surface-sel-clay.selected { background: #b45309; border-color: #b45309; color: #fff; }
+    .chip-btn.surface-sel-other.selected { background: #4b5563; border-color: #4b5563; color: #fff; }
     .chip-btn.wk-sat { background: #eff6ff; border-color: #bfdbfe; color: #1d4ed8; }
     .chip-btn.wk-sun { background: #fef2f2; border-color: #fecaca; color: #b91c1c; }
     .chip-btn.wk-sat.selected, .chip-btn.wk-sun.selected {
       background: var(--primary); border-color: var(--primary); color: #fff;
     }
 
-    /* スケジュール・出欠確認 一覧表 */
-    .schedule-table-wrap {
-      width: 100%; overflow-x: auto; border: 1px solid var(--border);
-      border-radius: 12px; background: #fff; box-sizing: border-box;
+    /* スケジュール画面（案A カード型タイムライン・直近出欠変更なし） */
+    .sch-primary-cta {
+      width: 100%;
+      background: var(--primary);
+      color: #fff;
+      padding: 14px 18px;
+      font-size: 15px;
+      border-radius: 999px;
+      box-shadow: 0 3px 10px rgba(0, 69, 38, 0.22);
+      margin-bottom: 10px;
     }
-    .schedule-table {
-      width: 100%; border-collapse: collapse; table-layout: fixed;
+    .sch-utility-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+      margin-bottom: 16px;
     }
-    .schedule-table thead th {
-      background: #f1f4f9; color: var(--text-muted); font-size: 12px; font-weight: 700;
-      padding: 8px 4px; border-bottom: 1.5px solid var(--border);
-      text-align: center; white-space: nowrap; line-height: 1.2; box-sizing: border-box;
+    .sch-util-tile {
+      background: var(--surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      padding: 11px 6px;
+      color: var(--text-main);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      font-size: 12px;
+      font-weight: 700;
+      text-align: center;
+      line-height: 1.25;
+      box-shadow: var(--shadow-card);
     }
-    .schedule-table thead th.col-info {
-      text-align: left; padding-left: 10px; width: auto;
+    .sch-util-tile svg { width: 19px; height: 19px; color: var(--primary); }
+
+    /* 次回の練習サマリーカード（閲覧・詳細展開専用、インライン出欠変更なし） */
+    .next-session-card {
+      background: var(--surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow-card);
+      cursor: pointer;
     }
-    .schedule-table thead th.col-ok { color: #137333; width: 2.5em; }
-    .schedule-table thead th.col-maybe { color: #b06000; width: 2.5em; }
-    .schedule-table thead th.col-ng { color: #c5221f; width: 2.5em; }
-    .schedule-table thead th.col-detail { width: 4.6em; }
-    .schedule-row {
-      border-bottom: 1px solid #e8eaed; cursor: pointer; transition: background 0.15s;
+    .next-session-band {
+      background: var(--primary-container);
+      color: #fff;
+      padding: 9px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
     }
-    .schedule-row:last-child { border-bottom: none; }
-    .schedule-row.is-today { background: #f3fbf5; }
-    .schedule-row.is-past { background: #fafafa; color: #70757a; }
-    .schedule-row.is-expanded { background: #f8fbff; }
-    .schedule-row td {
-      padding: 9px 4px; vertical-align: middle; box-sizing: border-box;
+    .next-session-band-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
     }
-    .schedule-row td.col-info {
-      padding: 9px 6px 9px 10px; text-align: left;
-      overflow-wrap: anywhere; word-break: normal; overflow: hidden;
+    .next-kicker-pill {
+      background: var(--court-lime);
+      color: var(--on-court-lime);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 9px;
+      border-radius: 999px;
+    }
+    .next-countdown {
+      font-size: 12px;
+      font-weight: 700;
+      color: #fff;
+    }
+    .next-session-body { padding: 14px 15px; }
+    .next-session-datetime {
+      font-size: 19px;
+      font-weight: 700;
+      line-height: 1.3;
+      color: var(--text-main);
+      margin-bottom: 4px;
+      font-variant-numeric: tabular-nums;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 4px 8px;
+    }
+    .next-session-venue {
+      font-size: 13.5px;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+    .next-session-venue svg { color: var(--primary); flex-shrink: 0; }
+    .next-att-strip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      background: var(--surface-low);
+      border-radius: 12px;
+      padding: 8px 11px;
+    }
+    .next-att-pills {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .att-tally-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      background: var(--surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 999px;
+      padding: 2px 9px;
+      font-size: 12px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+    }
+    .att-tally-pill.ok { color: var(--primary); }
+    .att-tally-pill.maybe { color: var(--secondary); }
+    .att-tally-pill.ng { color: var(--text-muted); }
+
+    /* 月見出し＆予定カード一覧 */
+    .sch-month-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin: 14px 2px 8px;
+    }
+    .sch-month-header:first-child { margin-top: 2px; }
+    .sch-month-sep-left {
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 7px;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+    .sch-month-badge {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      line-height: 1.35;
+      white-space: nowrap;
+    }
+    .sch-month-badge.is-current { background: var(--primary); color: #fff; }
+    .sch-month-badge.is-next { background: var(--surface-high); color: var(--primary); }
+    .sch-month-count {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+
+    .sch-card-list {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+    .sch-card {
+      background: var(--surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 13px 14px;
+      cursor: pointer;
+      transition: border-color 0.15s ease, background 0.15s ease;
+      box-shadow: var(--shadow-card);
+    }
+    .sch-card.is-today {
+      border-color: rgba(0, 69, 38, 0.45);
+      background: #f8fdf6;
+    }
+    .sch-card.is-past {
+      background: #f9fbf8;
+      opacity: 0.92;
+    }
+    .sch-card.is-expanded {
+      border-color: var(--primary);
+    }
+    .sch-card-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 5px;
     }
     .sch-line1 {
-      font-size: 13.5px; font-weight: 700; color: var(--text-main); line-height: 1.3;
-      display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 5px;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text-main);
+      line-height: 1.3;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 3px 7px;
+      font-variant-numeric: tabular-nums;
     }
-    .schedule-row.is-past .sch-line1 { color: #5f6368; }
-    .sch-time {
-      font-size: 12.5px; font-weight: 600; white-space: nowrap;
+    .sch-card.is-past .sch-line1 { color: var(--text-muted); }
+    .sch-time { font-size: 14px; font-weight: 700; white-space: nowrap; }
+    .sch-card-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
     }
-    .sch-line2 {
-      font-size: 12px; color: var(--text-muted); margin-top: 3px; line-height: 1.3;
-      display: flex; align-items: center; gap: 5px;
-      min-width: 0; overflow: hidden;
+    .sch-court-text {
+      font-size: 13px;
+      color: var(--text-muted);
+      min-width: 0;
+      overflow-wrap: anywhere;
+      line-height: 1.35;
     }
-    .sch-court {
-      flex: 0 0 auto; max-width: 100%;
-      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    .sch-counts-inline {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 12.5px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      flex-shrink: 0;
     }
-    .sch-memo {
-      flex: 0 1 auto; min-width: 0; box-sizing: border-box;
-      font-size: 11px; color: #5f6368; background: #f3f4f6;
-      padding: 1px 5px; border-radius: 5px; line-height: 1.3;
-      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    .sch-memo-row {
+      margin-top: 7px;
+    }
+    .sch-memo-pill {
+      display: inline-block;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--secondary-text);
+      background: var(--secondary-bg);
+      padding: 2px 9px;
+      border-radius: 8px;
+      line-height: 1.4;
+      overflow-wrap: anywhere;
     }
     .sch-today-tag {
-      font-size: 10px; font-weight: 700; background: #34a853; color: #fff;
-      padding: 1px 5px; border-radius: 999px; white-space: nowrap;
+      font-size: 10.5px;
+      font-weight: 700;
+      background: var(--court-lime);
+      color: var(--on-court-lime);
+      padding: 1px 7px;
+      border-radius: 999px;
+      white-space: nowrap;
     }
-    .dow-sat { color: #1a73e8; }
-    .dow-sun { color: #d93025; }
-    .schedule-row td.col-cnt {
-      text-align: center; font-size: 14px; font-weight: 700; white-space: nowrap;
-      padding: 9px 3px; font-variant-numeric: tabular-nums;
+    .dow-sat { color: #1958b7; }
+    .dow-sun { color: #ba1a1a; }
+    .cnt-ok { color: var(--primary); }
+    .cnt-maybe { color: var(--secondary); }
+    .cnt-ng { color: var(--text-muted); }
+    .cnt-zero { color: #9ea89e; font-weight: 500; }
+    .sch-expand-hint {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--primary);
+      white-space: nowrap;
     }
-    .cnt-ok { color: #137333; }
-    .cnt-maybe { color: #b06000; }
-    .cnt-ng { color: #c5221f; }
-    .cnt-zero { color: #b0b5ba; font-weight: 500; }
-    .schedule-row td.col-detail {
-      text-align: center; white-space: nowrap; padding: 9px 7px 9px 3px;
+
+    /* 過去分トグル・月別バー */
+    .past-events-panel {
+      background: var(--surface-low);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 11px;
+      margin-bottom: 12px;
     }
-    .sch-detail-btn {
-      padding: 5px 8px; border-radius: 8px; font-size: 11px; font-weight: 700;
-      background: #e8f0fe; color: var(--primary); border: 1px solid #aecbfa;
-      line-height: 1.2; white-space: nowrap;
+    .past-month-bar { display: flex; align-items: center; gap: 6px; margin-bottom: 10px; }
+    .past-month-step-btn {
+      flex: 0 0 auto;
+      background: var(--surface);
+      color: var(--primary);
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      padding: 7px 11px;
+      font-size: 13px;
+      font-weight: 700;
+      min-width: 38px;
     }
-    .sch-detail-btn.open {
-      background: var(--primary); color: #fff; border-color: var(--primary);
+    .past-month-step-btn:disabled {
+      background: var(--surface-container);
+      color: #9ea89e;
+      cursor: not-allowed;
+      transform: none;
     }
-    .schedule-detail-row td {
-      padding: 0 10px 12px 10px; background: #f8fbff;
-      border-bottom: 1.5px solid #dbeafe;
+    .past-month-select {
+      flex: 1 1 0;
+      min-width: 0;
+      width: auto !important;
+      margin-bottom: 0 !important;
+      padding: 7px 10px !important;
+      font-size: 13.5px !important;
+      font-weight: 700;
+      background: var(--surface) !important;
+      border-radius: 10px !important;
     }
-    /* === v4.9.08 スケジュール一覧 過去分の表示/非表示トグル === */
+    .past-month-single-label {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+      padding: 2px 4px;
+    }
+    .schedule-section-label {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--primary);
+      margin: 6px 2px 8px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
     button.past-toggle-btn {
-      width: 100%; margin: 0 0 8px 0; padding: 7px 12px; border-radius: 10px;
-      font-size: 12.5px; font-weight: 600; background: #f8f9fa; color: var(--text-muted);
-      border: 1px dashed var(--border);
+      width: 100%;
+      margin: 0 0 10px;
+      padding: 10px 14px;
+      border-radius: 14px;
+      font-size: 12.5px;
+      font-weight: 700;
+      background: var(--surface-low);
+      color: var(--text-muted);
+      border: 1px solid var(--border-subtle);
     }
-    button.past-toggle-btn.open {
-      background: #fff; border-style: solid;
-    }
+    button.past-toggle-btn.open { background: var(--surface); color: var(--primary); }
     .schedule-all-past-note {
-      text-align: center; padding: 16px 14px; background: #f8f9fa; border: 1px dashed var(--border);
-      border-radius: 12px; color: var(--text-muted); font-size: 13px; line-height: 1.6; margin-bottom: 8px;
+      text-align: center;
+      padding: 18px 14px;
+      background: var(--surface);
+      border: 1px dashed var(--border);
+      border-radius: var(--radius-md);
+      color: var(--text-muted);
+      font-size: 13px;
+      line-height: 1.6;
+      margin-bottom: 10px;
     }
 
-    /* 開催日の編集・削除 専用画面用リスト */
+    .att-month-sep {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4px 8px;
+      background: var(--surface-low);
+      color: var(--primary);
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      padding: 6px 10px;
+      margin: 12px 0 8px;
+      font-size: 12.5px;
+      font-weight: 700;
+      line-height: 1.3;
+    }
+    .att-month-sep:first-child { margin-top: 0; }
+    .att-summary-bar {
+      font-size: 12px;
+      font-weight: 700;
+      padding: 8px 11px;
+      border-radius: 10px;
+      margin-bottom: 10px;
+      line-height: 1.45;
+    }
+    .att-summary-bar.has-unanswered {
+      background: var(--secondary-bg);
+      color: var(--secondary-text);
+    }
+    .att-summary-bar.all-answered {
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+    .lobby-deeplink-notice {
+      background: var(--primary-soft);
+      border: 1.5px solid rgba(0, 69, 38, 0.3);
+      color: var(--primary);
+      border-radius: 12px;
+      padding: 10px 12px;
+      margin-bottom: 12px;
+      font-size: 12.5px;
+      font-weight: 700;
+      line-height: 1.5;
+      overflow-wrap: anywhere;
+    }
+
+    /* 開催日の編集・削除リスト */
     .manage-event-item {
-      background: #fff; border: 1px solid var(--border); border-left: 4px solid var(--primary);
-      border-radius: 12px; padding: 10px 12px; margin-bottom: 8px;
-      display: flex; align-items: center; justify-content: space-between; gap: 8px;
-      box-sizing: border-box;
+      background: var(--surface);
+      border: 1px solid var(--border-subtle);
+      border-left: 4px solid var(--primary);
+      border-radius: 14px;
+      padding: 11px 12px;
+      margin-bottom: 9px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
     }
-    .manage-event-item.is-past { border-left-color: #9aa0a6; background: #fafafa; }
-    .manage-event-info {
-      flex: 1 1 0; min-width: 0; overflow-wrap: anywhere; word-break: normal;
-    }
-    .manage-event-btns {
-      flex: 0 0 auto; display: flex; flex-direction: column; gap: 5px;
-    }
+    .manage-event-item.is-past { border-left-color: #9ea89e; background: #f9fbf8; }
+    .manage-event-info { flex: 1 1 0; min-width: 0; overflow-wrap: anywhere; }
+    .manage-event-btns { flex: 0 0 auto; display: flex; flex-direction: column; gap: 6px; }
     .event-memo-inline {
-      font-size: 11.5px; color: #444; background: #f3f4f6;
-      padding: 1px 6px; border-radius: 6px; line-height: 1.35;
-      overflow-wrap: anywhere; word-break: normal;
+      font-size: 11.5px;
+      color: var(--secondary-text);
+      background: var(--secondary-bg);
+      padding: 1px 7px;
+      border-radius: 6px;
+      line-height: 1.35;
+      overflow-wrap: anywhere;
     }
 
+    /* 詳細パネル・参加者タグ */
     .event-detail-panel {
-      margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--border);
-      font-size: 13px; line-height: 1.5;
+      margin-top: 11px;
+      padding-top: 11px;
+      border-top: 1px solid var(--border-subtle);
+      font-size: 13px;
+      line-height: 1.5;
     }
     .att-detail-group { margin-bottom: 8px; }
     .att-detail-title { font-weight: 700; font-size: 12px; margin-bottom: 4px; }
     .att-member-tags { display: flex; flex-wrap: wrap; gap: 5px; }
     .att-member-tag {
-      display: inline-block; padding: 3px 8px; border-radius: 8px; font-size: 12px;
-      background: #f1f3f4; color: var(--text-main); max-width: 100%;
-      overflow-wrap: anywhere; word-break: normal; line-height: 1.35;
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 12px;
+      background: var(--surface-container);
+      color: var(--text-main);
+      max-width: 100%;
+      overflow-wrap: anywhere;
+      line-height: 1.35;
     }
-    .att-member-tag.ok { background: #e6f4ea; color: #137333; }
-    .att-member-tag.maybe { background: #fef7e0; color: #9a5700; }
-    .att-member-tag.ng { background: #fce8e6; color: #b3261e; }
+    .att-member-tag.ok { background: #e6f4ea; color: #0d5c2b; font-weight: 600; }
+    .att-member-tag.maybe { background: var(--secondary-bg); color: var(--secondary-text); }
+    .att-member-tag.ng { background: var(--danger-bg); color: var(--danger-text); }
 
-    /* モーダル共通（スマホ文字大設定でもスクロール可能＆見切れ防止） */
+    /* モーダル共通 */
     .tm-modal-overlay {
-      position: fixed; inset: 0; background: rgba(0,0,0,0.58); z-index: 1100;
-      display: none; align-items: center; justify-content: center;
-      padding: 12px; box-sizing: border-box;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 30, 20, 0.56);
+      backdrop-filter: blur(2px);
+      z-index: 1100;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 12px;
     }
     .tm-modal-card {
-      width: 100%; max-width: 520px; max-height: 90vh; overflow-y: auto;
-      background: #fff; border-radius: 16px; padding: 18px 16px;
-      box-shadow: 0 8px 30px rgba(0,0,0,0.22); position: relative;
-      box-sizing: border-box; text-align: left;
+      width: 100%;
+      max-width: 520px;
+      max-height: 90vh;
+      overflow-y: auto;
+      background: var(--surface);
+      border-radius: var(--radius-lg);
+      padding: 18px 16px;
+      box-shadow: 0 14px 40px rgba(0, 35, 18, 0.25);
+      position: relative;
+      text-align: left;
     }
     .tm-modal-header {
-      display: flex; justify-content: space-between; align-items: center; gap: 8px;
-      margin-bottom: 12px; padding-bottom: 8px; border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 12px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border-subtle);
     }
     .tm-modal-title {
-      margin: 0; font-size: 16px; font-weight: 700; color: var(--primary);
-      flex: 1; min-width: 0; overflow-wrap: anywhere; line-height: 1.35;
+      margin: 0;
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--primary);
+      flex: 1;
+      min-width: 0;
+      overflow-wrap: anywhere;
+      line-height: 1.35;
     }
     .tm-modal-close {
-      background: transparent; color: var(--text-muted); border: none;
-      font-size: 24px; padding: 0 6px; line-height: 1; flex-shrink: 0;
+      background: var(--surface-low);
+      color: var(--text-muted);
+      border: none;
+      width: 32px;
+      height: 32px;
+      border-radius: 999px;
+      font-size: 20px;
+      padding: 0;
+      line-height: 1;
+      flex-shrink: 0;
     }
 
-    /* ステップインジケータ */
+    /* ステップウィザード＆ミニカレンダー */
     .wizard-steps {
-      display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 4px; margin-bottom: 12px;
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 4px;
+      margin-bottom: 12px;
     }
     .wizard-step-tab {
-      background: #f1f3f4; color: var(--text-muted); border: 1px solid var(--border);
-      border-radius: 10px; padding: 7px 4px; font-size: 11px; font-weight: 700;
-      text-align: center; cursor: pointer; line-height: 1.25;
-      overflow-wrap: anywhere; word-break: normal; box-sizing: border-box;
+      background: var(--surface-low);
+      color: var(--text-muted);
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      padding: 7px 4px;
+      font-size: 11px;
+      font-weight: 700;
+      text-align: center;
+      cursor: pointer;
+      line-height: 1.25;
+      overflow-wrap: anywhere;
     }
-    .wizard-step-tab.active {
-      background: var(--primary); color: #fff; border-color: var(--primary);
-    }
-    .wizard-step-tab.done {
-      background: #e8f0fe; color: var(--primary); border-color: #aecbfa;
-    }
+    .wizard-step-tab.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .wizard-step-tab.done { background: var(--primary-soft); color: var(--primary); border-color: rgba(0, 69, 38, 0.3); }
     .wizard-preview-bar {
-      background: #f8f9fa; border: 1px solid var(--border); border-radius: 10px;
-      padding: 8px 10px; margin-bottom: 12px; font-size: 12px; line-height: 1.45;
-      color: var(--text-main); overflow-wrap: anywhere; word-break: normal;
+      background: var(--surface-low);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 9px 11px;
+      margin-bottom: 12px;
+      font-size: 12px;
+      line-height: 1.45;
+      color: var(--text-main);
+      overflow-wrap: anywhere;
     }
-
-    /* ミニカレンダー */
-    .cal-header {
-      display: flex; justify-content: space-between; align-items: center;
-      gap: 6px; margin-bottom: 8px;
-    }
-    .cal-grid {
-      display: grid; grid-template-columns: repeat(7, minmax(0, 1fr));
-      gap: 4px; text-align: center;
-    }
+    .cal-header { display: flex; justify-content: space-between; align-items: center; gap: 6px; margin-bottom: 8px; }
+    .cal-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; text-align: center; }
     .cal-dow { font-size: 11px; font-weight: 700; padding: 4px 0; color: var(--text-muted); }
     .cal-cell {
-      background: #f8f9fa; color: var(--text-main); border: 1px solid transparent;
-      border-radius: 8px; padding: 7px 2px; font-size: 13px; font-weight: 600;
-      cursor: pointer; position: relative; min-height: 36px;
-      display: flex; flex-direction: column; align-items: center; justify-content: center;
-      box-sizing: border-box; line-height: 1.2;
+      background: var(--surface-low);
+      color: var(--text-main);
+      border: 1px solid transparent;
+      border-radius: 10px;
+      padding: 7px 2px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      position: relative;
+      min-height: 36px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      line-height: 1.2;
     }
     .cal-cell.empty { background: transparent; cursor: default; }
-    .cal-cell.sat { color: #1a73e8; background: #f0f6ff; }
-    .cal-cell.sun { color: #d93025; background: #fff4f3; }
-    .cal-cell.today { border-color: var(--success); }
-    .cal-cell.selected {
-      background: var(--primary) !important; color: #fff !important;
-      border-color: var(--primary-dark) !important;
-    }
-    .cal-dot {
-      width: 5px; height: 5px; border-radius: 50%; background: var(--success);
-      margin-top: 2px;
-    }
-    .cal-cell.selected .cal-dot { background: #fff; }
+    .cal-cell.sat { color: #1958b7; background: #eef4ff; }
+    .cal-cell.sun { color: #ba1a1a; background: #fff1f0; }
+    .cal-cell.today { border-color: var(--primary); }
+    .cal-cell.selected { background: var(--primary) !important; color: #fff !important; border-color: var(--primary) !important; }
+    .cal-dot { width: 5px; height: 5px; border-radius: 50%; background: var(--primary); margin-top: 2px; }
+    .cal-cell.selected .cal-dot { background: var(--court-lime); }
 
-    /* 時間プリセット・コート番号グリッド */
-    .time-preset-grid {
-      display: grid; grid-template-columns: repeat(auto-fill, minmax(112px, 1fr));
-      gap: 8px; margin-bottom: 12px;
-    }
-    .court-num-grid {
-      display: grid; grid-template-columns: repeat(auto-fill, minmax(52px, 1fr));
-      gap: 6px; margin-top: 6px;
-    }
+    .time-preset-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(112px, 1fr)); gap: 8px; margin-bottom: 12px; }
+    .court-num-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(52px, 1fr)); gap: 6px; margin-top: 6px; }
     .court-num-btn {
-      background: #f1f3f4; color: var(--text-main); border: 1.5px solid var(--border);
-      border-radius: 10px; padding: 9px 4px; font-size: 13px; font-weight: 700;
-      cursor: pointer; text-align: center; line-height: 1.2; box-sizing: border-box;
+      background: var(--surface-low);
+      color: var(--text-main);
+      border: 1.5px solid var(--border-subtle);
+      border-radius: 10px;
+      padding: 9px 4px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: center;
     }
-    .court-num-btn.selected {
-      background: var(--primary); color: #fff; border-color: var(--primary);
-    }
+    .court-num-btn.selected { background: var(--primary); color: #fff; border-color: var(--primary); }
 
-    /* 出欠入力行（コンパクト） */
+    /* 出欠入力行 */
     .att-input-row {
-      background: #f8f9fa; border: 1px solid var(--border); border-radius: 12px;
-      padding: 9px 10px; margin-bottom: 8px; box-sizing: border-box;
+      background: var(--surface-low);
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      padding: 10px 11px;
+      margin-bottom: 8px;
     }
-    .att-choice-group {
-      display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-top: 7px;
-    }
+    .att-choice-group { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-top: 8px; }
     .att-choice-btn {
-      flex: 1 1 60px; min-width: 54px; padding: 7px 6px; border-radius: 10px;
-      font-size: 16px; font-weight: 800; border: 2px solid var(--border);
-      background: #fff; color: var(--text-muted); cursor: pointer; line-height: 1.2;
+      flex: 1 1 60px;
+      min-width: 54px;
+      padding: 8px 6px;
+      border-radius: 12px;
+      font-size: 16px;
+      font-weight: 800;
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      color: var(--text-muted);
+      cursor: pointer;
+      line-height: 1.2;
     }
-    .att-choice-btn.sel-ok { background: #34a853; border-color: #34a853; color: #fff; }
-    .att-choice-btn.sel-maybe { background: #f59e0b; border-color: #f59e0b; color: #fff; }
-    .att-choice-btn.sel-ng { background: #ea4335; border-color: #ea4335; color: #fff; }
+    .att-choice-btn.sel-ok { background: var(--primary); border-color: var(--primary); color: #fff; }
+    .att-choice-btn.sel-maybe { background: var(--secondary); border-color: var(--secondary); color: #fff; }
+    .att-choice-btn.sel-ng { background: var(--danger); border-color: var(--danger); color: #fff; }
 
-    /* フォロー用テキストエリア */
     .followup-textarea {
-      width: 100%; box-sizing: border-box; border: 2px solid var(--border);
-      border-radius: 10px; padding: 12px; font-size: 14px; line-height: 1.55;
-      font-family: 'Noto Sans JP', sans-serif; min-height: 200px; resize: vertical;
-      background: #fafafa; color: var(--text-main);
+      width: 100%;
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      font-size: 14px;
+      line-height: 1.55;
+      font-family: inherit;
+      min-height: 200px;
+      resize: vertical;
+      background: var(--surface);
+      color: var(--text-main);
     }
 
-    /* 本日出欠自動反映バナー */
+    /* 本日出欠自動反映バナー＆開催コート欄 */
     .today-setup-banner {
-      background: #e6f4ea; border: 1.5px solid #34a853; border-radius: 12px;
-      padding: 10px 12px; margin-bottom: 14px; font-size: 12px; color: #137333;
-      line-height: 1.45; overflow-wrap: anywhere; word-break: normal;
+      background: var(--surface-low);
+      border: 1.5px solid rgba(0, 69, 38, 0.3);
+      border-radius: 14px;
+      padding: 11px 12px;
+      margin-bottom: 12px;
+      font-size: 12px;
+      color: var(--primary);
+      line-height: 1.45;
+      overflow-wrap: anywhere;
     }
     .select-disabled {
-      background: #e9ecef !important;
-      color: #9aa0a6 !important;
-      border-color: #d1d5db !important;
+      background: var(--surface-container) !important;
+      color: #8f9a8f !important;
+      border-color: var(--border-subtle) !important;
       cursor: not-allowed !important;
       opacity: 0.72;
     }
@@ -559,46 +1844,41 @@
       gap: 8px;
       margin-bottom: 12px;
     }
-    .setup-header-row h3 {
-      margin: 0;
-    }
+    .setup-header-row h3 { margin: 0; font-size: 17px; color: var(--text-main); }
     .btn-reset-slots {
-      background: #f3f4f6;
-      color: #4b5563;
-      border: 1px solid #d1d5db;
-      border-radius: 14px;
-      padding: 6px 11px;
-      font-size: 11.5px;
+      background: var(--surface-low);
+      color: var(--text-muted);
+      border: 1px solid var(--border-subtle);
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 12px;
       font-weight: 700;
-      line-height: 1.25;
       white-space: nowrap;
     }
-    .btn-reset-slots:active {
-      background: #e5e7eb;
-    }
-    .stats-filter-row {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: flex-end;
-      align-items: center;
+
+    /* 戦績フィルタ（すっきり2×2チップ風セレクト） */
+    .stats-filter-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 8px;
-      margin-bottom: 10px;
+      margin-bottom: 14px;
     }
-    .stats-filter-row select {
-      width: auto;
-      flex: 1 1 125px;
-      max-width: 210px;
-      padding: 6px 8px;
-      font-size: 12px;
+    .stats-filter-grid select {
       margin-bottom: 0;
+      padding: 9px 10px;
+      font-size: 13px;
+      font-weight: 700;
+      background: var(--surface-low);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
     }
     .affinity-note {
-      font-size: 11px;
+      font-size: 11.5px;
       color: var(--text-muted);
-      background: #fff;
-      border: 1px solid #e5e7eb;
-      border-radius: 8px;
-      padding: 7px 9px;
+      background: var(--surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      padding: 8px 10px;
       margin-bottom: 10px;
       line-height: 1.45;
     }
@@ -610,48 +1890,19 @@
       margin-top: 2px;
       white-space: nowrap;
     }
-    /* === v4.9.07 コート・サーフェイス横並び入力 & 組合せ生成画面コート欄 === */
-    .court-surface-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      align-items: stretch;
-    }
-    .court-surface-row input[type="text"] {
-      flex: 1.45 1 135px;
-      min-width: 0;
-      margin-bottom: 0;
-      padding: 11px;
-      font-size: 15px;
-    }
-    .court-surface-row select {
-      flex: 1 1 110px;
-      min-width: 0;
-      margin-bottom: 0;
-      padding: 10px 8px;
-      font-size: 14px;
-    }
+
+    .court-surface-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: stretch; }
+    .court-surface-row input[type="text"] { flex: 1.45 1 135px; min-width: 0; margin-bottom: 0; padding: 10px 11px; font-size: 15px; }
+    .court-surface-row select { flex: 1 1 110px; min-width: 0; margin-bottom: 0; padding: 10px 8px; font-size: 14px; }
     .setup-court-box {
-      background: #f8f9fa;
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 8px 12px;
+      background: var(--surface-low);
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      padding: 10px 12px;
       margin-bottom: 12px;
-      box-sizing: border-box;
     }
-    .setup-court-summary-row {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 6px 8px;
-    }
-    .setup-court-label {
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--text-muted);
-      white-space: nowrap;
-      flex-shrink: 0;
-    }
+    .setup-court-summary-row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; }
+    .setup-court-label { font-size: 12px; font-weight: 700; color: var(--text-muted); white-space: nowrap; flex-shrink: 0; }
     .setup-court-summary-val {
       flex: 1 1 100px;
       min-width: 0;
@@ -663,43 +1914,20 @@
       font-weight: 700;
       color: var(--text-main);
       overflow-wrap: anywhere;
-      word-break: normal;
       line-height: 1.35;
     }
-    .setup-court-unset {
-      font-size: 13px;
-      font-weight: 500;
-      color: var(--text-muted);
-    }
-    .setup-court-edit-toggle {
-      margin-left: auto;
-      flex-shrink: 0;
-      padding: 5px 11px;
-      font-size: 12px;
-      white-space: nowrap;
-    }
-    .setup-court-edit-panel {
-      margin-top: 8px;
-      padding-top: 8px;
-      border-top: 1px dashed var(--border);
-    }
-    .setup-court-chips {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      margin-top: 8px;
-    }
-    .setup-court-chips .chip-btn {
-      padding: 5px 10px;
-      font-size: 12px;
-    }
+    .setup-court-unset { font-size: 13px; font-weight: 500; color: var(--text-muted); }
+    .setup-court-edit-toggle { margin-left: auto; flex-shrink: 0; padding: 5px 11px; font-size: 12px; white-space: nowrap; }
+    .setup-court-edit-panel { margin-top: 8px; padding-top: 8px; border-top: 1px dashed var(--border); }
+    .setup-court-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+    .setup-court-chips .chip-btn { padding: 5px 10px; font-size: 12px; }
     .btn-today-sync {
       flex-shrink: 0;
-      background: #fff;
+      background: var(--surface);
       color: var(--primary);
-      border: 2px solid var(--primary);
-      border-radius: 14px;
-      padding: 6px 11px;
+      border: 1.5px solid var(--primary);
+      border-radius: 12px;
+      padding: 6px 10px;
       display: inline-flex;
       flex-direction: column;
       align-items: center;
@@ -709,152 +1937,85 @@
       text-align: center;
       white-space: nowrap;
     }
-    .btn-today-sync-main {
-      font-size: 12px;
-      font-weight: 700;
-    }
-    .btn-today-sync-sub {
-      font-size: 10px;
-      font-weight: 600;
-      opacity: 0.9;
-    }
+    .btn-today-sync-main { font-size: 12px; font-weight: 700; }
+    .btn-today-sync-sub { font-size: 10px; font-weight: 600; opacity: 0.9; }
 
-    /* === v5.0.0 メンバー登録・音声テスト・修正モーダルUI === */
-    .member-add-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      align-items: stretch;
-      margin-bottom: 8px;
-    }
-    .member-add-row input[type="text"] {
-      flex: 1 1 160px;
-      min-width: 0;
-      width: auto;
-      margin-bottom: 0;
-    }
-    .member-add-btn {
-      flex: 0 0 auto;
-      white-space: nowrap;
-      padding: 12px 18px;
-    }
-    .member-add-reading-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      align-items: center;
-    }
-    .member-add-reading-row input[type="text"] {
-      flex: 1 1 150px;
-      min-width: 0;
-      width: auto;
-      margin-bottom: 0;
-      padding: 10px 12px;
-      font-size: 16px;
-    }
-    .member-add-reading-row .speak-test-btn {
-      flex: 0 0 auto;
-      padding: 10px 12px;
-      font-size: 12px;
-      border-radius: 20px;
-      white-space: nowrap;
-    }
+    /* メンバー登録・音声テスト・修正モーダル */
+    .member-add-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: stretch; margin-bottom: 8px; }
+    .member-add-row input[type="text"] { flex: 1 1 160px; min-width: 0; width: auto; margin-bottom: 0; }
+    .member-add-btn { flex: 0 0 auto; white-space: nowrap; padding: 12px 18px; }
+    .member-add-reading-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .member-add-reading-row input[type="text"] { flex: 1 1 150px; min-width: 0; width: auto; margin-bottom: 0; padding: 10px 12px; font-size: 16px; }
+    .member-add-reading-row .speak-test-btn { flex: 0 0 auto; padding: 10px 12px; font-size: 12px; border-radius: 999px; white-space: nowrap; }
     .member-list-item {
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 8px;
       flex-wrap: wrap;
-      background: #fff;
-      padding: 8px 12px;
-      border-radius: 12px;
-      border: 1px solid #ddd;
-      box-sizing: border-box;
+      background: var(--surface-low);
+      padding: 10px 12px;
+      border-radius: 14px;
+      border: 1px solid var(--border-subtle);
     }
-    .member-list-name {
-      font-weight: 700;
-      flex: 1 1 80px;
-      min-width: 0;
-      overflow-wrap: anywhere;
-      word-break: normal;
-      line-height: 1.4;
-    }
-    .member-list-btns {
-      display: flex;
-      gap: 5px;
-      flex-wrap: wrap;
-      flex-shrink: 0;
-      margin-left: auto;
-      max-width: 100%;
-    }
-    .member-list-btns button.small {
-      padding: 6px 9px;
-      font-size: 11.5px;
-      white-space: nowrap;
-    }
-    .member-edit-field {
-      margin-bottom: 12px;
-    }
-    .member-edit-field label {
-      display: block;
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--text-muted);
-      margin-bottom: 5px;
-    }
-    .member-edit-field input[type="text"] {
-      margin-bottom: 0;
-    }
-    .member-edit-test-row {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 8px;
-    }
-    .member-edit-test-row .speak-test-btn {
-      padding: 8px 14px;
-      font-size: 13px;
-      border-radius: 20px;
-    }
-    .reading-help-note {
-      font-size: 11px;
-      color: var(--text-muted);
-      margin-top: 6px;
-      line-height: 1.45;
-      overflow-wrap: anywhere;
-      word-break: normal;
-    }
+    .member-list-name-wrap { flex: 1 1 90px; min-width: 0; }
+    .member-list-name { font-weight: 700; font-size: 14.5px; overflow-wrap: anywhere; line-height: 1.35; display: block; }
+    .member-list-reading { font-size: 11.5px; color: var(--text-muted); margin-top: 1px; display: block; }
+    .member-list-btns { display: flex; gap: 5px; flex-wrap: wrap; flex-shrink: 0; margin-left: auto; max-width: 100%; }
+    .member-list-btns button.small { padding: 6px 10px; font-size: 11.5px; white-space: nowrap; }
+    .member-edit-field { margin-bottom: 12px; }
+    .member-edit-field label { display: block; font-size: 12px; font-weight: 700; color: var(--text-muted); margin-bottom: 5px; }
+    .member-edit-field input[type="text"] { margin-bottom: 0; }
+    .member-edit-test-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .member-edit-test-row .speak-test-btn { padding: 8px 14px; font-size: 13px; border-radius: 999px; }
+    .reading-help-note { font-size: 11px; color: var(--text-muted); margin-top: 6px; line-height: 1.45; overflow-wrap: anywhere; }
     .reading-error-msg {
       font-size: 12px;
       font-weight: 700;
       color: var(--danger-text);
       background: var(--danger-bg);
-      border: 1px solid #f5c2c7;
-      border-radius: 8px;
-      padding: 6px 10px;
+      border: 1px solid rgba(186, 26, 26, 0.25);
+      border-radius: 10px;
+      padding: 7px 10px;
       margin-top: 8px;
       line-height: 1.45;
       overflow-wrap: anywhere;
-      word-break: normal;
     }
-    input[type="text"].input-error {
-      border-color: var(--danger) !important;
-      background: #fff5f5 !important;
-    }
+    input[type="text"].input-error { border-color: var(--danger) !important; background: #fff5f5 !important; }
     button.speak-test-btn {
-      background: #e8f0fe;
+      background: var(--surface);
       color: var(--primary);
-      border: 1px solid #aecbfa;
+      border: 1px solid var(--border);
       font-weight: 700;
       max-width: 100%;
       overflow-wrap: anywhere;
     }
-    button.speak-test-btn.speaking {
-      background: var(--danger);
-      color: #fff;
-      border-color: var(--danger);
-    }
+    button.speak-test-btn.speaking { background: var(--danger); color: #fff; border-color: var(--danger); }
 
+    /* バナー（画面の流れを妨げない自然なカード収め） */
+    .promo-banner-wrap {
+      display: block;
+      text-decoration: none;
+      background: var(--surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 8px;
+      margin-top: 12px;
+      margin-bottom: 12px;
+      box-shadow: var(--shadow-card);
+    }
+    .promo-banner-wrap img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 10px;
+    }
+    .stats-day-item {
+      padding: 11px 0;
+      border-bottom: 1px solid var(--surface-container);
+      font-size: 13px;
+    }
+    .stats-day-item:last-child { border-bottom: none; }
   </style>
   <script>
     const isTestEnv = /\/test\.html?$/i.test(window.location.pathname);
@@ -908,7 +2069,7 @@
 
         navigator.serviceWorker.register('sw.js')
           .then(reg => {
-            console.log('v5.0.02 PWA Registered!');
+            console.log('v5.1.00 PWA Registered!');
             reg.addEventListener('updatefound', () => {
               const installingWorker = reg.installing;
               installingWorker.addEventListener('statechange', () => {
@@ -927,7 +2088,7 @@
     window.addEventListener('DOMContentLoaded', () => {
       const headerTitle = document.getElementById('headerTitle');
       if (headerTitle && isTestEnv) {
-        headerTitle.innerHTML = '🎾TenniMatch v5.0.02 <span class="env-badge">試験環境</span>';
+        headerTitle.innerHTML = '🎾TenniMatch v5.1.00 <span class="env-badge">試験環境</span>';
       }
     });
   </script>
@@ -935,63 +2096,173 @@
 <body>
 
 <header>
-  <div id="headerTitle">🎾TenniMatch v5.0.02</div>
-  <div id="roomInfo" style="display:none;">
-    <span>部屋: <strong id="roomIdDisplay">---</strong></span>
-    <button class="small outline" onclick="openShareModal()">🔗URLの共有</button>
+  <div class="header-inner">
+    <div class="header-brand-group">
+      <span class="brand-mark" aria-hidden="true">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+          <circle cx="12" cy="12" r="9"></circle>
+          <path d="M5.5 6.5c3 2.5 3 8.5 0 11M18.5 6.5c-3 2.5-3 8.5 0 11"></path>
+        </svg>
+      </span>
+      <div id="headerTitle">🎾TenniMatch v5.1.00</div>
+    </div>
+    <div id="roomInfo" style="display:none;">
+      <span class="room-pill" title="現在の部屋"><span class="room-pill-dot"></span><strong id="roomIdDisplay">---</strong></span>
+      <button type="button" class="header-share-btn" onclick="openShareModal()" aria-label="URLの共有">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"></path>
+          <polyline points="16 6 12 2 8 6"></polyline>
+          <line x1="12" y1="2" x2="12" y2="15"></line>
+        </svg>
+        <span>共有</span>
+      </button>
+    </div>
   </div>
 </header>
 
 <!-- 各種画面 -->
 <div id="screen-lobby" class="screen active">
-  <div class="card" style="text-align: center;">
-    <h2 style="color: var(--primary); margin-top: 0;">🎾 TenniMatch ロビー</h2>
-    <div id="lobbyAutoLoginBox" style="display:none; padding: 24px 12px; color: var(--text-muted); font-size: 14px; line-height: 1.7;">
-      <div id="lobbyAutoLoginMsg" style="font-weight: 700; color: var(--primary);">⏳ 部屋へ自動入室中...</div>
+  <div class="card">
+    <div class="lobby-hero">
+      <span class="lobby-hero-kicker">TENNIS CIRCLE TOOL</span>
+      <h2>TenniMatch ロビー</h2>
+      <p>サークル専用の部屋を作成するか、共有された部屋名とパスワードで入室してください。</p>
+    </div>
+    <div id="lobbyAutoLoginBox" style="display:none; padding: 24px 12px; text-align:center; color: var(--text-muted); font-size: 14px; line-height: 1.7;">
+      <div id="lobbyAutoLoginMsg" style="font-weight: 700; color: var(--primary);">部屋へ自動入室しています...</div>
     </div>
     <div id="lobbyFormArea">
-      <p style="font-size: 12px; color: var(--text-muted);">部屋を作成するか、既存の部屋に入室してください。</p>
-
-      <div style="margin-top: 20px; text-align: left; background: #f8f9fa; padding: 15px; border-radius: 12px; border: 1px solid var(--border);">
-        <h3 style="margin-top:0; font-size:15px;">🚪 既存の部屋に入る</h3>
+      <div class="lobby-panel">
+        <h3>既存の部屋に入る</h3>
         <div id="lobbyDeepLinkNotice" class="lobby-deeplink-notice" style="display:none;"></div>
         <form onsubmit="event.preventDefault(); handleJoinRoom();">
           <input type="text" id="joinRoomId" name="username" autocomplete="username" placeholder="部屋名を入力">
           <input type="password" id="joinRoomPw" name="password" autocomplete="current-password" placeholder="パスワードを入力">
-          <button type="submit" class="secondary" style="width:100%;">入室する</button>
+          <button type="submit" style="width:100%;">入室する</button>
         </form>
       </div>
 
-      <div style="margin-top: 20px; text-align: left; background: #f8f9fa; padding: 15px; border-radius: 12px; border: 1px solid var(--border);">
-        <h3 style="margin-top:0; font-size:15px;">🆕 新しく部屋を作る</h3>
-        <input type="text" id="newRoomId" placeholder="希望の部屋名 (空欄で自動生成)">
-        <input type="password" id="newRoomPw" placeholder="パスワードを設定 (必須)">
-        <p style="font-size: 11px; color: var(--danger-text); font-weight: bold; margin-top: -8px; margin-bottom: 12px;">※部屋毎に共通です。メンバーに共有できるパスワードにして下さい。</p>
-        <button onclick="handleCreateRoom()" style="width:100%;">✨ 部屋を作成</button>
+      <div class="lobby-panel">
+        <h3>新しく部屋を作る</h3>
+        <input type="text" id="newRoomId" placeholder="希望の部屋名（空欄で自動生成）">
+        <input type="password" id="newRoomPw" placeholder="パスワードを設定（必須）">
+        <p style="font-size: 11.5px; color: var(--secondary-text); font-weight: 700; margin-top: -6px; margin-bottom: 12px; line-height: 1.45;">※部屋ごとに共通です。メンバーに共有できるパスワードにしてください。</p>
+        <button type="button" class="outline-primary" onclick="handleCreateRoom()" style="width:100%;">部屋を作成する</button>
       </div>
 
-      <button class="outline" onclick="shareFromLobby()" style="width:100%; margin-top: 20px;">🔗 URLの共有</button>
+      <button type="button" class="outline" onclick="shareFromLobby()" style="width:100%; margin-top: 6px;">ツールのURLを共有</button>
     </div>
   </div>
 </div>
 
-<div id="screen-menu" class="screen">
-  <div class="card" style="text-align: center;">
-    <h2>メインメニュー</h2>
-    <div style="display: flex; flex-direction: column; gap: 12px; margin-top: 20px;">
-      <button onclick="goToSetupOrMatch()">✨ 組合せを作る・確認する</button>
-      <button onclick="showScreen('stats')" class="secondary">📊 総合実績確認</button>
-      <button onclick="showScreen('schedule')" class="success">📅 スケジュール登録</button>
-      <button onclick="showScreen('register')" class="outline">👥 メンバーを登録・編集</button>
-      <button onclick="showScreen('courts')" class="outline">🏟️ コートを登録・編集</button>
-      <button onclick="logoutRoom()" class="muted small">🚪 ロビーに戻る（退出）</button>
-    </div>
+<!-- 旧メインメニュー互換コンテナ（v5.1.00では下部4タブで直接移動） -->
+<div id="screen-menu" class="screen"></div>
+
+<!-- 管理ハブ（メンバー登録・コート登録・共有・退出をわかりやすく案内） -->
+<div id="screen-manage" class="screen">
+  <div class="manage-hero-head">
+    <h2>管理・初期設定</h2>
+    <p>メンバーやよく使うコートの登録、部屋の共有はこちらから行えます。</p>
+  </div>
+
+  <div id="manageOnboardingCard" class="onboarding-card" style="display:none;">
+    <span class="onboarding-badge">はじめての方へ</span>
+    <div class="onboarding-title">まずはメンバーを登録しましょう</div>
+    <p class="onboarding-desc">参加メンバーとよく使うコートを先に登録しておくと、組合せ作成や出欠確認がワンタップで使えます。</p>
+  </div>
+
+  <div class="manage-menu-list">
+    <button type="button" id="manageMemberCard" class="manage-hub-card highlight" onclick="showScreen('register')">
+      <span class="manage-hub-icon" aria-hidden="true">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path>
+          <circle cx="9" cy="7" r="4"></circle>
+          <line x1="19" y1="8" x2="19" y2="14"></line>
+          <line x1="22" y1="11" x2="16" y2="11"></line>
+        </svg>
+      </span>
+      <div class="manage-hub-body">
+        <div class="manage-hub-title-row">
+          <span class="manage-hub-title">メンバー登録・編集</span>
+          <span id="manageMemberCountPill" class="manage-count-pill">0名</span>
+        </div>
+        <div class="manage-hub-sub">参加者の追加・削除、読み上げ用のひらがな設定</div>
+      </div>
+      <span class="manage-chevron" aria-hidden="true">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+      </span>
+    </button>
+
+    <button type="button" class="manage-hub-card" onclick="showScreen('courts')">
+      <span class="manage-hub-icon" aria-hidden="true">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="5" width="18" height="14" rx="2"></rect>
+          <line x1="12" y1="5" x2="12" y2="19"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+        </svg>
+      </span>
+      <div class="manage-hub-body">
+        <div class="manage-hub-title-row">
+          <span class="manage-hub-title">コート登録・編集</span>
+          <span id="manageCourtCountPill" class="manage-count-pill">0件</span>
+        </div>
+        <div class="manage-hub-sub">よく使うコート名・サーフェイス（オムニ・ハード等）</div>
+      </div>
+      <span class="manage-chevron" aria-hidden="true">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+      </span>
+    </button>
+
+    <button type="button" class="manage-hub-card" onclick="openShareModal()">
+      <span class="manage-hub-icon" aria-hidden="true">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"></path>
+          <polyline points="16 6 12 2 8 6"></polyline>
+          <line x1="12" y1="2" x2="12" y2="15"></line>
+        </svg>
+      </span>
+      <div class="manage-hub-body">
+        <div class="manage-hub-title-row">
+          <span class="manage-hub-title">URL・QRコード共有</span>
+        </div>
+        <div class="manage-hub-sub">現在の部屋・予定一覧・ツールURLをLINE等で共有</div>
+      </div>
+      <span class="manage-chevron" aria-hidden="true">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+      </span>
+    </button>
+
+    <button type="button" class="manage-hub-card danger-card" onclick="logoutRoom()">
+      <span class="manage-hub-icon" aria-hidden="true">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+          <polyline points="16 17 21 12 16 7"></polyline>
+          <line x1="21" y1="12" x2="9" y2="12"></line>
+        </svg>
+      </span>
+      <div class="manage-hub-body">
+        <div class="manage-hub-title-row">
+          <span class="manage-hub-title">部屋から退出（ロビーに戻る）</span>
+        </div>
+        <div class="manage-hub-sub">別の部屋へ切り替えるときはこちら</div>
+      </div>
+      <span class="manage-chevron" aria-hidden="true">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+      </span>
+    </button>
   </div>
 </div>
 
 <div id="screen-register" class="screen">
+  <div class="sub-nav-bar">
+    <button type="button" class="sub-back-btn" onclick="showScreen('manage')">‹ 管理</button>
+    <div class="sub-seg" role="tablist">
+      <button type="button" class="sub-seg-btn active" onclick="showScreen('register')">メンバー <span id="segMemberCnt"></span></button>
+      <button type="button" class="sub-seg-btn" onclick="showScreen('courts')">コート <span id="segCourtCnt"></span></button>
+    </div>
+  </div>
   <div class="card">
-    <h3 style="margin-top:0;">メンバー登録</h3>
+    <h3 style="margin:0 0 12px 0; font-size:17px;">メンバー登録・編集</h3>
     <div class="member-add-row">
       <input id="newMember" type="text" placeholder="名前を入力" autocomplete="off">
       <button type="button" class="member-add-btn" onclick="addMember()">追加</button>
@@ -1002,16 +2273,22 @@
     </div>
     <div id="newMemberReadingError" class="reading-error-msg" style="display:none;"></div>
     <div id="memberList" style="margin-top:15px; display:flex; flex-direction:column; gap:8px;"></div>
-    <button onclick="showScreen('menu')" class="outline" style="width:100%; margin-top:20px;">🔙 メニューに戻る</button>
   </div>
 </div>
 
 <div id="screen-courts" class="screen">
+  <div class="sub-nav-bar">
+    <button type="button" class="sub-back-btn" onclick="showScreen('manage')">‹ 管理</button>
+    <div class="sub-seg" role="tablist">
+      <button type="button" class="sub-seg-btn" onclick="showScreen('register')">メンバー <span id="segMemberCnt2"></span></button>
+      <button type="button" class="sub-seg-btn active" onclick="showScreen('courts')">コート <span id="segCourtCnt2"></span></button>
+    </div>
+  </div>
   <div class="card">
-    <h3 style="margin-top:0;">🏟️ コート登録・編集</h3>
-    <p style="font-size:12px; color:var(--text-muted); margin-top:-6px; margin-bottom:12px;">よく使うコートとサーフェイスを登録しておくと、スケジュール作成時にワンタップで選べます。</p>
+    <h3 style="margin:0 0 6px 0; font-size:17px;">コート登録・編集</h3>
+    <p style="font-size:12.5px; color:var(--text-muted); margin:0 0 12px 0; line-height:1.5;">よく使うコートとサーフェイスを登録しておくと、予定登録や組合せ時にワンタップで選べます。</p>
     <input id="newCourtName" type="text" placeholder="コート名を入力（例: 東雲、春日丘）">
-    <div style="margin-bottom:12px;">
+    <div style="margin-bottom:14px;">
       <div style="font-size:12px; font-weight:700; color:var(--text-muted); margin-bottom:6px;">サーフェイスを選択:</div>
       <div id="newCourtSurfaceChips" class="chip-group">
         <button type="button" class="chip-btn surface-sel-omni selected" onclick="selectNewCourtSurface('オムニ')">オムニ</button>
@@ -1020,50 +2297,92 @@
         <button type="button" class="chip-btn surface-sel-other" onclick="selectNewCourtSurface('その他')">その他</button>
       </div>
     </div>
-    <button onclick="addCourt()" style="width:100%;">➕ コートを追加</button>
+    <button type="button" onclick="addCourt()" style="width:100%;">コートを追加</button>
     <div id="courtList" style="margin-top:16px; display:flex; flex-direction:column; gap:8px;"></div>
-    <button onclick="showScreen('menu')" class="outline" style="width:100%; margin-top:20px;">🔙 メニューに戻る</button>
   </div>
 </div>
 
 <div id="screen-schedule" class="screen">
-  <div class="card" style="padding: 16px 14px;">
-    <h3 style="margin:0 0 12px 0; color:var(--primary);">📅 スケジュール・出欠確認</h3>
-    <div style="display:flex; flex-direction:column; gap:8px; margin-bottom:14px;">
-      <button onclick="openAttendanceModal()" class="success" style="width:100%;">✋ 自分の出欠を入力する</button>
-      <div style="display:flex; flex-wrap:wrap; gap:8px;">
-        <button onclick="openEventWizard()" style="flex:1 1 130px; font-size:13px; padding:11px 10px;">➕ 開催日を登録</button>
-        <button onclick="openFollowUpModal()" class="secondary" style="flex:1 1 130px; font-size:13px; padding:11px 10px;">📣 参加者フォロー</button>
-      </div>
-      <button onclick="showScreen('schedule-manage')" class="outline small" style="width:100%; padding:9px 12px; font-size:13px;">✏️ 開催日の編集・削除</button>
+  <div id="scheduleOnboardingTip" class="onboarding-card" style="display:none;">
+    <span class="onboarding-badge">はじめての方へ</span>
+    <div class="onboarding-title">メンバー登録は右下の「管理」タブから</div>
+    <p class="onboarding-desc">出欠入力を使うには、先にメンバーの登録が必要です。</p>
+    <div class="onboarding-actions">
+      <button type="button" onclick="showScreen('register')">メンバーを登録する</button>
+      <button type="button" class="outline" onclick="showScreen('courts')">コートを登録する</button>
     </div>
-
-    <div id="scheduleTableArea"></div>
-
-    <button onclick="showScreen('menu')" class="outline" style="width:100%; margin-top:18px;">🔙 メニューに戻る</button>
   </div>
+
+  <button type="button" onclick="openAttendanceModal()" class="sch-primary-cta">
+    <svg class="svg-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M9 11l3 3L22 4"></path>
+      <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path>
+    </svg>
+    <span>自分の出欠を入力する</span>
+  </button>
+
+  <div class="sch-utility-grid" aria-label="予定管理アクション">
+    <button type="button" class="sch-util-tile" onclick="openEventWizard()">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="3" y="4" width="18" height="18" rx="2"></rect>
+        <line x1="16" y1="2" x2="16" y2="6"></line>
+        <line x1="8" y1="2" x2="8" y2="6"></line>
+        <line x1="3" y1="10" x2="21" y2="10"></line>
+        <line x1="12" y1="14" x2="12" y2="18"></line>
+        <line x1="10" y1="16" x2="14" y2="16"></line>
+      </svg>
+      <span>開催日を登録</span>
+    </button>
+    <button type="button" class="sch-util-tile" onclick="openFollowUpModal()">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+      </svg>
+      <span>LINEフォロー</span>
+    </button>
+    <button type="button" class="sch-util-tile" onclick="showScreen('schedule-manage')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path>
+        <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path>
+      </svg>
+      <span>編集・削除</span>
+    </button>
+  </div>
+
+  <div id="scheduleTableArea"></div>
 </div>
 
 <div id="screen-schedule-manage" class="screen">
-  <div class="card" style="padding: 16px 14px;">
-    <h3 style="margin:0 0 10px 0; color:var(--primary);">✏️ 開催日の編集・削除</h3>
-    <p style="font-size:12px; color:var(--text-muted); margin:0 0 12px 0;">日時・コート・メモの修正や、開催日の削除を行えます。</p>
-    <button onclick="openEventWizard()" style="width:100%; margin-bottom:12px; padding:11px 12px; font-size:13.5px;">➕ 開催日を新規登録</button>
+  <div class="sub-nav-bar">
+    <button type="button" class="sub-back-btn" onclick="showScreen('schedule')">‹ 予定一覧に戻る</button>
+  </div>
+  <div class="card">
+    <h3 style="margin:0 0 6px 0; font-size:17px; color:var(--primary);">開催日の編集・削除</h3>
+    <p style="font-size:12.5px; color:var(--text-muted); margin:0 0 14px 0;">日時・コート・メモの修正や、開催日の削除を行えます。</p>
+    <button type="button" onclick="openEventWizard()" style="width:100%; margin-bottom:14px;">開催日を新規登録</button>
     <div id="manageEventsArea"></div>
-    <button onclick="showScreen('schedule')" class="outline" style="width:100%; margin-top:18px;">🔙 スケジュール一覧に戻る</button>
   </div>
 </div>
 
 <div id="screen-setup" class="screen">
+  <div id="setupOnboardingCard" class="onboarding-card" style="display:none;">
+    <span class="onboarding-badge">はじめての方へ</span>
+    <div class="onboarding-title">メンバー登録は右下の「管理」タブにあります</div>
+    <p class="onboarding-desc">まずはメンバーやよく使うコートを登録すると、タップだけで組合せや出欠管理ができます（未登録のままゲスト枠でも生成できます）。</p>
+    <div class="onboarding-actions">
+      <button type="button" onclick="showScreen('register')">メンバーを登録する</button>
+      <button type="button" class="outline" onclick="showScreen('courts')">コートを登録する</button>
+    </div>
+  </div>
+
   <div class="card">
     <div class="setup-header-row">
       <h3>参加メンバー選択</h3>
-      <button type="button" class="btn-reset-slots" onclick="clearAllSlots()">🧹 選択をリセット</button>
+      <button type="button" class="btn-reset-slots" onclick="clearAllSlots()">選択をリセット</button>
     </div>
     <div id="todayScheduleBanner" class="today-setup-banner" style="display:none;"></div>
     <div id="setupCourtBox" class="setup-court-box">
       <div class="setup-court-summary-row">
-        <span class="setup-court-label">🏟️ 開催コート</span>
+        <span class="setup-court-label">開催コート</span>
         <div id="setupCourtSummaryVal" class="setup-court-summary-val"></div>
         <button type="button" id="btnToggleSetupCourtEdit" class="small outline setup-court-edit-toggle" onclick="toggleSetupCourtEdit()">編集</button>
       </div>
@@ -1076,51 +2395,61 @@
         <div id="setupCourtSourceHint" style="font-size:11px; color:var(--text-muted); margin-top:6px; display:none;"></div>
       </div>
     </div>
-    <div style="display: flex; gap: 10px; margin-bottom: 15px;">
-      <div style="flex:1;"><label>コート面数</label><select id="courtCount" onchange="updateCourtLimit(true)"><option value="1">1面</option><option value="2">2面</option></select></div>
-      <div style="flex:1.5;"><label>人数</label><select id="playerCount" onchange="initSetup(true)"></select></div>
+    <div style="display: flex; gap: 10px; margin-bottom: 12px;">
+      <div style="flex:1;"><label style="display:block; font-size:12px; font-weight:700; color:var(--text-muted); margin-bottom:5px;">コート面数</label><select id="courtCount" onchange="updateCourtLimit(true)"><option value="1">1面</option><option value="2">2面</option></select></div>
+      <div style="flex:1.5;"><label style="display:block; font-size:12px; font-weight:700; color:var(--text-muted); margin-bottom:5px;">人数</label><select id="playerCount" onchange="initSetup(true)"></select></div>
     </div>
     <div id="guestArea" class="slot-list"></div>
-    <p style="font-size:12px; color:var(--text-muted); font-weight:bold; margin-top:15px;">登録メンバー（タップで移動）:</p>
+    <p style="font-size:12px; color:var(--text-muted); font-weight:700; margin:14px 0 8px;">登録メンバー（タップで追加・解除）:</p>
     <div id="memberButtons" class="member-pool"></div>
-    <div style="display: flex; flex-direction: column; gap: 10px; margin-top: 25px;">
-      <button onclick="generate('reset')">🚀 組合せを最初から生成</button>
-      <button id="btnContinueGenerate" onclick="generate('continue')" class="secondary" style="display:none;">🔄 続きから再生成(途中参加/退出)</button>
-      <button id="btnCancelSetup" onclick="cancelSetupChanges()" class="muted" style="display:none;">↩️ 変更せずに戻る</button>
-      <button onclick="showScreen('menu')" class="outline">🔙 メニューに戻る</button>
+    <div style="display: flex; flex-direction: column; gap: 10px; margin-top: 22px;">
+      <button type="button" onclick="generate('reset')">組合せを最初から生成</button>
+      <button type="button" id="btnContinueGenerate" onclick="generate('continue')" class="secondary" style="display:none;">続きから再生成（途中参加/退出）</button>
+      <button type="button" id="btnCancelSetup" onclick="cancelSetupChanges()" class="muted" style="display:none;">変更せずに試合へ戻る</button>
     </div>
   </div>
 </div>
 
 <div id="screen-match" class="screen">
-  <div style="display:flex; gap:8px; margin-bottom:15px;">
-    <button onclick="enterSetupFromMatch()" class="outline secondary" style="flex:1; font-size:11px;">👥 途中参加/退出</button>
-    <button onclick="showScreen('menu')" class="outline" style="flex:1; font-size:11px;">🔙 メニューへ戻る</button>
-  </div>
-
-  <div class="card" style="padding: 15px;">
-    <h3 style="margin: 0 0 15px 0; display:flex; align-items:center; gap:8px; color:var(--primary);">📋 試合組合せ＆スコア</h3>
-    
-    <div id="match-control-btns" style="display:flex; flex-wrap:wrap; align-items:center; gap:10px; margin-bottom:15px;">
-      <button onclick="commitHistoryAndReset()" class="btn-save-record">💾 実績保存</button>
-      <button onclick="resetAllMatches()" class="btn-discard-record">🗑️ 保存せず破棄</button>
+  <div id="match-control-btns" class="match-session-bar">
+    <div class="match-session-meta">
+      <div id="matchSessionTitle" class="match-session-title">試合組合せ＆スコア</div>
+      <div id="matchSessionSub" class="match-session-sub"></div>
     </div>
-
-    <a href="https://room.rakuten.co.jp/mark_lab/1800012623831224" target="_blank" style="display:block; text-align:center; margin-bottom:15px; text-decoration:none;">
-      <img src="楽天ROOMバナー画像.png" alt="テニスギア集" style="width:100%; height:auto; border-radius:8px; box-shadow:0 2px 4px rgba(0,0,0,0.1);">
-    </a>
-
-    <div id="matches"></div>
-    <div id="post-reset-nav" style="display:none; text-align:center; padding:20px 0;">
-      <p style="color:var(--text-muted); font-size:14px;">試合データはありません。</p>
-      <button onclick="showScreen('menu')" class="outline" style="width:100%;">← メニューに戻る</button>
+    <div class="match-session-actions">
+      <button type="button" onclick="commitHistoryAndReset()" class="btn-save-record">実績保存</button>
+      <button type="button" id="matchOverflowBtn" class="btn-overflow-icon" aria-label="その他メニュー" aria-expanded="false" onclick="toggleMatchOverflowMenu(event)">⋯</button>
+    </div>
+    <div id="matchOverflowMenu" class="match-overflow-menu" role="menu">
+      <button type="button" class="overflow-menu-item" onclick="closeMatchOverflowMenu(); enterSetupFromMatch();">途中参加 / 退出（メンバー変更）</button>
+      <button type="button" class="overflow-menu-item danger-item" onclick="closeMatchOverflowMenu(); resetAllMatches();">保存せず破棄（リセット）</button>
     </div>
   </div>
 
-  <div class="card">
-    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
-      <h3 style="margin:0;">🏆 今日のランキング</h3>
-      <select id="rankingSort" onchange="updateRanking()" style="width:auto; margin:0; padding:5px; font-size:12px;">
+  <div id="matches"></div>
+
+  <div id="post-reset-nav" class="card" style="display:none; text-align:center; padding:28px 18px;">
+    <p style="color:var(--text-muted); font-size:14px; margin:0 0 16px;">進行中の試合データはありません。</p>
+    <button type="button" onclick="goToSetupOrMatch()" style="width:100%;">新しく組合せを作る</button>
+  </div>
+
+  <button type="button" id="todayLeaderBar" class="today-leader-bar" style="display:none;" onclick="scrollToTodayRanking()">
+    <div class="today-leader-left">
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"></path>
+        <path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"></path>
+        <path d="M4 22h16"></path>
+        <path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"></path>
+      </svg>
+      <span id="todayLeaderText"></span>
+    </div>
+    <span aria-hidden="true">▾</span>
+  </button>
+
+  <div id="todayRankingCard" class="card">
+    <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:10px; flex-wrap:wrap;">
+      <h3 style="margin:0; font-size:16px;">今日のランキング</h3>
+      <select id="rankingSort" onchange="updateRanking()" style="width:auto; margin:0; padding:6px 10px; font-size:12px; font-weight:700; background:var(--surface-low); border:1px solid var(--border-subtle); border-radius:10px;">
         <option value="gameRatio" selected>ゲーム取得率順</option>
         <option value="winRate">勝率順</option>
         <option value="attendanceRate">参加率順</option>
@@ -1129,32 +2458,34 @@
     </div>
     <div id="ranking" style="overflow-x: auto;"></div>
   </div>
+
+  <a href="https://room.rakuten.co.jp/mark_lab/1800012623831224" target="_blank" class="promo-banner-wrap">
+    <img src="楽天ROOMバナー画像.png" alt="テニスギア集">
+  </a>
 </div>
 
 <div id="screen-history-edit" class="screen">
-  <div style="display:flex; gap:8px; margin-bottom:15px;">
-    <button onclick="showScreen('stats')" class="outline" style="flex:1; font-size:11px;">🔙 総合実績へ戻る</button>
+  <div class="sub-nav-bar">
+    <button type="button" class="sub-back-btn" onclick="showScreen('stats')">‹ 戦績に戻る</button>
   </div>
-  <div class="card" style="padding: 15px;">
-    <h3 id="history-edit-title" style="margin: 0 0 15px 0; display:flex; align-items:center; gap:8px; color:var(--primary);">📋 過去のスコア</h3>
+  <div class="card">
+    <h3 id="history-edit-title" style="margin: 0 0 14px 0; font-size:16.5px; color:var(--primary);">過去のスコア</h3>
     <div id="history-matches"></div>
   </div>
 </div>
 
 <div id="screen-stats" class="screen">
   <div class="card">
-    <h3 style="margin-top:0;">📊 総合実績</h3>
-    <div style="display:flex; gap:10px; margin-bottom:10px;">
-      <select id="statsYear" onchange="onStatsYearChange()" style="margin-bottom:0;"></select>
-      <select id="statsMonth" onchange="renderStats()" style="margin-bottom:0;">
+    <h3 style="margin:0 0 12px 0; font-size:17px;">総合実績</h3>
+    <div class="stats-filter-grid">
+      <select id="statsYear" onchange="onStatsYearChange()" aria-label="年を選択"></select>
+      <select id="statsMonth" onchange="renderStats()" aria-label="月を選択">
         <option value="all">年間トータル</option>
         <option value="1">1月</option><option value="2">2月</option><option value="3">3月</option>
         <option value="4">4月</option><option value="5">5月</option><option value="6">6月</option>
         <option value="7">7月</option><option value="8">8月</option><option value="9">9月</option>
         <option value="10">10月</option><option value="11">11月</option><option value="12">12月</option>
       </select>
-    </div>
-    <div class="stats-filter-row">
       <select id="statsSurface" onchange="renderStats()" aria-label="サーフェイス絞り込み">
         <option value="all">全サーフェイス</option>
       </select>
@@ -1166,48 +2497,93 @@
       </select>
     </div>
 
-    <a href="https://room.rakuten.co.jp/mark_lab/1800012623831224" target="_blank" style="display:block; text-align:center; margin-top:10px; margin-bottom:15px; text-decoration:none;">
-      <img src="楽天ROOMバナー画像.png" alt="テニスギア集" style="width:100%; height:auto; border-radius:8px; box-shadow:0 2px 4px rgba(0,0,0,0.1);">
-    </a>
-
+    <div id="statsPodium"></div>
     <div id="statsRanking" style="overflow-x: auto;"></div>
 
-    <div id="playerHistoryDetail" style="display:none; margin-top:15px; background:#fff; padding:15px; border-radius:12px; border:1px solid var(--border);">
+    <div id="playerHistoryDetail" style="display:none; margin-top:16px; background:var(--surface-low); padding:14px; border-radius:14px; border:1px solid var(--border-subtle);">
       <h4 id="playerHistoryTitle" style="margin-top:0; color:var(--primary); font-size:15px;"></h4>
-      <h5 style="margin:0 0 8px 0; color:var(--text-main); font-size:13px;">🤝 相性分析</h5>
-      <div id="playerAffinity" style="margin-bottom:15px; max-height: 250px; overflow-y: auto;"></div>
-      <h5 style="margin:0 0 8px 0; color:var(--text-main); font-size:13px;">📝 試合履歴</h5>
-      <div id="playerHistoryList" style="display:flex; flex-direction:column; gap:8px; max-height: 250px; overflow-y: auto;"></div>
-      <button onclick="document.getElementById('playerHistoryDetail').style.display='none'" class="outline" style="width:100%; margin-top:15px;">閉じる</button>
+      <h5 style="margin:0 0 8px 0; color:var(--text-main); font-size:13px;">相性分析</h5>
+      <div id="playerAffinity" style="margin-bottom:15px; max-height: 280px; overflow-y: auto;"></div>
+      <h5 style="margin:0 0 8px 0; color:var(--text-main); font-size:13px;">試合履歴</h5>
+      <div id="playerHistoryList" style="display:flex; flex-direction:column; gap:8px; max-height: 260px; overflow-y: auto;"></div>
+      <button type="button" onclick="document.getElementById('playerHistoryDetail').style.display='none'" class="outline" style="width:100%; margin-top:14px;">閉じる</button>
     </div>
     
     <div style="margin-top:20px;">
-      <h4 style="border-bottom:2px solid var(--border); padding-bottom:5px; color:var(--text-muted); font-size:14px;">📅 この期間の活動履歴</h4>
+      <h4 style="border-bottom:1.5px solid var(--border-subtle); padding-bottom:6px; margin-bottom:6px; color:var(--text-muted); font-size:13.5px;">この期間の活動履歴</h4>
       <div id="statsDays"></div>
     </div>
-    <button onclick="showScreen('menu')" class="outline" style="width:100%; margin-top:20px;">🔙 メニューに戻る</button>
   </div>
+
+  <a href="https://room.rakuten.co.jp/mark_lab/1800012623831224" target="_blank" class="promo-banner-wrap">
+    <img src="楽天ROOMバナー画像.png" alt="テニスギア集">
+  </a>
 </div>
 
 <!-- 共有用 モーダル -->
-<div id="shareModal" class="screen" style="position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.6); z-index:1000; display:none; justify-content:center; align-items:center; padding: 20px; box-sizing: border-box;">
-  <div class="card" style="width: 100%; max-width: 400px; text-align: center; position:relative; margin:0;">
-    <button onclick="closeShareModal()" style="position:absolute; top:10px; right:15px; background:transparent; color:var(--text-muted); font-size:24px; border:none; padding:0; line-height:1;">×</button>
-    <h3 id="shareModalTitle" style="margin-top:0; color:var(--primary);">🔗 URLの共有</h3>
+<div id="shareModal" class="tm-modal-overlay">
+  <div class="tm-modal-card" style="max-width:400px; text-align:center;">
+    <div class="tm-modal-header">
+      <h3 id="shareModalTitle" class="tm-modal-title">URLの共有</h3>
+      <button type="button" class="tm-modal-close" onclick="closeShareModal()">×</button>
+    </div>
     
-    <div id="shareButtons" style="display:flex; flex-direction:column; gap:12px; margin-top:20px;">
-      <button id="btnShareRoom" onclick="executeShare('room')">現在の部屋を共有</button>
-      <button id="btnShareSchedule" class="success" onclick="executeShare('schedule')">スケジュール登録画面を共有</button>
-      <button id="btnShareTool" class="secondary" onclick="executeShare('tool')">当ツールのURLのみを共有</button>
+    <div id="shareButtons" style="display:flex; flex-direction:column; gap:10px; margin-top:8px;">
+      <button type="button" id="btnShareRoom" onclick="executeShare('room')">現在の部屋を共有</button>
+      <button type="button" id="btnShareSchedule" class="success" onclick="executeShare('schedule')">予定一覧を共有</button>
+      <button type="button" id="btnShareTool" class="outline" onclick="executeShare('tool')">当ツールのURLのみを共有</button>
     </div>
 
-    <div id="qrContainer" style="display:none; margin-top:20px; background:#f8f9fa; padding:15px; border-radius:12px; border:1px solid var(--border);">
-      <div id="qrText" style="font-size:13px; color:var(--text-main); font-weight:bold; margin-bottom:10px;"></div>
-      <img id="qrImage" src="" alt="QR Code" style="width:160px; height:160px; margin:0 auto; display:none;">
+    <div id="qrContainer" style="display:none; margin-top:16px; background:var(--surface-low); padding:15px; border-radius:14px; border:1px solid var(--border-subtle);">
+      <div id="qrText" style="font-size:13px; color:var(--text-main); font-weight:700; margin-bottom:10px;"></div>
+      <img id="qrImage" src="" alt="QR Code" style="width:160px; height:160px; margin:0 auto; display:none; border-radius:8px;">
       <div id="qrSubNote" style="display:none; font-size:11.5px; color:var(--text-muted); margin-top:10px; line-height:1.5; text-align:left;"></div>
     </div>
   </div>
 </div>
+
+<!-- 常設4タブ ボトムナビゲーション（試合 → 予定 → 戦績 → 管理） -->
+<nav id="bottomNav" class="bottom-nav" aria-label="メインナビゲーション">
+  <div class="bottom-nav-inner">
+    <button type="button" class="bnav-btn" data-nav="match" onclick="navToTab('match')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="9"></circle>
+        <path d="M5.5 6.5c3 2.5 3 8.5 0 11M18.5 6.5c-3 2.5-3 8.5 0 11"></path>
+      </svg>
+      <span>試合</span>
+    </button>
+    <button type="button" class="bnav-btn" data-nav="schedule" onclick="navToTab('schedule')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="3" y="4" width="18" height="18" rx="2"></rect>
+        <line x1="16" y1="2" x2="16" y2="6"></line>
+        <line x1="8" y1="2" x2="8" y2="6"></line>
+        <line x1="3" y1="10" x2="21" y2="10"></line>
+      </svg>
+      <span>予定</span>
+    </button>
+    <button type="button" class="bnav-btn" data-nav="stats" onclick="navToTab('stats')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"></path>
+        <path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"></path>
+        <path d="M4 22h16"></path>
+        <path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"></path>
+        <path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"></path>
+        <path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"></path>
+      </svg>
+      <span>戦績</span>
+    </button>
+    <button type="button" class="bnav-btn" data-nav="manage" onclick="navToTab('manage')">
+      <span id="bnavManageDot" class="bnav-dot" aria-hidden="true"></span>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path>
+        <circle cx="9" cy="7" r="4"></circle>
+        <circle cx="19" cy="11" r="2.2"></circle>
+        <path d="M19 7.2v1.3M19 13.5v1.3M15.6 9.1l1.1.7M21.3 12.2l1.1.7M22.4 9.1l-1.1.7M16.7 12.2l-1.1.7"></path>
+      </svg>
+      <span>管理</span>
+    </button>
+  </div>
+</nav>
 
 <!-- 開催日登録・編集 ウィザードモーダル -->
 <div id="eventWizardModal" class="tm-modal-overlay">
@@ -1364,6 +2740,7 @@
   const ALLOWED_DEEP_LINK_SCREENS = ["schedule"];
   let pendingTargetScreen = "";
   let pendingTargetRoom = "";
+  let pendingInitialMatchRoute = false;
   let isRoomDataLoaded = false;
 
   // ウィザード状態
@@ -1411,8 +2788,8 @@
       if (msg) {
         const roomLabel = targetRoomId ? `「${targetRoomId}」` : "部屋";
         msg.textContent = pendingTargetScreen === "schedule"
-          ? `⏳ ${roomLabel}のスケジュール画面を開いています...`
-          : `⏳ ${roomLabel}へ自動入室しています...`;
+          ? `${roomLabel}の予定画面を開いています...`
+          : `${roomLabel}へ自動入室しています...`;
       }
       box.style.display = "block";
       formArea.style.display = "none";
@@ -1427,7 +2804,7 @@
     if (!noticeEl) return;
     if (pendingTargetScreen === "schedule") {
       const targetName = pendingTargetRoom || document.getElementById("joinRoomId")?.value.trim() || "この部屋";
-      noticeEl.innerHTML = `📅「${escapeHtml(targetName)}」のスケジュール登録画面を開くには、部屋のパスワードを入力してください。<br><span style="font-size:11.5px; font-weight:500;">※一度入室するとパスワードが記憶され、2回目以降は自動でスケジュール画面が開きます。</span>`;
+      noticeEl.innerHTML = `「${escapeHtml(targetName)}」の予定一覧を開くには、部屋のパスワードを入力してください。<br><span style="font-size:11.5px; font-weight:500;">※一度入室するとパスワードが記憶され、2回目以降は自動で予定画面が開きます。</span>`;
       noticeEl.style.display = "block";
     } else {
       noticeEl.innerHTML = "";
@@ -1553,7 +2930,8 @@
     const shouldOpenTarget = Boolean(
       pendingTargetScreen && (!pendingTargetRoom || pendingTargetRoom === rId)
     );
-    const initialScreen = shouldOpenTarget ? pendingTargetScreen : 'menu';
+    const initialScreen = shouldOpenTarget ? pendingTargetScreen : 'setup';
+    pendingInitialMatchRoute = !shouldOpenTarget;
     pendingTargetScreen = "";
     pendingTargetRoom = "";
     updateLobbyDeepLinkNotice();
@@ -1571,6 +2949,110 @@
     window.startRoomSync(roomId);
     showScreen(initialScreen);
   }
+
+  window.navToTab = function(tab) {
+    pendingInitialMatchRoute = false;
+    closeMatchOverflowMenu();
+    if (tab === 'match') {
+      goToSetupOrMatch();
+    } else if (tab === 'schedule') {
+      showScreen('schedule');
+    } else if (tab === 'stats') {
+      showScreen('stats');
+    } else if (tab === 'manage') {
+      showScreen('manage');
+    }
+  };
+
+  function updateBottomNavUI(screenId) {
+    const nav = document.getElementById('bottomNav');
+    if (!nav) return;
+    const showNav = Boolean(roomId && screenId !== 'lobby');
+    nav.classList.toggle('visible', showNav);
+    document.body.classList.toggle('has-bottom-nav', showNav);
+
+    let activeTab = 'match';
+    if (screenId === 'schedule' || screenId === 'schedule-manage') activeTab = 'schedule';
+    else if (screenId === 'stats' || screenId === 'history-edit') activeTab = 'stats';
+    else if (screenId === 'manage' || screenId === 'register' || screenId === 'courts') activeTab = 'manage';
+
+    nav.querySelectorAll('.bnav-btn').forEach(btn => {
+      const isAct = btn.getAttribute('data-nav') === activeTab;
+      btn.classList.toggle('active', isAct);
+      btn.setAttribute('aria-current', isAct ? 'page' : 'false');
+    });
+  }
+
+  function updateManageAndOnboardingUI() {
+    const memberCount = allMembers.length;
+    const courtCount = allCourts.length;
+    const showFirstGuide = Boolean(isRoomDataLoaded && memberCount === 0);
+
+    const mPill = document.getElementById('manageMemberCountPill');
+    if (mPill) {
+      mPill.textContent = memberCount === 0 ? '未登録・まずはここ' : `${memberCount}名登録済`;
+      mPill.classList.toggle('is-empty', memberCount === 0);
+    }
+    const cPill = document.getElementById('manageCourtCountPill');
+    if (cPill) {
+      cPill.textContent = courtCount === 0 ? '未登録' : `${courtCount}件登録済`;
+      cPill.classList.toggle('is-empty', false);
+    }
+    const memberCard = document.getElementById('manageMemberCard');
+    if (memberCard) memberCard.classList.toggle('highlight', memberCount === 0);
+
+    ['segMemberCnt', 'segMemberCnt2'].forEach(id => {
+      const el = document.getElementById(id);
+      if (el) el.textContent = `(${memberCount})`;
+    });
+    ['segCourtCnt', 'segCourtCnt2'].forEach(id => {
+      const el = document.getElementById(id);
+      if (el) el.textContent = `(${courtCount})`;
+    });
+
+    const dot = document.getElementById('bnavManageDot');
+    if (dot) dot.classList.toggle('show', showFirstGuide);
+
+    const manageGuide = document.getElementById('manageOnboardingCard');
+    if (manageGuide) manageGuide.style.display = showFirstGuide ? 'block' : 'none';
+
+    const setupGuide = document.getElementById('setupOnboardingCard');
+    if (setupGuide) setupGuide.style.display = (showFirstGuide && schedule.length === 0) ? 'block' : 'none';
+
+    const schGuide = document.getElementById('scheduleOnboardingTip');
+    if (schGuide) schGuide.style.display = showFirstGuide ? 'block' : 'none';
+  }
+
+  window.toggleMatchOverflowMenu = function(e) {
+    if (e) e.stopPropagation();
+    const menu = document.getElementById('matchOverflowMenu');
+    const btn = document.getElementById('matchOverflowBtn');
+    if (!menu || !btn) return;
+    const nextOpen = !menu.classList.contains('open');
+    menu.classList.toggle('open', nextOpen);
+    btn.setAttribute('aria-expanded', String(nextOpen));
+  };
+
+  window.closeMatchOverflowMenu = function() {
+    const menu = document.getElementById('matchOverflowMenu');
+    const btn = document.getElementById('matchOverflowBtn');
+    if (menu) menu.classList.remove('open');
+    if (btn) btn.setAttribute('aria-expanded', 'false');
+  };
+
+  document.addEventListener('click', (e) => {
+    const menu = document.getElementById('matchOverflowMenu');
+    const btn = document.getElementById('matchOverflowBtn');
+    if (!menu || !menu.classList.contains('open')) return;
+    if (!menu.contains(e.target) && (!btn || !btn.contains(e.target))) {
+      closeMatchOverflowMenu();
+    }
+  });
+
+  window.scrollToTodayRanking = function() {
+    const card = document.getElementById('todayRankingCard');
+    if (card) card.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  };
 
   function logoutRoom() {
     if(confirm("部屋から退出してロビーに戻りますか？")) {
@@ -1654,6 +3136,12 @@
   }
 
   function showScreen(id) {
+    if (id === 'menu') {
+      goToSetupOrMatch();
+      return;
+    }
+    closeMatchOverflowMenu();
+
     if (id !== 'setup' && window.backupSetupState && document.getElementById('screen-setup').classList.contains('active')) {
         currentSlots = [...window.backupSetupState.slots];
         document.getElementById('courtCount').value = window.backupSetupState.courtCount;
@@ -1672,6 +3160,7 @@
     }
 
     const prevActiveScreen = document.querySelector('.screen.active');
+    const prevId = prevActiveScreen ? prevActiveScreen.id.replace('screen-', '') : '';
     const isScreenChanged = !prevActiveScreen || prevActiveScreen.id !== ('screen-' + id);
     if (isScreenChanged) {
       stopSpeech();
@@ -1681,13 +3170,16 @@
       }
     }
 
-    const isFromMenu = document.getElementById('screen-menu').classList.contains('active');
-    const isFromLobby = document.getElementById('screen-lobby').classList.contains('active');
+    const isFreshEnterStats = (isScreenChanged && prevId !== 'history-edit');
+    const isFreshEnterSchedule = (isScreenChanged && prevId !== 'schedule-manage');
 
     document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
-    document.getElementById('screen-' + id).classList.add('active');
+    const targetEl = document.getElementById('screen-' + id);
+    if (targetEl) targetEl.classList.add('active');
+    updateBottomNavUI(id);
+    updateManageAndOnboardingUI();
 
-    // ディープリンクで開いた後に他画面へ戻った場合は screen パラメータを解除する
+    // ディープリンクで開いた後に他画面へ移った場合は screen パラメータを解除する
     if (roomId && id !== 'schedule' && id !== 'schedule-manage' && id !== 'lobby') {
       const curParams = new URLSearchParams(window.location.search);
       if (curParams.has('screen')) {
@@ -1722,7 +3214,7 @@
       renderCourtList();
     }
     if(id === 'schedule') {
-      if (isFromMenu || isFromLobby) {
+      if (isFreshEnterSchedule) {
         showPastEvents = false;
         selectedPastMonthKey = "";
       }
@@ -1740,11 +3232,13 @@
         renderMatches();
         document.getElementById('post-reset-nav').style.display = (schedule.length === 0) ? 'block' : 'none';
         document.getElementById('match-control-btns').style.display = (schedule.length === 0) ? 'none' : 'flex';
+        const rankCard = document.getElementById('todayRankingCard');
+        if (rankCard) rankCard.style.display = (schedule.length === 0) ? 'none' : 'block';
     }
     if(id === 'stats') { 
-        initStatsYear(isFromMenu); 
-        initStatsSurface(isFromMenu);
-        if (isFromMenu) {
+        initStatsYear(isFreshEnterStats); 
+        initStatsSurface(isFreshEnterStats);
+        if (isFreshEnterStats) {
             initStatsMonth();
         }
         syncStatsMonthState();
@@ -1928,19 +3422,28 @@
   function renderMemberList() {
     const list = document.getElementById('memberList');
     if (!list) return;
-    list.innerHTML = allMembers.map((m, i) => {
-      const isSpeaking = isSpeakingMember(m);
-      return `
-      <div class="member-list-item">
-        <span class="member-list-name">${escapeHtml(m)}</span>
-        <div class="member-list-btns">
-          <button type="button" class="small speak-test-btn ${isSpeaking ? 'speaking' : ''}" data-speak-member-idx="${i}" onclick="testMemberReading(${i})">${isSpeaking ? '⏹ 停止' : '🔊テスト'}</button>
-          <button type="button" class="small outline" onclick="editMemberName(${i})">修正</button>
-          <button type="button" class="small danger" onclick="deleteMember(${i})">削除</button>
-        </div>
-      </div>`;
-    }).join('');
+    if (allMembers.length === 0) {
+      list.innerHTML = `<div style="text-align:center; color:var(--text-muted); font-size:13px; padding:18px 12px; background:var(--surface-low); border:1px dashed var(--border); border-radius:14px;">まだメンバーが登録されていません。<br>上の入力欄から追加してください。</div>`;
+    } else {
+      list.innerHTML = allMembers.map((m, i) => {
+        const isSpeaking = isSpeakingMember(m);
+        const reading = Object.prototype.hasOwnProperty.call(memberReadings, m) ? memberReadings[m] : '';
+        return `
+        <div class="member-list-item">
+          <div class="member-list-name-wrap">
+            <span class="member-list-name">${escapeHtml(m)}</span>
+            ${reading ? `<span class="member-list-reading">読み: ${escapeHtml(reading)}</span>` : ''}
+          </div>
+          <div class="member-list-btns">
+            <button type="button" class="small speak-test-btn ${isSpeaking ? 'speaking' : ''}" data-speak-member-idx="${i}" onclick="testMemberReading(${i})">${isSpeaking ? '⏹ 停止' : '🔊テスト'}</button>
+            <button type="button" class="small outline" onclick="editMemberName(${i})">修正</button>
+            <button type="button" class="small danger-zone" onclick="deleteMember(${i})">削除</button>
+          </div>
+        </div>`;
+      }).join('');
+    }
     renderMemberButtons();
+    updateManageAndOnboardingUI();
   }
 
   function initSetup(isUserAction = false) {
@@ -2050,6 +3553,10 @@
       currentSlots = []; initSetup(false); saveData(); 
       document.getElementById('post-reset-nav').style.display = 'block';
       document.getElementById('match-control-btns').style.display = 'none';
+      const rankCard = document.getElementById('todayRankingCard');
+      if (rankCard) rankCard.style.display = 'none';
+      const leaderBar = document.getElementById('todayLeaderBar');
+      if (leaderBar) leaderBar.style.display = 'none';
       renderMatches();
     }
   }
@@ -2087,6 +3594,10 @@
       
       document.getElementById('post-reset-nav').style.display = 'block';
       document.getElementById('match-control-btns').style.display = 'none';
+      const rankCard = document.getElementById('todayRankingCard');
+      if (rankCard) rankCard.style.display = 'none';
+      const leaderBar = document.getElementById('todayLeaderBar');
+      if (leaderBar) leaderBar.style.display = 'none';
       renderMatches();
     }
   }
@@ -2238,47 +3749,73 @@
     }
   };
 
+  // v5.1.00: 勝利バッジ（WIN）は右側のスコア直上に配置し、選手2名の左揃えを維持
+  function buildLockedScoreHtml(scoreVal, resultClass) {
+    const isWin = resultClass === 'win';
+    return `<div class="score-badge-col">${isWin ? '<span class="win-badge">WIN</span>' : ''}<span class="score-val">${scoreVal ?? '-'}</span></div>`;
+  }
+
+  const SPEAK_MATCH_IDLE_HTML = `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path></svg><span>読み上げ</span>`;
+  const SPEAK_MATCH_ACTIVE_HTML = `<svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><rect x="5" y="5" width="14" height="14" rx="2"></rect></svg><span>停止</span>`;
+
   function renderMatches() {
     const area = document.getElementById('matches');
     if(!area) return;
     area.innerHTML = '';
-    
+
+    const titleEl = document.getElementById('matchSessionTitle');
+    const subEl = document.getElementById('matchSessionSub');
     if (schedule.length > 0) {
-      const hasCourtMeta = activeMatchCourtMeta && (activeMatchCourtMeta.courtName || activeMatchCourtMeta.courtNumber || activeMatchCourtMeta.courtSurface);
-      const courtInfoHtml = hasCourtMeta
-        ? `<div style="text-align:center; margin-top:-4px; margin-bottom:10px; font-size:12.5px; color:var(--text-main); display:flex; justify-content:center; align-items:center; flex-wrap:wrap; gap:6px;">
-            ${(activeMatchCourtMeta.courtName || activeMatchCourtMeta.courtNumber) ? `<span>🏟️ <strong>${escapeHtml(formatCourtLabel(activeMatchCourtMeta))}</strong></span>` : ''}
-            ${getSurfaceBadgeHtml(activeMatchCourtMeta.courtSurface)}
-          </div>`
-        : '';
-      area.innerHTML += `<div style="text-align:center; font-weight:bold; color:var(--text-muted); margin-bottom:10px; font-size:13px;">📅 生成日: ${matchDateStr || '未設定'}</div>${courtInfoHtml}`;
-      
-      const latestParticipants = schedule[schedule.length - 1].roundParticipants;
-      const mappingHtml = latestParticipants.map((name, i) => `${circledNums[i]} ${name}`).join(' / ');
-      area.innerHTML += `<div class="card" style="font-size:11px; margin-bottom:15px; background:#e8f0fe; border:1px solid var(--primary); padding: 10px;">
-          <strong style="color:var(--primary);">【現在のプレイヤー番号ガイド】</strong><br>${mappingHtml}</div>`;
+      const latestRound = schedule[schedule.length - 1];
+      const latestParticipants = latestRound.roundParticipants || [];
+      const courtNumCount = (latestRound.matches || []).length || 1;
+      const hasCourtName = Boolean(activeMatchCourtMeta && (activeMatchCourtMeta.courtName || activeMatchCourtMeta.courtNumber));
+      const courtTitleText = hasCourtName ? formatCourtLabel(activeMatchCourtMeta) : '本日の試合';
+      const surfaceHtml = activeMatchCourtMeta ? getSurfaceBadgeHtml(activeMatchCourtMeta.courtSurface) : '';
+      const shortDate = matchDateStr ? matchDateStr.replace(/^\d{4}\//, '') : '';
+      if (titleEl) {
+        titleEl.innerHTML = `<span>${escapeHtml(shortDate ? `${shortDate} ${courtTitleText}` : courtTitleText)}</span>${surfaceHtml}`;
+      }
+      if (subEl) {
+        subEl.textContent = `${latestParticipants.length}名・${courtNumCount}面`;
+      }
+
+      const mappingHtml = latestParticipants.map((name, i) => `${circledNums[i] || (i + 1)}${escapeHtml(name)}`).join('　');
+      area.innerHTML += `<div class="player-guide-bar"><span class="player-guide-label">番号</span>${mappingHtml}</div>`;
+    } else {
+      if (titleEl) titleEl.textContent = '試合組合せ＆スコア';
+      if (subEl) subEl.textContent = '';
     }
     
     schedule.forEach((r, ri) => {
       if(ri >= showingRounds) return;
       const isComboEdit = !!window.comboEditMode[ri];
       const isSpeakingThisRound = isSpeakingMatch(ri);
-      let roundHtml = `<div class="card match-card ${isComboEdit ? 'combo-editing' : ''}">
+      const isRoundDone = r.matches.every(m => m.score[0] !== null);
+      const isMultiCourt = r.matches.length > 1;
+      const singleCourtLocked = !isMultiCourt && !window.editMode[`${ri}-0`] && r.matches[0] && r.matches[0].score[0] !== null;
+
+      let roundHtml = `<div class="match-card ${isComboEdit ? 'combo-editing' : ''}">
         <div class="match-head">
-          <span class="match-head-title">MATCH ${ri+1}</span>
+          <div class="match-head-left">
+            <span class="match-head-title">MATCH ${ri+1}</span>
+            <span class="match-status-pill ${isRoundDone ? 'is-done' : 'is-pending'}">${isRoundDone ? '確定' : '入力待ち'}</span>
+          </div>
           <div class="match-head-actions">
             ${isComboEdit
               ? `<button type="button" class="combo-edit-btn active" onclick="finishComboEdit(${ri})">✓ 編集完了</button>`
-              : `<button type="button" class="speak-match-btn ${isSpeakingThisRound ? 'speaking' : ''}" data-speak-round="${ri}" onclick="toggleSpeakMatch(${ri})">${isSpeakingThisRound ? '⏹ 停止' : '🔊 読み上げ'}</button>
-                 <button type="button" class="combo-edit-btn" onclick="startComboEdit(${ri})">✏️ 組合せ編集</button>`}
+              : `<button type="button" class="speak-match-btn ${isSpeakingThisRound ? 'speaking' : ''}" data-speak-round="${ri}" onclick="toggleSpeakMatch(${ri})">${isSpeakingThisRound ? SPEAK_MATCH_ACTIVE_HTML : SPEAK_MATCH_IDLE_HTML}</button>
+                 <button type="button" class="combo-edit-btn" onclick="startComboEdit(${ri})">組合せ編集</button>`}
           </div>
         </div>
+        <div class="match-body">
         ${isComboEdit ? `<div class="combo-edit-hint">名前をタップして選手を変更できます。終わったら「編集完了」を押してください。</div>
           <div class="dup-warn" id="dupwarn-${ri}">⚠️ 同じ選手が重複しています</div>` : ''}`;
       
       r.matches.forEach((m, mi) => {
         const isEdit = window.editMode[`${ri}-${mi}`];
         const s0 = m.score[0], s1 = m.score[1], isLocked = !isEdit && s0 !== null;
+        const [rc0, rc1] = isLocked ? getResultClasses(s0, s1) : ['', ''];
         
         const renderPlayers = (teamKey) => m[teamKey].map((p, pi) => {
           if (!isComboEdit) return buildPlayerLineHtml(p);
@@ -2287,15 +3824,14 @@
         }).join('');
         // 組合せ編集中は未入力スコア欄を隠し、選手選択欄を横幅いっぱいに使う
         const renderScore = (si) => isLocked
-          ? `<span class="score-val">${si === 0 ? s0 : s1}</span>`
+          ? buildLockedScoreHtml(si === 0 ? s0 : s1, si === 0 ? rc0 : rc1)
           : isComboEdit ? ''
           : buildScorePickerHtml(`s-${ri}-${mi}-${si}`, si === 0 ? s0 : s1, `autoSaveScore(${ri},${mi})`);
-        const [rc0, rc1] = isLocked ? getResultClasses(s0, s1) : ['', ''];
-        const showHead = r.matches.length > 1 || isLocked;
+        const showCourtHead = isMultiCourt;
 
-        roundHtml += `<div class="court-box ${isLocked ? 'locked' : ''}">
-          ${showHead ? `<div class="court-head">
-            <span class="court-label">${r.matches.length > 1 ? `コート ${mi+1}` : ''}</span>
+        roundHtml += `<div class="court-box ${isMultiCourt ? 'multi-court' : ''} ${isLocked ? 'locked' : ''}">
+          ${showCourtHead ? `<div class="court-head">
+            <span class="court-label">コート ${mi+1}</span>
             ${isLocked ? `<button type="button" class="small outline" onclick="window.editMode['${ri}-${mi}']=true;renderMatches();">スコア修正</button>` : ''}
           </div>` : ''}
           ${buildTeamRowHtml(renderPlayers('team1'), renderScore(0), rc0)}
@@ -2305,10 +3841,15 @@
       });
       const playing = r.matches.flatMap(m => [...m.team1, ...m.team2].map(p => p.name));
       const resting = (r.roundParticipants || []).filter(n => !playing.includes(n));
-      if(resting.length > 0) roundHtml += `<div class="rest-info">休み: ${resting.map(n => escapeHtml(n)).join(', ')}</div>`;
-      area.innerHTML += roundHtml + `</div>`;
+      if (resting.length > 0 || singleCourtLocked) {
+        roundHtml += `<div class="match-footer-row">
+          ${resting.length > 0 ? `<span class="match-footer-rest">休み: ${resting.map(n => escapeHtml(n)).join('、')}</span>` : '<span></span>'}
+          ${singleCourtLocked ? `<button type="button" class="btn-inline-link" onclick="window.editMode['${ri}-0']=true;renderMatches();">スコア修正</button>` : ''}
+        </div>`;
+      }
+      area.innerHTML += roundHtml + `</div></div>`;
     });
-    if(showingRounds < schedule.length) area.innerHTML += `<button class="outline" style="width:100%; margin-bottom:15px;" onclick="showingRounds+=5;saveData();renderMatches();">もっと見る (+5)</button>`;
+    if(showingRounds < schedule.length) area.innerHTML += `<button type="button" class="outline" style="width:100%; margin-bottom:14px;" onclick="showingRounds+=5;saveData();renderMatches();">もっと見る (+5)</button>`;
     Object.keys(window.comboEditMode).forEach(ri => refreshDupHighlight(Number(ri)));
     updateRanking();
   }
@@ -2396,6 +3937,13 @@
       }).join('')}</table>`;
   }
 
+  function formatRankingMetricLabel(p, sortMode) {
+    if (sortMode === 'gameRatio') return `取得率 ${(p.gameRatio * 100).toFixed(1)}%`;
+    if (sortMode === 'winRate') return `勝率 ${(p.winRate * 100).toFixed(1)}%`;
+    if (sortMode === 'attendanceRate') return `参加率 ${(p.attendanceRate * 100).toFixed(1)}%`;
+    return `平均 ${p.avg.toFixed(2)}G`;
+  }
+
   function updateRanking() {
     const scoredMatches = [];
     schedule.forEach(r => r.matches.forEach(m => { if(m.score[0] !== null) scoredMatches.push(m); }));
@@ -2403,6 +3951,18 @@
     const mode = document.getElementById('rankingSort').value;
     const tableEl = document.getElementById('ranking');
     if(tableEl) tableEl.innerHTML = generateRankingHTML(list, mode, false, 1);
+
+    const leaderBar = document.getElementById('todayLeaderBar');
+    const leaderText = document.getElementById('todayLeaderText');
+    if (leaderBar && leaderText) {
+      if (schedule.length > 0 && list.length > 0) {
+        const top = list[0];
+        leaderText.textContent = `今日の暫定1位：${top.name}（${formatRankingMetricLabel(top, mode)}）`;
+        leaderBar.style.display = 'flex';
+      } else {
+        leaderBar.style.display = 'none';
+      }
+    }
   }
 
   function isAutoGuestName(name) {
@@ -2583,6 +4143,34 @@
     const totalDays = daysList.length;
     const list = calcStats(targetMatches, totalDays).filter(p => !isAutoGuestName(p.name));
     document.getElementById('statsRanking').innerHTML = generateRankingHTML(list, sortMode, true, totalDays);
+
+    const podiumEl = document.getElementById('statsPodium');
+    if (podiumEl) {
+      if (list.length >= 2) {
+        const top3 = list.slice(0, 3);
+        const order = top3.length === 3 ? [top3[1], top3[0], top3[2]] : [top3[0], top3[1]];
+        const rankLabels = top3.length === 3 ? ['#2', '#1 MVP', '#3'] : ['#1 MVP', '#2'];
+        const formatVal = (p) => {
+          if (sortMode === 'gameRatio') return `${(p.gameRatio * 100).toFixed(1)}%`;
+          if (sortMode === 'winRate') return `${(p.winRate * 100).toFixed(1)}%`;
+          if (sortMode === 'attendanceRate') return `${(p.attendanceRate * 100).toFixed(1)}%`;
+          return `${p.avg.toFixed(2)}G`;
+        };
+        podiumEl.innerHTML = `<div class="podium-grid" style="${top3.length === 2 ? 'grid-template-columns:repeat(2,minmax(0,1fr));' : ''}">
+          ${order.map((p, idx) => {
+            const isFirst = rankLabels[idx].startsWith('#1');
+            const safeJsName = String(p.name).replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+            return `<div class="podium-card ${isFirst ? 'is-first' : ''}" onclick="showPlayerHistory('${safeJsName}')">
+              <span class="podium-rank">${rankLabels[idx]}</span>
+              <span class="podium-name">${escapeHtml(p.name)}</span>
+              <span class="podium-val">${formatVal(p)}</span>
+            </div>`;
+          }).join('')}
+        </div>`;
+      } else {
+        podiumEl.innerHTML = '';
+      }
+    }
     
     const detailDiv = document.getElementById('playerHistoryDetail');
     if (detailDiv) detailDiv.style.display = 'none';
@@ -2590,22 +4178,22 @@
     daysList.sort((a,b) => b.localeCompare(a)); 
     const daysEl = document.getElementById('statsDays');
     if(daysList.length === 0) {
-      daysEl.innerHTML = "<p style='text-align:center; color:var(--text-muted); font-size:12px;'>活動記録がありません</p>";
+      daysEl.innerHTML = "<p style='text-align:center; color:var(--text-muted); font-size:12.5px; padding:12px 0;'>活動記録がありません</p>";
     } else {
       daysEl.innerHTML = daysList.map(d => {
         const dayMatches = dayMatchesMap[d] || [];
         const daySurfaces = Array.from(new Set(dayMatches.map(m => m.resolvedSurface).filter(Boolean)));
         const surfaceBadges = daySurfaces.map(s => getSurfaceBadgeHtml(s)).join(' ');
         return `
-        <div style="padding:10px 0; border-bottom:1px dashed var(--border); font-size:13px;">
+        <div class="stats-day-item">
           <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:6px; cursor:pointer;" onclick="toggleDayRanking('${d}')">
-            <span style="font-weight:bold; color:var(--primary); display:inline-flex; flex-wrap:wrap; align-items:center; gap:5px;">📅 ${d.replace(/-/g, '/')} (${dayMatches.length} 試合) ${surfaceBadges} ▼</span>
+            <span style="font-weight:700; color:var(--primary); display:inline-flex; flex-wrap:wrap; align-items:center; gap:5px;">${d.replace(/-/g, '/')}（${dayMatches.length}試合）${surfaceBadges} ▾</span>
             <div style="display:flex; gap:6px; flex-shrink:0;">
-              <button class="small outline" onclick="event.stopPropagation(); editHistoryDay('${d}')" style="padding:4px 8px;">✏️ 確認・修正</button>
-              <button class="small danger" onclick="event.stopPropagation(); deleteHistory('${d}')" style="padding:4px 8px;">🗑 削除</button>
+              <button type="button" class="small outline" onclick="event.stopPropagation(); editHistoryDay('${d}')" style="padding:5px 10px;">確認・修正</button>
+              <button type="button" class="small danger-zone" onclick="event.stopPropagation(); deleteHistory('${d}')" style="padding:5px 9px;">削除</button>
             </div>
           </div>
-          <div id="day-ranking-${d}" style="display:none; margin-top:10px; background:#f8f9fa; padding:10px; border-radius:8px;"></div>
+          <div id="day-ranking-${d}" style="display:none; margin-top:10px; background:var(--surface-low); padding:10px; border-radius:12px;"></div>
         </div>
       `;
       }).join('');
@@ -2615,7 +4203,7 @@
   window.editHistoryDay = function(date) {
     currentEditDate = date;
     window.historyEditMode = {};
-    document.getElementById('history-edit-title').innerHTML = `📋 ${date.replace(/-/g, '/')} のスコア`;
+    document.getElementById('history-edit-title').textContent = `${date.replace(/-/g, '/')} のスコア`;
     showScreen('history-edit');
   };
 
@@ -2634,22 +4222,23 @@
     matches.forEach((m, mi) => {
       const isEdit = window.historyEditMode[mi];
       const s0 = m.score[0], s1 = m.score[1];
+      const [rc0, rc1] = isEdit ? ['', ''] : getResultClasses(s0, s1);
 
-      // v4.9.11: 組合せ表示と同じ「チームごとの横長行」レイアウトに統一
       const renderPlayers = (teamKey) => m[teamKey].map(p => buildPlayerLineHtml(p)).join('');
       const renderScore = (si) => isEdit
         ? buildScorePickerHtml(`hs-${mi}-${si}`, si === 0 ? s0 : s1, `autoSaveHistoryScore(${mi})`)
-        : `<span class="score-val">${si === 0 ? (s0 ?? '-') : (s1 ?? '-')}</span>`;
-      const [rc0, rc1] = isEdit ? ['', ''] : getResultClasses(s0, s1);
+        : buildLockedScoreHtml(si === 0 ? s0 : s1, si === 0 ? rc0 : rc1);
 
-      html += `<div class="court-box locked">
-          <div class="court-head">
-            <span class="court-label" style="color:var(--text-muted);">MATCH ${mi+1}</span>
-            ${isEdit ? '' : `<button type="button" class="small outline" onclick="window.historyEditMode[${mi}]=true;renderHistoryMatches();">スコア修正</button>`}
+      html += `<div class="match-card">
+          <div class="match-head">
+            <span class="match-head-title">MATCH ${mi+1}</span>
+            ${isEdit ? '' : `<button type="button" class="combo-edit-btn" onclick="window.historyEditMode[${mi}]=true;renderHistoryMatches();">スコア修正</button>`}
           </div>
-          ${buildTeamRowHtml(renderPlayers('team1'), renderScore(0), rc0)}
-          <div class="vs-sep">VS</div>
-          ${buildTeamRowHtml(renderPlayers('team2'), renderScore(1), rc1)}
+          <div class="match-body">
+            ${buildTeamRowHtml(renderPlayers('team1'), renderScore(0), rc0)}
+            <div class="vs-sep">VS</div>
+            ${buildTeamRowHtml(renderPlayers('team2'), renderScore(1), rc1)}
+          </div>
         </div>`;
     });
     area.innerHTML = html;
@@ -2970,7 +4559,7 @@
     const btnSchedule = document.getElementById('btnShareSchedule');
     if (btnRoom) btnRoom.style.display = roomId ? '' : 'none';
     if (btnSchedule) btnSchedule.style.display = roomId ? '' : 'none';
-    document.getElementById('shareModalTitle').innerText = '🔗 URLの共有';
+    document.getElementById('shareModalTitle').innerText = 'URLの共有';
   };
 
   window.closeShareModal = function() {
@@ -3018,9 +4607,9 @@
     } else if (type === 'schedule') {
       urlToCopy = scheduleUrl;
       urlForQR = scheduleUrl;
-      qrTitle = "【スケジュール登録画面のQRコード】";
-      alertLabel = "スケジュール登録画面の";
-      subNote = "💡 LINEで共有すると標準ブラウザで開き、パスワード記憶後は2回目から自動でスケジュール画面が開きます。";
+      qrTitle = "【予定一覧のQRコード】";
+      alertLabel = "予定一覧の";
+      subNote = "LINEで共有すると標準ブラウザで開き、パスワード記憶後は2回目から自動で予定画面が開きます。";
     } else if (type === 'tool') {
       urlToCopy = BASE_URL;
       urlForQR = BASE_URL;
@@ -3252,21 +4841,22 @@
     const list = document.getElementById('courtList');
     if (!list) return;
     if (!allCourts.length) {
-      list.innerHTML = `<div style="text-align:center; color:var(--text-muted); font-size:13px; padding:16px; background:#f8f9fa; border-radius:12px;">まだコートが登録されていません。<br>上のフォームから追加してください。</div>`;
-      return;
+      list.innerHTML = `<div style="text-align:center; color:var(--text-muted); font-size:13px; padding:18px 12px; background:var(--surface-low); border:1px dashed var(--border); border-radius:14px;">まだコートが登録されていません。<br>上のフォームから追加してください。</div>`;
+    } else {
+      list.innerHTML = allCourts.map((c, i) => `
+        <div class="member-list-item">
+          <div style="flex:1; min-width:0; display:flex; flex-wrap:wrap; align-items:center; gap:6px;">
+            <span style="font-weight:700; overflow-wrap:anywhere; word-break:normal; line-height:1.4;">${escapeHtml(c.name)}</span>
+            ${getSurfaceBadgeHtml(c.surface)}
+          </div>
+          <div style="display:flex; gap:5px; flex-shrink:0;">
+            <button type="button" class="small outline" onclick="openCourtEditModal(${i})">修正</button>
+            <button type="button" class="small danger-zone" onclick="deleteCourt(${i})">削除</button>
+          </div>
+        </div>
+      `).join('');
     }
-    list.innerHTML = allCourts.map((c, i) => `
-      <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; background:#fff; padding:10px 12px; border-radius:12px; border:1px solid #ddd;">
-        <div style="flex:1; min-width:0; display:flex; flex-wrap:wrap; align-items:center; gap:6px;">
-          <span style="font-weight:bold; overflow-wrap:anywhere; word-break:normal; line-height:1.4;">${escapeHtml(c.name)}</span>
-          ${getSurfaceBadgeHtml(c.surface)}
-        </div>
-        <div style="display:flex; gap:5px; flex-shrink:0;">
-          <button class="small outline" onclick="openCourtEditModal(${i})">修正</button>
-          <button class="small danger" onclick="deleteCourt(${i})">削除</button>
-        </div>
-      </div>
-    `).join('');
+    updateManageAndOnboardingUI();
   };
 
   window.openCourtEditModal = function(idx) {
@@ -3470,8 +5060,66 @@
     `;
   }
 
+  function getDaysUntilLabel(dateKey, todayKey) {
+    if (dateKey === todayKey) return '本日開催';
+    const d1 = formatDateKeyToDate(todayKey);
+    const d2 = formatDateKeyToDate(dateKey);
+    if (!d1 || !d2) return '';
+    const diffDays = Math.round((d2.getTime() - d1.getTime()) / 86400000);
+    if (diffDays === 1) return '明日開催';
+    if (diffDays > 1) return `あと${diffDays}日`;
+    return '';
+  }
+
+  function buildNextSessionCardHtml(ev, todayKey) {
+    const isExpanded = Boolean(expandedEventIds[ev.id]);
+    const bd = getEventAttendanceBreakdown(ev);
+    const dateLabel = formatDisplayDate(ev.date, false);
+    const timeLabel = formatTimeLabel(ev);
+    const courtLabel = formatCourtLabel(ev);
+    const surfaceHtml = getSurfaceBadgeHtml(ev.courtSurface);
+    const memoText = String(ev.memo || '').trim();
+    const countdown = getDaysUntilLabel(ev.date, todayKey);
+
+    return `
+      <section class="next-session-card" onclick="toggleEventDetail('${ev.id}')" aria-label="次回の練習">
+        <div class="next-session-band">
+          <div class="next-session-band-left">
+            <span class="next-kicker-pill">次回の練習</span>
+            ${countdown ? `<span class="next-countdown">${escapeHtml(countdown)}</span>` : ''}
+          </div>
+          ${surfaceHtml || ''}
+        </div>
+        <div class="next-session-body">
+          <div class="next-session-datetime">
+            <span>${escapeHtml(dateLabel)}</span>
+            ${timeLabel ? `<span>${escapeHtml(timeLabel)}</span>` : ''}
+          </div>
+          <div class="next-session-venue">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+              <circle cx="12" cy="10" r="3"></circle>
+            </svg>
+            <span>${escapeHtml(courtLabel)}</span>
+          </div>
+          ${memoText ? `<div class="sch-memo-row" style="margin-top:0; margin-bottom:10px;"><span class="sch-memo-pill">メモ: ${escapeHtml(memoText)}</span></div>` : ''}
+          <div class="next-att-strip">
+            <div class="next-att-pills">
+              <span style="font-size:11.5px; color:var(--text-muted); font-weight:600; margin-right:2px;">現在の出欠</span>
+              <span class="att-tally-pill ok">◯ ${bd.ok.length}</span>
+              <span class="att-tally-pill maybe">△ ${bd.maybe.length}</span>
+              <span class="att-tally-pill ng">× ${bd.ng.length}</span>
+            </div>
+            <span class="sch-expand-hint">${isExpanded ? '閉じる ▴' : '詳細 ▾'}</span>
+          </div>
+          ${isExpanded ? renderEventDetailPanelHtml(ev, bd) : ''}
+        </div>
+      </section>
+    `;
+  }
+
   function buildScheduleTableHtml(events, todayKey, withMonthSeparators) {
-    const renderEventRow = (ev) => {
+    const renderEventCard = (ev) => {
       const isToday = ev.date === todayKey;
       const isPast = ev.date < todayKey;
       const isExpanded = Boolean(expandedEventIds[ev.id]);
@@ -3480,81 +5128,58 @@
       const dowCls = getDowClass(ev.date);
       const timeLabel = formatTimeLabel(ev);
       const courtLabel = formatCourtLabel(ev);
+      const surfaceHtml = getSurfaceBadgeHtml(ev.courtSurface);
       const memoText = String(ev.memo || '').trim();
-      const memoHtml = memoText ? `<span class="sch-memo" title="${escapeHtml(memoText)}">📝 ${escapeHtml(memoText)}</span>` : '';
 
-      const rowClasses = ['schedule-row'];
-      if (isToday) rowClasses.push('is-today');
-      if (isPast) rowClasses.push('is-past');
-      if (isExpanded) rowClasses.push('is-expanded');
-
-      const detailRowHtml = isExpanded
-        ? `<tr class="schedule-detail-row"><td colspan="5">${renderEventDetailPanelHtml(ev, bd)}</td></tr>`
-        : '';
+      const cardClasses = ['sch-card'];
+      if (isToday) cardClasses.push('is-today');
+      if (isPast) cardClasses.push('is-past');
+      if (isExpanded) cardClasses.push('is-expanded');
 
       return `
-        <tr class="${rowClasses.join(' ')}" onclick="toggleEventDetail('${ev.id}')">
-          <td class="col-info">
+        <article class="${cardClasses.join(' ')}" onclick="toggleEventDetail('${ev.id}')">
+          <div class="sch-card-top">
             <div class="sch-line1">
               <span class="${dowCls}">${escapeHtml(dateLabel)}</span>
               ${isToday ? '<span class="sch-today-tag">本日</span>' : ''}
               ${timeLabel ? `<span class="sch-time">${escapeHtml(timeLabel)}</span>` : ''}
             </div>
-            <div class="sch-line2"><span class="sch-court">${escapeHtml(courtLabel)}</span>${memoHtml}</div>
-          </td>
-          <td class="col-cnt ${bd.ok.length > 0 ? 'cnt-ok' : 'cnt-zero'}">${bd.ok.length}</td>
-          <td class="col-cnt ${bd.maybe.length > 0 ? 'cnt-maybe' : 'cnt-zero'}">${bd.maybe.length}</td>
-          <td class="col-cnt ${bd.ng.length > 0 ? 'cnt-ng' : 'cnt-zero'}">${bd.ng.length}</td>
-          <td class="col-detail">
-            <button type="button" class="sch-detail-btn ${isExpanded ? 'open' : ''}" onclick="event.stopPropagation(); toggleEventDetail('${ev.id}')">${isExpanded ? '▲閉' : '詳細'}</button>
-          </td>
-        </tr>
-        ${detailRowHtml}
+            ${surfaceHtml}
+          </div>
+          <div class="sch-card-bottom">
+            <span class="sch-court-text">${escapeHtml(courtLabel)}</span>
+            <div class="sch-counts-inline">
+              <span class="${bd.ok.length > 0 ? 'cnt-ok' : 'cnt-zero'}">◯${bd.ok.length}</span>
+              <span class="${bd.maybe.length > 0 ? 'cnt-maybe' : 'cnt-zero'}">△${bd.maybe.length}</span>
+              <span class="${bd.ng.length > 0 ? 'cnt-ng' : 'cnt-zero'}">×${bd.ng.length}</span>
+              <span class="sch-expand-hint">${isExpanded ? '▴' : '▾'}</span>
+            </div>
+          </div>
+          ${memoText ? `<div class="sch-memo-row"><span class="sch-memo-pill">メモ: ${escapeHtml(memoText)}</span></div>` : ''}
+          ${isExpanded ? renderEventDetailPanelHtml(ev, bd) : ''}
+        </article>
       `;
     };
 
-    let rowsHtml = '';
     if (withMonthSeparators) {
       const groups = groupEventsByMonthAsc(events);
-      rowsHtml = groups.map(grp => {
+      return groups.map(grp => {
         const badgeHtml = getMonthRelationBadgeHtml(grp.ymKey);
-        const sepHtml = `
-          <tr class="schedule-month-sep">
-            <td colspan="5">
-              <div class="sch-month-sep-inner">
-                <span class="sch-month-sep-left">
-                  <span>📅 ${escapeHtml(formatYearMonthLabel(grp.ymKey, false))}</span>
-                  ${badgeHtml}
-                </span>
-                <span class="sch-month-count">${grp.events.length}件</span>
-              </div>
-            </td>
-          </tr>
+        return `
+          <div class="sch-month-header">
+            <span class="sch-month-sep-left">
+              <span>${escapeHtml(formatYearMonthLabel(grp.ymKey, false))}</span>
+              ${badgeHtml}
+            </span>
+            <span class="sch-month-count">${grp.events.length}件</span>
+          </div>
+          <div class="sch-card-list">
+            ${grp.events.map(renderEventCard).join('')}
+          </div>
         `;
-        return sepHtml + grp.events.map(renderEventRow).join('');
       }).join('');
-    } else {
-      rowsHtml = events.map(renderEventRow).join('');
     }
-
-    return `
-      <div class="schedule-table-wrap">
-        <table class="schedule-table">
-          <thead>
-            <tr>
-              <th class="col-info">日時 / コート・メモ</th>
-              <th class="col-ok">◯</th>
-              <th class="col-maybe">△</th>
-              <th class="col-ng">×</th>
-              <th class="col-detail">詳細</th>
-            </tr>
-          </thead>
-          <tbody>
-            ${rowsHtml}
-          </tbody>
-        </table>
-      </div>
-    `;
+    return `<div class="sch-card-list">${events.map(renderEventCard).join('')}</div>`;
   }
 
   window.renderScheduleScreen = function() {
@@ -3563,8 +5188,8 @@
 
     if (!isRoomDataLoaded) {
       areaEl.innerHTML = `
-        <div style="text-align:center; padding:24px 14px; background:#f8f9fa; border:1px dashed var(--border); border-radius:12px; color:var(--text-muted); font-size:13px;">
-          ⏳ スケジュールを読み込み中...
+        <div style="text-align:center; padding:24px 14px; background:var(--surface); border:1px dashed var(--border); border-radius:16px; color:var(--text-muted); font-size:13px;">
+          予定を読み込み中...
         </div>`;
       return;
     }
@@ -3572,9 +5197,9 @@
     const sortedAll = sortEventsAsc(eventSchedules);
     if (!sortedAll.length) {
       areaEl.innerHTML = `
-        <div style="text-align:center; padding:22px 14px; background:#f8f9fa; border:1px dashed var(--border); border-radius:12px; color:var(--text-muted); font-size:13px; line-height:1.6;">
+        <div style="text-align:center; padding:24px 14px; background:var(--surface); border:1px dashed var(--border); border-radius:16px; color:var(--text-muted); font-size:13px; line-height:1.6;">
           開催予定はまだ登録されていません。<br>
-          「➕ 開催日を登録」から追加してください。
+          上の「開催日を登録」から追加してください。
         </div>`;
       return;
     }
@@ -3610,23 +5235,21 @@
 
     let upcomingSectionHtml = '';
     if (upcomingEvents.length > 0) {
-      const sectionLabelHtml = (pastEvents.length > 0 && showPastEvents)
-        ? `<div class="schedule-section-label">📅 今後の開催予定（${upcomingEvents.length}件）</div>`
-        : '';
-      upcomingSectionHtml = `
-        ${sectionLabelHtml}
-        ${buildScheduleTableHtml(upcomingEvents, todayKey, true)}
-      `;
+      const nextEv = upcomingEvents[0];
+      const restUpcoming = upcomingEvents.slice(1);
+      const nextCardHtml = buildNextSessionCardHtml(nextEv, todayKey);
+      const restHtml = restUpcoming.length > 0 ? buildScheduleTableHtml(restUpcoming, todayKey, true) : '';
+      upcomingSectionHtml = nextCardHtml + restHtml;
     } else {
       upcomingSectionHtml = `
         <div class="schedule-all-past-note">
           今後の開催予定はありません。<br>
-          「➕ 開催日を登録」から追加してください。
+          上の「開催日を登録」から追加してください。
         </div>
       `;
     }
 
-    areaEl.innerHTML = pastSectionHtml + upcomingSectionHtml;
+    areaEl.innerHTML = upcomingSectionHtml + (pastSectionHtml ? `<div style="margin-top:16px;">${pastSectionHtml}</div>` : '');
   };
 
   window.toggleEventDetail = function(eventId) {
@@ -4398,10 +6021,13 @@
       titleEl.textContent = '✋ 自分の名前をタップ';
       if (!allMembers.length) {
         bodyEl.innerHTML = `
-          <div style="text-align:center; padding:16px; color:var(--text-muted); font-size:13px;">
-            メンバーがまだ登録されていません。<br>先に「👥 メンバーを登録・編集」から名前を追加してください。
+          <div style="text-align:center; padding:16px; color:var(--text-muted); font-size:13px; line-height:1.6;">
+            メンバーがまだ登録されていません。<br>先に「管理 → メンバー登録・編集」から名前を追加してください。
           </div>
-          <button class="outline" style="width:100%;" onclick="closeAttendanceModal()">閉じる</button>
+          <div style="display:flex; flex-direction:column; gap:8px;">
+            <button type="button" style="width:100%;" onclick="closeAttendanceModal(); showScreen('register');">メンバー登録画面を開く</button>
+            <button type="button" class="outline" style="width:100%;" onclick="closeAttendanceModal()">閉じる</button>
+          </div>
         `;
         if (card) card.scrollTop = 0;
         return;
@@ -5335,7 +6961,7 @@
       const ri = parseInt(btn.getAttribute('data-speak-round'), 10);
       const speaking = isSpeakingMatch(ri);
       btn.classList.toggle('speaking', speaking);
-      btn.textContent = speaking ? '⏹ 停止' : '🔊 読み上げ';
+      btn.innerHTML = speaking ? SPEAK_MATCH_ACTIVE_HTML : SPEAK_MATCH_IDLE_HTML;
     });
 
     const newTestBtn = document.getElementById('btnTestNewMember');
@@ -5683,6 +7309,12 @@
   
   window.markRoomDataLoaded = function() {
     isRoomDataLoaded = true;
+    updateManageAndOnboardingUI();
+    if (pendingInitialMatchRoute) {
+      pendingInitialMatchRoute = false;
+      goToSetupOrMatch();
+      return;
+    }
     if (document.getElementById('screen-schedule').classList.contains('active')) renderScheduleScreen();
     if (document.getElementById('screen-schedule-manage').classList.contains('active')) renderScheduleManageScreen();
   };
@@ -5708,14 +7340,30 @@
     eventSchedules = Array.isArray(data.eventSchedules) ? data.eventSchedules : [];
     activeMatchCourtMeta = data.activeMatchCourtMeta || null;
 
+    const incomingSlots = Array.isArray(data.currentSlots) ? data.currentSlots : [];
+    const incomingSlotsJson = JSON.stringify(incomingSlots);
+
+    if (pendingInitialMatchRoute) {
+      pendingInitialMatchRoute = false;
+      if (schedule.length > 0) {
+        currentSlots = incomingSlots;
+        lastSyncedSlotsJson = incomingSlotsJson;
+      } else {
+        currentSlots = [];
+        lastSyncedSlotsJson = "[]";
+      }
+      renderMemberList();
+      updateManageAndOnboardingUI();
+      goToSetupOrMatch();
+      return;
+    }
+
     const isMatchScreen = document.getElementById('screen-match').classList.contains('active');
     const isSetupScreen = document.getElementById('screen-setup').classList.contains('active');
     const isScheduleScreen = document.getElementById('screen-schedule').classList.contains('active');
     const isScheduleManageScreen = document.getElementById('screen-schedule-manage').classList.contains('active');
     const isCourtsScreen = document.getElementById('screen-courts').classList.contains('active');
 
-    const incomingSlots = Array.isArray(data.currentSlots) ? data.currentSlots : [];
-    const incomingSlotsJson = JSON.stringify(incomingSlots);
     // 試合進行中（scheduleあり）のときだけFirestoreのcurrentSlotsを同期し、未開始時に過去メンバーが残らないようにする
     const shouldSyncSlots = schedule.length > 0;
     if (shouldSyncSlots) {
@@ -5727,6 +7375,7 @@
     }
 
     renderMemberList();
+    updateManageAndOnboardingUI();
     if (isCourtsScreen) renderCourtList();
     if (isScheduleScreen) renderScheduleScreen();
     if (isScheduleManageScreen) renderScheduleManageScreen();
@@ -5736,6 +7385,8 @@
         renderMatches();
         document.getElementById('post-reset-nav').style.display = 'none';
         document.getElementById('match-control-btns').style.display = 'flex';
+        const rankCard = document.getElementById('todayRankingCard');
+        if (rankCard) rankCard.style.display = 'block';
       }
       if(isSetupScreen) {
         document.getElementById('btnContinueGenerate').style.display = 'block';
@@ -5748,6 +7399,10 @@
         renderMatches();
         document.getElementById('post-reset-nav').style.display = 'block';
         document.getElementById('match-control-btns').style.display = 'none';
+        const rankCard = document.getElementById('todayRankingCard');
+        if (rankCard) rankCard.style.display = 'none';
+        const leaderBar = document.getElementById('todayLeaderBar');
+        if (leaderBar) leaderBar.style.display = 'none';
       }
       if(isSetupScreen) {
         document.getElementById('btnContinueGenerate').style.display = 'none';
