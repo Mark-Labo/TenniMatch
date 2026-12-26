@@ -2,7 +2,7 @@
 <html lang="ja">
 <head>
   <meta charset="utf-8" />
-  <title>🎾TenniMatch v5.1.00</title>
+  <title>🎾TenniMatch v5.1.01</title>
   <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no" />
 
   <script>
@@ -386,6 +386,45 @@
       display: flex;
       align-items: center;
       gap: 6px;
+    }
+    /* v5.1.01: 自動入室ローディング＆復帰操作UI */
+    .lobby-autologin-box {
+      display: none;
+      padding: 24px 12px 14px;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 14px;
+      line-height: 1.65;
+    }
+    .lobby-spinner {
+      width: 28px;
+      height: 28px;
+      margin: 0 auto 12px;
+      border: 3px solid var(--surface-high);
+      border-top-color: var(--primary);
+      border-radius: 999px;
+      animation: tmSpin 0.85s linear infinite;
+    }
+    @keyframes tmSpin {
+      to { transform: rotate(360deg); }
+    }
+    .lobby-autologin-sub {
+      display: none;
+      margin-top: 8px;
+      font-size: 12px;
+      color: var(--text-muted);
+      line-height: 1.55;
+    }
+    .lobby-autologin-actions {
+      display: none;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 16px;
+    }
+    .lobby-autologin-actions button {
+      width: 100%;
+      padding: 11px 14px;
+      font-size: 13.5px;
     }
 
     /* 初心者ガイドカード（メンバー未登録時） */
@@ -2435,7 +2474,7 @@
 
         navigator.serviceWorker.register('sw.js')
           .then(reg => {
-            console.log('v5.1.00 PWA Registered!');
+            console.log('v5.1.01 PWA Registered!');
             reg.addEventListener('updatefound', () => {
               const installingWorker = reg.installing;
               installingWorker.addEventListener('statechange', () => {
@@ -2454,7 +2493,7 @@
     window.addEventListener('DOMContentLoaded', () => {
       const headerTitle = document.getElementById('headerTitle');
       if (headerTitle && isTestEnv) {
-        headerTitle.innerHTML = 'TenniMatch v5.1.00 <span class="env-badge">試験環境</span>';
+        headerTitle.innerHTML = 'TenniMatch v5.1.01 <span class="env-badge">試験環境</span>';
       }
     });
   </script>
@@ -2470,7 +2509,7 @@
           <path d="M5.5 6.5c3 2.5 3 8.5 0 11M18.5 6.5c-3 2.5-3 8.5 0 11"></path>
         </svg>
       </span>
-      <div id="headerTitle">TenniMatch v5.1.00</div>
+      <div id="headerTitle">TenniMatch v5.1.01</div>
     </div>
     <div id="roomInfo" style="display:none;">
       <span class="room-pill" title="現在の部屋"><span class="room-pill-dot"></span><strong id="roomIdDisplay">---</strong></span>
@@ -2494,8 +2533,15 @@
       <h2>TenniMatch ロビー</h2>
       <p>サークル専用の部屋を作成するか、共有された部屋名とパスワードで入室してください。</p>
     </div>
-    <div id="lobbyAutoLoginBox" style="display:none; padding: 24px 12px; text-align:center; color: var(--text-muted); font-size: 14px; line-height: 1.7;">
+    <div id="lobbyAutoLoginBox" class="lobby-autologin-box">
+      <div id="lobbyAutoLoginSpinner" class="lobby-spinner" aria-hidden="true"></div>
       <div id="lobbyAutoLoginMsg" style="font-weight: 700; color: var(--primary);">部屋へ自動入室しています...</div>
+      <div id="lobbyAutoLoginSubMsg" class="lobby-autologin-sub"></div>
+      <div id="lobbyAutoLoginActions" class="lobby-autologin-actions">
+        <button type="button" onclick="retryAutoLogin()">再試行する</button>
+        <button type="button" class="outline" onclick="reloadAppPage()">ページを再読み込み</button>
+        <button type="button" class="muted" onclick="cancelAutoLoginToManual()">手動で入室する</button>
+      </div>
     </div>
     <div id="lobbyFormArea">
       <div class="lobby-panel">
@@ -3176,25 +3222,127 @@
     try { localStorage.setItem(key, val); } catch (e) {}
   }
 
-  function setLobbyAutoLoginState(isLoading, targetRoomId = "") {
+  // v5.1.01: 自動入室のハング防止・タイムアウト・復帰制御
+  let autoLoginAttemptId = 0;
+  let autoLoginTargetRoom = "";
+  let autoLoginStartedAt = 0;
+  let autoLoginInFlight = false;
+  let autoLoginSlowTimer = null;
+
+  function clearAutoLoginSlowTimer() {
+    if (autoLoginSlowTimer) {
+      clearTimeout(autoLoginSlowTimer);
+      autoLoginSlowTimer = null;
+    }
+  }
+
+  function setLobbyAutoLoginState(isLoading, targetRoomId = "", options = {}) {
     const box = document.getElementById("lobbyAutoLoginBox");
+    const spinner = document.getElementById("lobbyAutoLoginSpinner");
     const msg = document.getElementById("lobbyAutoLoginMsg");
+    const subMsg = document.getElementById("lobbyAutoLoginSubMsg");
+    const actions = document.getElementById("lobbyAutoLoginActions");
     const formArea = document.getElementById("lobbyFormArea");
     if (!box || !formArea) return;
+
+    clearAutoLoginSlowTimer();
+    const isError = Boolean(options && options.isError);
+
     if (isLoading) {
+      autoLoginInFlight = true;
+      autoLoginTargetRoom = targetRoomId || autoLoginTargetRoom;
+      autoLoginStartedAt = Date.now();
+      if (spinner) spinner.style.display = "block";
       if (msg) {
         const roomLabel = targetRoomId ? `「${targetRoomId}」` : "部屋";
-        msg.textContent = pendingTargetScreen === "schedule"
-          ? `${roomLabel}の予定画面を開いています...`
-          : `${roomLabel}へ自動入室しています...`;
+        msg.style.color = "var(--primary)";
+        msg.textContent = options.customMsg || (
+          pendingTargetScreen === "schedule"
+            ? `${roomLabel}の予定画面を開いています...`
+            : `${roomLabel}へ自動入室しています...`
+        );
       }
+      if (subMsg) {
+        subMsg.textContent = options.subMsg || "";
+        subMsg.style.display = options.subMsg ? "block" : "none";
+      }
+      if (actions) actions.style.display = options.showActions ? "flex" : "none";
+      box.style.display = "block";
+      formArea.style.display = "none";
+
+      if (!options.showActions) {
+        const activeAttempt = autoLoginAttemptId;
+        autoLoginSlowTimer = setTimeout(() => {
+          if (!autoLoginInFlight || activeAttempt !== autoLoginAttemptId) return;
+          if (subMsg) {
+            subMsg.textContent = "通信に時間がかかっています。このまま少し待つか、下のボタンをお試しください。";
+            subMsg.style.display = "block";
+          }
+          if (actions) actions.style.display = "flex";
+        }, 3500);
+      }
+    } else if (isError) {
+      autoLoginInFlight = false;
+      if (spinner) spinner.style.display = "none";
+      if (msg) {
+        msg.style.color = "var(--danger)";
+        msg.textContent = options.customMsg || "自動入室に失敗しました";
+      }
+      if (subMsg) {
+        subMsg.textContent = options.subMsg || "電波状況をご確認のうえ、再試行するか手動で入室してください。";
+        subMsg.style.display = "block";
+      }
+      if (actions) actions.style.display = "flex";
       box.style.display = "block";
       formArea.style.display = "none";
     } else {
+      autoLoginInFlight = false;
+      if (spinner) spinner.style.display = "none";
+      if (subMsg) { subMsg.textContent = ""; subMsg.style.display = "none"; }
+      if (actions) actions.style.display = "none";
       box.style.display = "none";
       formArea.style.display = "block";
     }
   }
+
+  window.retryAutoLogin = function() {
+    const targetRoom = autoLoginTargetRoom || (document.getElementById("joinRoomId")?.value || "").trim() || safeGetStorage(storagePrefix + "lastTenniMatchRoom") || "";
+    if (!targetRoom) {
+      cancelAutoLoginToManual();
+      return;
+    }
+    checkLocalMemory(targetRoom);
+  };
+
+  window.cancelAutoLoginToManual = function() {
+    autoLoginAttemptId++;
+    setLobbyAutoLoginState(false);
+    updateLobbyDeepLinkNotice();
+    showScreen('lobby');
+  };
+
+  window.reloadAppPage = function() {
+    window.location.reload();
+  };
+
+  // iOS PWA でスリープ／バックグラウンド復帰時にローディングが固まっていたら自動再接続
+  function recoverStalledAutoLoginOnResume(forceRetry = false) {
+    const lobbyScreen = document.getElementById("screen-lobby");
+    const autoBox = document.getElementById("lobbyAutoLoginBox");
+    if (!lobbyScreen || !lobbyScreen.classList.contains("active")) return;
+    if (!autoBox || autoBox.style.display === "none") return;
+    if (roomId) return;
+    const elapsed = Date.now() - autoLoginStartedAt;
+    if (forceRetry || (autoLoginInFlight && elapsed > 4000)) {
+      window.retryAutoLogin();
+    }
+  }
+  window.addEventListener("pageshow", (ev) => {
+    if (ev && ev.persisted) recoverStalledAutoLoginOnResume(true);
+  });
+  document.addEventListener("visibilitychange", () => {
+    if (document.visibilityState === "visible") recoverStalledAutoLoginOnResume(false);
+  });
 
   function updateLobbyDeepLinkNotice() {
     const noticeEl = document.getElementById("lobbyDeepLinkNotice");
@@ -3245,7 +3393,6 @@
     if (savedPw) {
       document.getElementById("joinRoomId").value = targetRoomId;
       document.getElementById("joinRoomPw").value = savedPw;
-      setLobbyAutoLoginState(true, targetRoomId);
       await handleJoinRoom(true);
     } else {
       document.getElementById("joinRoomId").value = targetRoomId;
@@ -3261,7 +3408,13 @@
     if(!pw) { alert("パスワードを設定してください（必須です）"); return; }
     if(!rId) rId = "r-" + Math.random().toString(36).substring(2,8);
 
-    const status = await window.createNewRoomAuth(rId, pw);
+    let status = "";
+    try {
+      status = await window.createNewRoomAuth(rId, pw);
+    } catch (err) {
+      alert("⚠️ 通信に失敗しました。電波状況をご確認のうえ再度お試しください。");
+      return;
+    }
     if(status === "EXISTS") {
       alert("⚠️ その部屋名は既に使われています。別の名前にしてください。");
       return;
@@ -3281,16 +3434,44 @@
       return;
     }
 
+    const attemptId = ++autoLoginAttemptId;
+    if (isAuto) {
+      setLobbyAutoLoginState(true, rId);
+    }
+
     let status = "";
     try {
-      status = await window.checkRoomAuth(rId, pw);
+      status = await window.checkRoomAuth(rId, pw, {
+        onRetry: () => {
+          if (!isAuto || attemptId !== autoLoginAttemptId) return;
+          const msg = document.getElementById("lobbyAutoLoginMsg");
+          const subMsg = document.getElementById("lobbyAutoLoginSubMsg");
+          const actions = document.getElementById("lobbyAutoLoginActions");
+          if (msg) msg.textContent = `「${rId}」へ再接続しています...`;
+          if (subMsg) {
+            subMsg.textContent = "通信応答が遅いため自動で再試行しています。";
+            subMsg.style.display = "block";
+          }
+          if (actions) actions.style.display = "flex";
+        }
+      });
     } catch (err) {
-      setLobbyAutoLoginState(false);
-      updateLobbyDeepLinkNotice();
-      if(!isAuto) alert("⚠️ 通信に失敗しました。電波状況をご確認のうえ再度お試しください。");
-      else showScreen('lobby');
+      if (attemptId !== autoLoginAttemptId) return;
+      if (isAuto) {
+        setLobbyAutoLoginState(false, rId, {
+          isError: true,
+          customMsg: `「${rId}」への自動入室がタイムアウトしました`,
+          subMsg: "電波状況をご確認のうえ「再試行する」を押すか、手動で入室してください。"
+        });
+      } else {
+        setLobbyAutoLoginState(false);
+        updateLobbyDeepLinkNotice();
+        alert("⚠️ 通信に失敗しました。電波状況をご確認のうえ再度お試しください。");
+      }
       return;
     }
+
+    if (attemptId !== autoLoginAttemptId) return;
 
     if(status === "NOT_FOUND") {
       setLobbyAutoLoginState(false);
@@ -7945,29 +8126,85 @@
 
 <script type="module">
   import { initializeApp } from "https://www.gstatic.com/firebasejs/12.10.0/firebase-app.js";
-  import { getFirestore, doc, setDoc, getDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/12.10.0/firebase-firestore.js";
+  import { initializeFirestore, getFirestore, doc, setDoc, getDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/12.10.0/firebase-firestore.js";
   const firebaseConfig = { apiKey: "AIzaSyBXBOgFKYf5hOJXnxgT7xMwkQREv1tXxWg", authDomain: "tennis-match-ranking-man-58aee.firebaseapp.com", projectId: "tennis-match-ranking-man-58aee", storageBucket: "tennis-match-ranking-man-58aee.firebasestorage.app", messagingSenderId: "452972436558", appId: "1:452972436558:web:68357629ca021a6d6f771f" };
-  const app = initializeApp(firebaseConfig); 
-  const db = getFirestore(app);
-  
+  const app = initializeApp(firebaseConfig);
+  // v5.1.01: iOS Safari / PWA で Firestore 通信がハングする現象対策としてロングポーリング自動検出を有効化
+  let db;
+  try {
+    db = initializeFirestore(app, { experimentalAutoDetectLongPolling: true });
+  } catch (e) {
+    db = getFirestore(app);
+  }
+
+  function withTimeout(promise, ms) {
+    let timerId = null;
+    const timeoutPromise = new Promise((_, reject) => {
+      timerId = setTimeout(() => reject(new Error("AUTH_TIMEOUT")), ms);
+    });
+    return Promise.race([promise, timeoutPromise]).finally(() => {
+      if (timerId) clearTimeout(timerId);
+    });
+  }
+
+  async function checkRoomAuthViaSdk(rId, pw) {
+    const snap = await getDoc(doc(db, firestoreRoomsCollection, rId));
+    if (!snap.exists()) return "NOT_FOUND";
+    if (snap.data().password !== pw) return "WRONG_PW";
+    return "OK";
+  }
+
+  // SDK の WebChannel 接続が iOS PWA 復帰直後に詰まった場合の軽量 HTTPS REST フォールバック
+  async function checkRoomAuthViaRest(rId, pw, timeoutMs = 6000) {
+    const url = `https://firestore.googleapis.com/v1/projects/${encodeURIComponent(firebaseConfig.projectId)}/databases/(default)/documents/${encodeURIComponent(firestoreRoomsCollection)}/${encodeURIComponent(rId)}?key=${encodeURIComponent(firebaseConfig.apiKey)}`;
+    const controller = typeof AbortController === "function" ? new AbortController() : null;
+    let timerId = null;
+    if (controller) {
+      timerId = setTimeout(() => controller.abort(), timeoutMs);
+    }
+    try {
+      const res = await fetch(url, {
+        method: "GET",
+        cache: "no-store",
+        signal: controller ? controller.signal : undefined
+      });
+      if (res.status === 404) return "NOT_FOUND";
+      if (!res.ok) throw new Error(`REST_HTTP_${res.status}`);
+      const json = await res.json();
+      const pwField = json && json.fields && json.fields.password;
+      const storedPw = (pwField && typeof pwField.stringValue === "string") ? pwField.stringValue : undefined;
+      return storedPw === pw ? "OK" : "WRONG_PW";
+    } finally {
+      if (timerId) clearTimeout(timerId);
+    }
+  }
+
   let unsubscribe = null;
   let roomRef = null;
-  window.checkRoomAuth = async (rId, pw) => {
-    const snap = await getDoc(doc(db, firestoreRoomsCollection, rId));
-    if(!snap.exists()) return "NOT_FOUND";
-    if(snap.data().password !== pw) return "WRONG_PW";
-    return "OK";
+  window.checkRoomAuth = async (rId, pw, options = {}) => {
+    try {
+      return await withTimeout(checkRoomAuthViaSdk(rId, pw), 5500);
+    } catch (firstErr) {
+      if (options && typeof options.onRetry === "function") {
+        try { options.onRetry(); } catch (_) {}
+      }
+      try {
+        return await checkRoomAuthViaRest(rId, pw, 6000);
+      } catch (restErr) {
+        return await withTimeout(checkRoomAuthViaSdk(rId, pw), 6000);
+      }
+    }
   };
 
   window.createNewRoomAuth = async (rId, pw) => {
-    const snap = await getDoc(doc(db, firestoreRoomsCollection, rId));
+    const snap = await withTimeout(getDoc(doc(db, firestoreRoomsCollection, rId)), 10000);
     if (snap.exists() && snap.data().password) {
       return "EXISTS";
     }
-    await setDoc(doc(db, firestoreRoomsCollection, rId), { 
+    await withTimeout(setDoc(doc(db, firestoreRoomsCollection, rId), { 
       password: pw, 
       createdAt: new Date().toISOString() 
-    }, { merge: true });
+    }, { merge: true }), 10000);
     return "OK";
   };
 
@@ -7979,6 +8216,8 @@
     unsubscribe = onSnapshot(roomRef, (snap) => { 
       if(snap.exists()) loadData(snap.data());
       else if (window.markRoomDataLoaded) window.markRoomDataLoaded();
+    }, (err) => {
+      console.warn('Firestore snapshot warning:', err);
     });
   };
   if(window.initApp) window.initApp();

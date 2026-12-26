@@ -1,5 +1,5 @@
 // キャッシュのバージョン名（アップデートの際はこの名前を変更します）
-const CACHE_NAME = 'app-cache-v5.1.00';
+const CACHE_NAME = 'app-cache-v5.1.01';
 
 // キャッシュするファイルのリスト
 const urlsToCache = [
@@ -42,8 +42,12 @@ self.addEventListener('activate', event => {
   );
 });
 
-// ネットワークリクエストの処理：キャッシュがあればそれを返し、無ければネットワークへ
+// ネットワークリクエストの処理：同一オリジンのGETのみキャッシュ参照し、Firestore等の外部通信・POST等は素通しする（iOS PWAの通信ハング対策）
 self.addEventListener('fetch', event => {
+  if (event.request.method !== 'GET') return;
+  const reqUrl = new URL(event.request.url);
+  if (reqUrl.origin !== self.location.origin) return;
+
   event.respondWith(
     caches.match(event.request)
       .then(response => {
