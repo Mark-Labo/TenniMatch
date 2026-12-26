@@ -26,31 +26,32 @@
 
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@600;700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
   <style>
-    /* === v5.1.00 案A: Fresh Court Daylight テーマトークン === */
+    /* === v5.1.00 案A: Fresh Court Daylight テーマトークン（高コントラスト調整版） === */
     :root {
       --primary: #004526;
       --primary-dark: #00311a;
-      --primary-container: #1b5e3a;
-      --primary-soft: #e6f3ea;
+      --primary-container: #155334;
+      --primary-soft: #dff3e7;
       --court-lime: #d9f94b;
       --on-court-lime: #152e1e;
+      --share-blue: #1d63b8;
       --secondary: #a23e18;
       --secondary-bg: #ffdbcf;
       --secondary-text: #5c1900;
       --danger: #ba1a1a;
       --danger-bg: #fce8e6;
       --danger-text: #ba1a1a;
-      --success: #1b5e3a;
-      --bg: #f4fcef;
+      --success: #155334;
+      --bg: #ebefed;
       --surface: #ffffff;
-      --surface-low: #eef6e9;
-      --surface-container: #e8f0e3;
-      --surface-high: #e2ebde;
-      --text-main: #161d16;
-      --text-muted: #404942;
-      --border: #c0c9bf;
-      --border-subtle: rgba(192, 201, 191, 0.72);
-      --shadow-card: 0 2px 10px rgba(0, 69, 38, 0.05);
+      --surface-low: #f4f7f5;
+      --surface-container: #e6ece8;
+      --surface-high: #dce5df;
+      --text-main: #141c16;
+      --text-muted: #4b574f;
+      --border: #c2ccc5;
+      --border-subtle: #d3dcd6;
+      --shadow-card: 0 2px 10px rgba(14, 38, 24, 0.07);
       --radius-sm: 10px;
       --radius-md: 16px;
       --radius-lg: 20px;
@@ -71,12 +72,11 @@
       padding-bottom: calc(86px + env(safe-area-inset-bottom, 0px));
     }
 
-    /* ヘッダー（スリム＆高視認） */
+    /* ヘッダー（白地＋境界線でコンテンツ背景と明確分離） */
     header {
-      background: rgba(244, 252, 239, 0.94);
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
+      background: #ffffff;
       border-bottom: 1px solid var(--border-subtle);
+      box-shadow: 0 1px 6px rgba(14, 38, 24, 0.06);
       padding: 10px 14px;
       position: sticky;
       top: 0;
@@ -183,10 +183,9 @@
       right: 0;
       bottom: 0;
       z-index: 120;
-      background: rgba(255, 255, 255, 0.96);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
+      background: #ffffff;
       border-top: 1px solid var(--border-subtle);
+      box-shadow: 0 -2px 12px rgba(14, 38, 24, 0.07);
       padding: 6px 8px calc(8px + env(safe-area-inset-bottom, 0px));
       display: none;
     }
@@ -196,7 +195,7 @@
       margin: 0 auto;
       display: grid;
       grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 4px;
+      gap: 6px;
     }
     .bnav-btn {
       position: relative;
@@ -204,7 +203,7 @@
       color: var(--text-muted);
       border: none;
       border-radius: 14px;
-      padding: 6px 4px;
+      padding: 7px 4px;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -224,8 +223,12 @@
       flex-shrink: 0;
     }
     .bnav-btn.active {
-      background: var(--surface-low);
-      color: var(--primary);
+      background: var(--primary);
+      color: #ffffff;
+      box-shadow: 0 2px 8px rgba(0, 69, 38, 0.24);
+    }
+    .bnav-btn.active svg {
+      color: var(--court-lime);
     }
     .bnav-dot {
       position: absolute;
@@ -327,6 +330,10 @@
       font-weight: 600;
     }
     button.success { background: var(--primary-container); color: #fff; }
+    button.share-schedule-btn {
+      background: var(--share-blue);
+      color: #ffffff;
+    }
 
     .svg-ic {
       width: 16px;
@@ -703,26 +710,34 @@
     .overflow-menu-item:active { background: var(--surface-low); }
     .overflow-menu-item.danger-item { color: var(--danger); }
 
-    /* コンパクト番号ガイド */
+    /* コンパクト番号ガイド（白カード＋左濃緑ラインで背景と明確分離） */
     .player-guide-bar {
-      background: var(--surface-low);
+      background: var(--surface);
       border: 1px solid var(--border-subtle);
+      border-left: 4px solid var(--primary);
       border-radius: 12px;
       padding: 9px 12px;
       margin-bottom: 12px;
       font-size: 12.5px;
+      font-weight: 600;
       color: var(--text-main);
-      line-height: 1.55;
+      line-height: 1.6;
       overflow-wrap: anywhere;
+      box-shadow: var(--shadow-card);
     }
     .player-guide-label {
-      font-size: 11px;
+      display: inline-block;
+      font-size: 10.5px;
       font-weight: 700;
-      color: var(--primary);
-      margin-right: 6px;
+      background: var(--primary);
+      color: #ffffff;
+      padding: 1px 7px;
+      border-radius: 999px;
+      margin-right: 7px;
+      vertical-align: middle;
     }
 
-    /* 試合カード（案A スコアボード刷新・WIN位置修正済み） */
+    /* 試合カード（濃緑ヘッダー＋はっきり色分けした勝者/敗者行） */
     .match-card {
       background: var(--surface);
       border: 1px solid var(--border-subtle);
@@ -735,11 +750,12 @@
     }
     .match-card.combo-editing {
       border-color: var(--secondary);
-      box-shadow: 0 0 0 2px rgba(162, 62, 24, 0.15);
+      box-shadow: 0 0 0 2px rgba(162, 62, 24, 0.18);
     }
     .match-head {
-      background: var(--surface-low);
-      border-bottom: 1px solid var(--border-subtle);
+      background: var(--primary-container);
+      color: #ffffff;
+      border-bottom: 1px solid rgba(0, 0, 0, 0.08);
       padding: 10px 14px;
       display: flex;
       align-items: center;
@@ -754,9 +770,9 @@
     }
     .match-head-title {
       font-weight: 700;
-      color: var(--primary);
+      color: #ffffff;
       font-size: 14px;
-      letter-spacing: 0.03em;
+      letter-spacing: 0.04em;
     }
     .match-status-pill {
       font-size: 11px;
@@ -770,8 +786,8 @@
       color: var(--on-court-lime);
     }
     .match-status-pill.is-pending {
-      background: var(--secondary-bg);
-      color: var(--secondary-text);
+      background: #ffffff;
+      color: var(--secondary);
     }
     .match-head-actions {
       display: flex;
@@ -782,9 +798,9 @@
       max-width: 100%;
     }
     button.combo-edit-btn {
-      background: var(--surface);
+      background: rgba(255, 255, 255, 0.96);
       color: var(--text-main);
-      border: 1px solid var(--border);
+      border: 1px solid rgba(255, 255, 255, 0.45);
       font-size: 12px;
       font-weight: 700;
       padding: 6px 11px;
@@ -793,14 +809,14 @@
       overflow-wrap: anywhere;
     }
     button.combo-edit-btn.active {
-      background: var(--primary);
-      color: #fff;
-      border-color: var(--primary);
+      background: var(--court-lime);
+      color: var(--on-court-lime);
+      border-color: var(--court-lime);
     }
     button.speak-match-btn {
-      background: var(--surface);
+      background: rgba(255, 255, 255, 0.96);
       color: var(--text-main);
-      border: 1px solid var(--border);
+      border: 1px solid rgba(255, 255, 255, 0.45);
       font-size: 12px;
       font-weight: 700;
       padding: 6px 11px;
@@ -816,7 +832,7 @@
     }
     button.speak-match-btn.speaking svg { color: #fff; }
 
-    .match-body { padding: 12px 14px; }
+    .match-body { padding: 13px 14px; background: var(--surface); }
     .combo-edit-hint {
       font-size: 12px;
       color: var(--secondary-text);
@@ -864,19 +880,19 @@
       display: flex;
       align-items: center;
       gap: 10px;
-      background: var(--surface-low);
-      border: 1px solid transparent;
+      background: #f6f8f7;
+      border: 1px solid #d5ddd8;
       border-radius: 14px;
       padding: 10px 12px;
     }
     .court-box.multi-court .team-row { background: var(--surface); }
     .team-row.win {
-      border-color: rgba(0, 69, 38, 0.32);
-      background: #edf7eb;
+      border: 1.5px solid #1b7c4b;
+      background: #dff3e7;
     }
     .team-row.lose {
-      background: var(--surface);
-      border-color: var(--border-subtle);
+      background: #f7f9f8;
+      border: 1px solid #d5ddd8;
     }
     .team-players {
       flex: 1 1 auto;
@@ -1369,104 +1385,143 @@
     .sch-card-list {
       display: flex;
       flex-direction: column;
-      gap: 9px;
+      gap: 8px;
     }
     .sch-card {
       background: var(--surface);
       border: 1px solid var(--border-subtle);
-      border-radius: var(--radius-md);
-      padding: 13px 14px;
+      border-radius: 14px;
+      padding: 11px 12px;
       cursor: pointer;
       transition: border-color 0.15s ease, background 0.15s ease;
       box-shadow: var(--shadow-card);
     }
+    .sch-card.is-next {
+      border-left: 4px solid var(--primary);
+    }
     .sch-card.is-today {
-      border-color: rgba(0, 69, 38, 0.45);
-      background: #f8fdf6;
+      border-color: rgba(0, 69, 38, 0.5);
+      border-left: 4px solid var(--primary);
+      background: #f5fbf7;
     }
     .sch-card.is-past {
-      background: #f9fbf8;
+      background: #f7f9f8;
       opacity: 0.92;
     }
     .sch-card.is-expanded {
       border-color: var(--primary);
     }
-    .sch-card-top {
+    .sch-card-main {
       display: flex;
-      align-items: flex-start;
+      align-items: center;
       justify-content: space-between;
       gap: 8px;
-      margin-bottom: 5px;
+    }
+    .sch-card-info {
+      flex: 1 1 0;
+      min-width: 0;
     }
     .sch-line1 {
-      font-size: 15px;
+      font-size: 14.5px;
       font-weight: 700;
       color: var(--text-main);
       line-height: 1.3;
       display: flex;
       flex-wrap: wrap;
-      align-items: baseline;
-      gap: 3px 7px;
+      align-items: center;
+      gap: 2px 6px;
       font-variant-numeric: tabular-nums;
     }
     .sch-card.is-past .sch-line1 { color: var(--text-muted); }
-    .sch-time { font-size: 14px; font-weight: 700; white-space: nowrap; }
-    .sch-card-bottom {
+    .sch-time { font-size: 13.5px; font-weight: 700; white-space: nowrap; }
+    .sch-line2 {
+      margin-top: 4px;
+      font-size: 12.5px;
+      color: var(--text-muted);
+      line-height: 1.3;
       display: flex;
       align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-    .sch-court-text {
-      font-size: 13px;
-      color: var(--text-muted);
+      gap: 6px;
       min-width: 0;
-      overflow-wrap: anywhere;
-      line-height: 1.35;
+      overflow: hidden;
     }
-    .sch-counts-inline {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      font-size: 12.5px;
-      font-weight: 700;
-      font-variant-numeric: tabular-nums;
-      flex-shrink: 0;
+    .sch-court {
+      flex: 0 1 auto;
+      min-width: 0;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      font-weight: 500;
     }
-    .sch-memo-row {
-      margin-top: 7px;
-    }
-    .sch-memo-pill {
-      display: inline-block;
-      font-size: 11.5px;
+    .sch-memo {
+      flex: 0 1 auto;
+      min-width: 0;
+      font-size: 11px;
       font-weight: 700;
       color: var(--secondary-text);
       background: var(--secondary-bg);
-      padding: 2px 9px;
-      border-radius: 8px;
-      line-height: 1.4;
-      overflow-wrap: anywhere;
+      padding: 1px 7px;
+      border-radius: 6px;
+      line-height: 1.35;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .sch-right-counts {
+      flex: 0 0 auto;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .sch-cnt-col {
+      min-width: 26px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      line-height: 1.1;
+    }
+    .sch-cnt-sym {
+      font-size: 10.5px;
+      font-weight: 700;
+      margin-bottom: 2px;
+    }
+    .sch-cnt-num {
+      font-family: 'JetBrains Mono', 'Noto Sans JP', monospace;
+      font-size: 17px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+    }
+    .sch-next-tag {
+      font-size: 10px;
+      font-weight: 700;
+      background: var(--primary);
+      color: #ffffff;
+      padding: 1px 6px;
+      border-radius: 999px;
+      white-space: nowrap;
     }
     .sch-today-tag {
-      font-size: 10.5px;
+      font-size: 10px;
       font-weight: 700;
       background: var(--court-lime);
       color: var(--on-court-lime);
-      padding: 1px 7px;
+      padding: 1px 6px;
       border-radius: 999px;
       white-space: nowrap;
     }
     .dow-sat { color: #1958b7; }
     .dow-sun { color: #ba1a1a; }
-    .cnt-ok { color: var(--primary); }
-    .cnt-maybe { color: var(--secondary); }
-    .cnt-ng { color: var(--text-muted); }
-    .cnt-zero { color: #9ea89e; font-weight: 500; }
+    .cnt-ok { color: #0b6e35; }
+    .cnt-maybe { color: #b45309; }
+    .cnt-ng { color: #ba1a1a; }
+    .cnt-zero { color: #a7b2ab; font-weight: 500; }
     .sch-expand-hint {
-      font-size: 11.5px;
+      font-size: 12px;
       font-weight: 700;
       color: var(--primary);
+      padding-left: 2px;
       white-space: nowrap;
     }
 
@@ -2088,7 +2143,7 @@
     window.addEventListener('DOMContentLoaded', () => {
       const headerTitle = document.getElementById('headerTitle');
       if (headerTitle && isTestEnv) {
-        headerTitle.innerHTML = '🎾TenniMatch v5.1.00 <span class="env-badge">試験環境</span>';
+        headerTitle.innerHTML = 'TenniMatch v5.1.00 <span class="env-badge">試験環境</span>';
       }
     });
   </script>
@@ -2104,7 +2159,7 @@
           <path d="M5.5 6.5c3 2.5 3 8.5 0 11M18.5 6.5c-3 2.5-3 8.5 0 11"></path>
         </svg>
       </span>
-      <div id="headerTitle">🎾TenniMatch v5.1.00</div>
+      <div id="headerTitle">TenniMatch v5.1.00</div>
     </div>
     <div id="roomInfo" style="display:none;">
       <span class="room-pill" title="現在の部屋"><span class="room-pill-dot"></span><strong id="roomIdDisplay">---</strong></span>
@@ -2530,7 +2585,7 @@
     
     <div id="shareButtons" style="display:flex; flex-direction:column; gap:10px; margin-top:8px;">
       <button type="button" id="btnShareRoom" onclick="executeShare('room')">現在の部屋を共有</button>
-      <button type="button" id="btnShareSchedule" class="success" onclick="executeShare('schedule')">予定一覧を共有</button>
+      <button type="button" id="btnShareSchedule" class="share-schedule-btn" onclick="executeShare('schedule')">予定一覧を共有</button>
       <button type="button" id="btnShareTool" class="outline" onclick="executeShare('tool')">当ツールのURLのみを共有</button>
     </div>
 
@@ -4148,20 +4203,31 @@
     if (podiumEl) {
       if (list.length >= 2) {
         const top3 = list.slice(0, 3);
-        const order = top3.length === 3 ? [top3[1], top3[0], top3[2]] : [top3[0], top3[1]];
-        const rankLabels = top3.length === 3 ? ['#2', '#1 MVP', '#3'] : ['#1 MVP', '#2'];
+        let curRank = 1;
+        const rankedTop = top3.map((p, idx) => {
+          if (idx > 0) {
+            const prev = top3[idx - 1];
+            let tie = false;
+            if (sortMode === 'gameRatio') tie = (prev.gameRatio === p.gameRatio && prev.games === p.games);
+            else if (sortMode === 'winRate') tie = (prev.winRate === p.winRate && prev.w === p.w);
+            else if (sortMode === 'attendanceRate') tie = (prev.attendanceRate === p.attendanceRate && prev.joinedDays === p.joinedDays);
+            else tie = (prev.avg === p.avg && prev.games === p.games);
+            if (!tie) curRank = idx + 1;
+          }
+          return { p, rank: curRank };
+        });
         const formatVal = (p) => {
           if (sortMode === 'gameRatio') return `${(p.gameRatio * 100).toFixed(1)}%`;
           if (sortMode === 'winRate') return `${(p.winRate * 100).toFixed(1)}%`;
           if (sortMode === 'attendanceRate') return `${(p.attendanceRate * 100).toFixed(1)}%`;
           return `${p.avg.toFixed(2)}G`;
         };
-        podiumEl.innerHTML = `<div class="podium-grid" style="${top3.length === 2 ? 'grid-template-columns:repeat(2,minmax(0,1fr));' : ''}">
-          ${order.map((p, idx) => {
-            const isFirst = rankLabels[idx].startsWith('#1');
+        podiumEl.innerHTML = `<div class="podium-grid" style="${rankedTop.length === 2 ? 'grid-template-columns:repeat(2,minmax(0,1fr));' : ''}">
+          ${rankedTop.map(({ p, rank }) => {
+            const isFirst = rank === 1;
             const safeJsName = String(p.name).replace(/\\/g, '\\\\').replace(/'/g, "\\'");
             return `<div class="podium-card ${isFirst ? 'is-first' : ''}" onclick="showPlayerHistory('${safeJsName}')">
-              <span class="podium-rank">${rankLabels[idx]}</span>
+              <span class="podium-rank">${rank}位</span>
               <span class="podium-name">${escapeHtml(p.name)}</span>
               <span class="podium-val">${formatVal(p)}</span>
             </div>`;
@@ -5060,102 +5126,59 @@
     `;
   }
 
-  function getDaysUntilLabel(dateKey, todayKey) {
-    if (dateKey === todayKey) return '本日開催';
-    const d1 = formatDateKeyToDate(todayKey);
-    const d2 = formatDateKeyToDate(dateKey);
-    if (!d1 || !d2) return '';
-    const diffDays = Math.round((d2.getTime() - d1.getTime()) / 86400000);
-    if (diffDays === 1) return '明日開催';
-    if (diffDays > 1) return `あと${diffDays}日`;
-    return '';
-  }
-
-  function buildNextSessionCardHtml(ev, todayKey) {
-    const isExpanded = Boolean(expandedEventIds[ev.id]);
-    const bd = getEventAttendanceBreakdown(ev);
-    const dateLabel = formatDisplayDate(ev.date, false);
-    const timeLabel = formatTimeLabel(ev);
-    const courtLabel = formatCourtLabel(ev);
-    const surfaceHtml = getSurfaceBadgeHtml(ev.courtSurface);
-    const memoText = String(ev.memo || '').trim();
-    const countdown = getDaysUntilLabel(ev.date, todayKey);
-
-    return `
-      <section class="next-session-card" onclick="toggleEventDetail('${ev.id}')" aria-label="次回の練習">
-        <div class="next-session-band">
-          <div class="next-session-band-left">
-            <span class="next-kicker-pill">次回の練習</span>
-            ${countdown ? `<span class="next-countdown">${escapeHtml(countdown)}</span>` : ''}
-          </div>
-          ${surfaceHtml || ''}
-        </div>
-        <div class="next-session-body">
-          <div class="next-session-datetime">
-            <span>${escapeHtml(dateLabel)}</span>
-            ${timeLabel ? `<span>${escapeHtml(timeLabel)}</span>` : ''}
-          </div>
-          <div class="next-session-venue">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
-              <circle cx="12" cy="10" r="3"></circle>
-            </svg>
-            <span>${escapeHtml(courtLabel)}</span>
-          </div>
-          ${memoText ? `<div class="sch-memo-row" style="margin-top:0; margin-bottom:10px;"><span class="sch-memo-pill">メモ: ${escapeHtml(memoText)}</span></div>` : ''}
-          <div class="next-att-strip">
-            <div class="next-att-pills">
-              <span style="font-size:11.5px; color:var(--text-muted); font-weight:600; margin-right:2px;">現在の出欠</span>
-              <span class="att-tally-pill ok">◯ ${bd.ok.length}</span>
-              <span class="att-tally-pill maybe">△ ${bd.maybe.length}</span>
-              <span class="att-tally-pill ng">× ${bd.ng.length}</span>
-            </div>
-            <span class="sch-expand-hint">${isExpanded ? '閉じる ▴' : '詳細 ▾'}</span>
-          </div>
-          ${isExpanded ? renderEventDetailPanelHtml(ev, bd) : ''}
-        </div>
-      </section>
-    `;
-  }
-
-  function buildScheduleTableHtml(events, todayKey, withMonthSeparators) {
+  function buildScheduleTableHtml(events, todayKey, withMonthSeparators, nextUpcomingId = '') {
     const renderEventCard = (ev) => {
       const isToday = ev.date === todayKey;
       const isPast = ev.date < todayKey;
+      const isNext = Boolean(nextUpcomingId && ev.id === nextUpcomingId);
       const isExpanded = Boolean(expandedEventIds[ev.id]);
       const bd = getEventAttendanceBreakdown(ev);
       const dateLabel = formatDisplayDate(ev.date, false);
       const dowCls = getDowClass(ev.date);
       const timeLabel = formatTimeLabel(ev);
       const courtLabel = formatCourtLabel(ev);
-      const surfaceHtml = getSurfaceBadgeHtml(ev.courtSurface);
       const memoText = String(ev.memo || '').trim();
+      const memoHtml = memoText ? `<span class="sch-memo" title="${escapeHtml(memoText)}">📝 ${escapeHtml(memoText)}</span>` : '';
 
       const cardClasses = ['sch-card'];
       if (isToday) cardClasses.push('is-today');
+      else if (isNext) cardClasses.push('is-next');
       if (isPast) cardClasses.push('is-past');
       if (isExpanded) cardClasses.push('is-expanded');
 
+      const tagHtml = isToday
+        ? '<span class="sch-today-tag">本日</span>'
+        : (isNext ? '<span class="sch-next-tag">次回</span>' : '');
+
       return `
         <article class="${cardClasses.join(' ')}" onclick="toggleEventDetail('${ev.id}')">
-          <div class="sch-card-top">
-            <div class="sch-line1">
-              <span class="${dowCls}">${escapeHtml(dateLabel)}</span>
-              ${isToday ? '<span class="sch-today-tag">本日</span>' : ''}
-              ${timeLabel ? `<span class="sch-time">${escapeHtml(timeLabel)}</span>` : ''}
+          <div class="sch-card-main">
+            <div class="sch-card-info">
+              <div class="sch-line1">
+                <span class="${dowCls}">${escapeHtml(dateLabel)}</span>
+                ${tagHtml}
+                ${timeLabel ? `<span class="sch-time">${escapeHtml(timeLabel)}</span>` : ''}
+              </div>
+              <div class="sch-line2">
+                <span class="sch-court">${escapeHtml(courtLabel)}</span>${memoHtml}
+              </div>
             </div>
-            ${surfaceHtml}
-          </div>
-          <div class="sch-card-bottom">
-            <span class="sch-court-text">${escapeHtml(courtLabel)}</span>
-            <div class="sch-counts-inline">
-              <span class="${bd.ok.length > 0 ? 'cnt-ok' : 'cnt-zero'}">◯${bd.ok.length}</span>
-              <span class="${bd.maybe.length > 0 ? 'cnt-maybe' : 'cnt-zero'}">△${bd.maybe.length}</span>
-              <span class="${bd.ng.length > 0 ? 'cnt-ng' : 'cnt-zero'}">×${bd.ng.length}</span>
+            <div class="sch-right-counts" aria-label="参加${bd.ok.length}・調整${bd.maybe.length}・不参加${bd.ng.length}">
+              <div class="sch-cnt-col">
+                <span class="sch-cnt-sym cnt-ok">◯</span>
+                <span class="sch-cnt-num ${bd.ok.length > 0 ? 'cnt-ok' : 'cnt-zero'}">${bd.ok.length}</span>
+              </div>
+              <div class="sch-cnt-col">
+                <span class="sch-cnt-sym cnt-maybe">△</span>
+                <span class="sch-cnt-num ${bd.maybe.length > 0 ? 'cnt-maybe' : 'cnt-zero'}">${bd.maybe.length}</span>
+              </div>
+              <div class="sch-cnt-col">
+                <span class="sch-cnt-sym cnt-ng">×</span>
+                <span class="sch-cnt-num ${bd.ng.length > 0 ? 'cnt-ng' : 'cnt-zero'}">${bd.ng.length}</span>
+              </div>
               <span class="sch-expand-hint">${isExpanded ? '▴' : '▾'}</span>
             </div>
           </div>
-          ${memoText ? `<div class="sch-memo-row"><span class="sch-memo-pill">メモ: ${escapeHtml(memoText)}</span></div>` : ''}
           ${isExpanded ? renderEventDetailPanelHtml(ev, bd) : ''}
         </article>
       `;
@@ -5235,11 +5258,8 @@
 
     let upcomingSectionHtml = '';
     if (upcomingEvents.length > 0) {
-      const nextEv = upcomingEvents[0];
-      const restUpcoming = upcomingEvents.slice(1);
-      const nextCardHtml = buildNextSessionCardHtml(nextEv, todayKey);
-      const restHtml = restUpcoming.length > 0 ? buildScheduleTableHtml(restUpcoming, todayKey, true) : '';
-      upcomingSectionHtml = nextCardHtml + restHtml;
+      const nextId = upcomingEvents[0].id;
+      upcomingSectionHtml = buildScheduleTableHtml(upcomingEvents, todayKey, true, nextId);
     } else {
       upcomingSectionHtml = `
         <div class="schedule-all-past-note">
