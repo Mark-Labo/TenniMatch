@@ -5127,6 +5127,8 @@
   const HIRAGANA_READING_REGEX = /^[\u3041-\u3094\u30FC \u3000]*$/;
   const READING_INVALID_MSG = '読みは全角ひらがな・「ー」・スペースのみで入力してください（漢字・英数字・記号は使用できません）。';
   const SPEECH_UNSUPPORTED_MSG = 'お使いのブラウザは音声読み上げ機能に対応していません。';
+  const SPEECH_RATE = 0.85; // v5.0.02: 頭に入りやすいよう少しゆっくりめに調整
+  const SPEECH_DEFAULT_PAUSE_MS = 140;
   const NOVELTY_VOICE_REGEX = /\b(eddy|flo|grandma|grandpa|reed|rocko|sandy|shelley|superstar|wobble|zarvox|bahh|bells|boing|bubbles|cellos|good news|jester|organ|trinoids|whisper|bad news|albert|kathy|ralph)\b/i;
 
   let cachedJaVoice = null;
@@ -5171,47 +5173,39 @@
     return key;
   }
 
-  // 音声テストと試合組合せ読み上げで完全に同一の文字列・発話単位（「〇〇さん」）を使うことで
+  // 音声テストと試合組合せ読み上げで完全に同一の文字列・発話単位（さん付けなし）を使うことで
   // 漢字の読み推定の文脈依存によるバラつき（例: 角田 → かくだ / つのだ）を防ぐ
   function buildPlayerSpeechText(nameOrReading) {
-    const clean = trimJapaneseSpaces(nameOrReading);
-    return clean ? `${clean}さん` : '';
+    return trimJapaneseSpaces(nameOrReading);
   }
 
   function buildMatchSpeechSegments(ri) {
     const r = schedule[ri];
     if (!r || !Array.isArray(r.matches) || r.matches.length === 0) return [];
-    const segments = [`マッチ${ri + 1}`];
-    const pushTeam = (team) => {
-      (team || []).forEach(p => {
-        const spoken = buildPlayerSpeechText(getSpokenPlayerName(p && p.name));
-        if (spoken) segments.push(spoken);
+    const segments = [];
+    const pushTeam = (team, lastPauseMs) => {
+      const names = (team || [])
+        .map(p => buildPlayerSpeechText(getSpokenPlayerName(p && p.name)))
+        .filter(Boolean);
+      names.forEach((spoken, idx) => {
+        const isLast = idx === names.length - 1;
+        segments.push({ text: spoken, pauseAfter: isLast ? lastPauseMs : SPEECH_DEFAULT_PAUSE_MS });
       });
     };
 
     if (r.matches.length === 1) {
       const m = r.matches[0];
-      pushTeam(m.team1);
-      segments.push('たい');
-      pushTeam(m.team2);
+      pushTeam(m.team1, 220);
+      segments.push({ text: 'たい', pauseAfter: 200 });
+      pushTeam(m.team2, 0);
     } else {
       r.matches.forEach((m, mi) => {
-        segments.push(`コート${mi + 1}`);
-        pushTeam(m.team1);
-        segments.push('たい');
-        pushTeam(m.team2);
+        const isLastMatch = mi === r.matches.length - 1;
+        segments.push({ text: `コート${mi + 1}`, pauseAfter: 200 });
+        pushTeam(m.team1, 220);
+        segments.push({ text: 'たい', pauseAfter: 200 });
+        pushTeam(m.team2, isLastMatch ? 0 : 450);
       });
-    }
-
-    const playing = r.matches.flatMap(m => [...(m.team1 || []), ...(m.team2 || [])].map(p => p.name));
-    const resting = (r.roundParticipants || []).filter(n => !playing.includes(n));
-    if (resting.length > 0) {
-      segments.push('休みは');
-      resting.forEach(n => {
-        const spoken = buildPlayerSpeechText(getSpokenPlayerName(n));
-        if (spoken) segments.push(spoken);
-      });
-      segments.push('です');
     }
     return segments;
   }
@@ -5386,7 +5380,17 @@
       return false;
     }
     const queue = (Array.isArray(segments) ? segments : [segments])
-      .map(s => String(s || '').trim())
+      .map(item => {
+        if (item && typeof item === 'object') {
+          const text = String(item.text || '').trim();
+          const pauseAfter = (typeof item.pauseAfter === 'number' && item.pauseAfter >= 0)
+            ? item.pauseAfter
+            : SPEECH_DEFAULT_PAUSE_MS;
+          return text ? { text, pauseAfter } : null;
+        }
+        const text = String(item || '').trim();
+        return text ? { text, pauseAfter: SPEECH_DEFAULT_PAUSE_MS } : null;
+      })
       .filter(Boolean);
     if (queue.length === 0) return false;
 
@@ -5419,12 +5423,13 @@
       }
       clearSpeechWatchdog();
 
-      const utterance = new window.SpeechSynthesisUtterance(queue[idx]);
+      const chunk = queue[idx];
+      const utterance = new window.SpeechSynthesisUtterance(chunk.text);
       utterance.lang = 'ja-JP';
       if (jaVoice) {
         utterance.voice = jaVoice;
       }
-      utterance.rate = 1.0;
+      utterance.rate = SPEECH_RATE;
       utterance.pitch = 1.0;
       utterance.volume = 1.0;
 
@@ -5440,11 +5445,12 @@
           finishIfCurrent();
           return;
         }
-        // iOS 17/18 Safari での連続再生ロック対策として微小バッファを入れて次チャンクを再生
+        // iOS 17/18 Safari での連続再生ロック対策（最低40ms）＋聞き取りやすい間を確保
+        const delayMs = Math.max(40, chunk.pauseAfter);
         speechChunkTimer = setTimeout(() => {
           speechChunkTimer = null;
           speakChunkAt(idx + 1);
-        }, 40);
+        }, delayMs);
       };
 
       utterance.onend = advanceNext;
