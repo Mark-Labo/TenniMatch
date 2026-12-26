@@ -1078,6 +1078,28 @@
       text-underline-offset: 2px;
       margin-left: auto;
     }
+    .score-edit-actions {
+      display: flex;
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .score-edit-cancel-btn {
+      flex: 1 1 0;
+      padding: 10px 12px;
+      font-size: 13px;
+      font-weight: 700;
+      border-radius: 12px;
+    }
+    .score-edit-done-btn {
+      flex: 1.35 1 0;
+      padding: 10px 14px;
+      font-size: 13.5px;
+      font-weight: 700;
+      border-radius: 12px;
+      background: var(--primary);
+      color: #ffffff;
+      box-shadow: 0 2px 8px rgba(0, 69, 38, 0.2);
+    }
 
     /* 今日の暫定1位バナー */
     .today-leader-bar {
@@ -1216,41 +1238,100 @@
       background: var(--primary); border-color: var(--primary); color: #fff;
     }
 
-    /* スケジュール画面（案A カード型タイムライン・直近出欠変更なし） */
+    /* スケジュール画面（主役の出欠ボタンを立体強調＋サブ操作はスリム化） */
     .sch-primary-cta {
       width: 100%;
-      background: var(--primary);
-      color: #fff;
-      padding: 14px 18px;
-      font-size: 15px;
-      border-radius: 999px;
-      box-shadow: 0 3px 10px rgba(0, 69, 38, 0.22);
+      background: linear-gradient(135deg, #0e7c44 0%, #004d2a 100%);
+      color: #ffffff;
+      border: 1.5px solid rgba(217, 249, 75, 0.45);
+      border-bottom: 3px solid #00331b;
+      padding: 12px 14px;
+      min-height: 66px;
+      border-radius: 18px;
+      box-shadow: 0 6px 16px rgba(0, 77, 42, 0.26);
       margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 11px;
+      text-align: left;
+    }
+    .sch-primary-cta:active {
+      transform: translateY(1px) scale(0.985);
+      box-shadow: 0 3px 8px rgba(0, 77, 42, 0.22);
+    }
+    .sch-cta-icon-box {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: var(--court-lime);
+      color: var(--on-court-lime);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.14);
+    }
+    .sch-cta-icon-box svg {
+      width: 22px;
+      height: 22px;
+    }
+    .sch-cta-text-col {
+      flex: 1 1 auto;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .sch-cta-main {
+      font-size: 16.5px;
+      font-weight: 700;
+      color: #ffffff;
+      line-height: 1.25;
+      letter-spacing: 0.01em;
+    }
+    .sch-cta-sub {
+      font-size: 11.5px;
+      font-weight: 500;
+      color: rgba(255, 255, 255, 0.88);
+      line-height: 1.25;
+    }
+    .sch-cta-go {
+      flex-shrink: 0;
+      background: #ffffff;
+      color: var(--primary);
+      font-size: 12.5px;
+      font-weight: 800;
+      padding: 6px 11px;
+      border-radius: 999px;
+      white-space: nowrap;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.12);
     }
     .sch-utility-grid {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 8px;
+      gap: 7px;
       margin-bottom: 16px;
     }
     .sch-util-tile {
       background: var(--surface);
       border: 1px solid var(--border-subtle);
-      border-radius: 14px;
-      padding: 11px 6px;
-      color: var(--text-main);
-      display: flex;
-      flex-direction: column;
+      border-radius: 11px;
+      padding: 8px 6px;
+      min-height: 38px;
+      color: var(--text-muted);
+      display: inline-flex;
+      flex-direction: row;
       align-items: center;
       justify-content: center;
-      gap: 5px;
-      font-size: 12px;
+      gap: 4px;
+      font-size: 11.5px;
       font-weight: 700;
       text-align: center;
-      line-height: 1.25;
-      box-shadow: var(--shadow-card);
+      line-height: 1.2;
+      box-shadow: none;
     }
-    .sch-util-tile svg { width: 19px; height: 19px; color: var(--primary); }
+    .sch-util-tile svg { width: 15px; height: 15px; color: var(--primary); flex-shrink: 0; }
 
     /* 次回の練習サマリーカード（閲覧・詳細展開専用、インライン出欠変更なし） */
     .next-session-card {
@@ -1422,23 +1503,23 @@
       min-width: 0;
     }
     .sch-line1 {
-      font-size: 14.5px;
+      font-size: 16.5px;
       font-weight: 700;
       color: var(--text-main);
       line-height: 1.3;
       display: flex;
       flex-wrap: wrap;
-      align-items: center;
-      gap: 2px 6px;
+      align-items: baseline;
+      gap: 2px 7px;
       font-variant-numeric: tabular-nums;
     }
     .sch-card.is-past .sch-line1 { color: var(--text-muted); }
-    .sch-time { font-size: 13.5px; font-weight: 700; white-space: nowrap; }
+    .sch-time { font-size: 15.5px; font-weight: 700; white-space: nowrap; }
     .sch-line2 {
-      margin-top: 4px;
-      font-size: 12.5px;
-      color: var(--text-muted);
-      line-height: 1.3;
+      margin-top: 5px;
+      font-size: 14.5px;
+      color: var(--text-main);
+      line-height: 1.35;
       display: flex;
       align-items: center;
       gap: 6px;
@@ -1446,22 +1527,31 @@
       overflow: hidden;
     }
     .sch-court {
-      flex: 0 1 auto;
-      min-width: 0;
+      flex: 0 0 auto;
+      max-width: 100%;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
-      font-weight: 500;
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+    .sch-line2.has-memo .sch-court {
+      max-width: 68%;
+    }
+    .sch-card.is-past .sch-court {
+      color: var(--text-muted);
     }
     .sch-memo {
       flex: 0 1 auto;
       min-width: 0;
-      font-size: 11px;
-      font-weight: 700;
-      color: var(--secondary-text);
-      background: var(--secondary-bg);
-      padding: 1px 7px;
-      border-radius: 6px;
+      font-size: 11.5px;
+      font-weight: 500;
+      color: var(--text-muted);
+      background: var(--surface-low);
+      border: 1px solid var(--border-subtle);
+      padding: 1px 6px;
+      border-radius: 5px;
       line-height: 1.35;
       white-space: nowrap;
       overflow: hidden;
@@ -1666,8 +1756,10 @@
     .manage-event-btns { flex: 0 0 auto; display: flex; flex-direction: column; gap: 6px; }
     .event-memo-inline {
       font-size: 11.5px;
-      color: var(--secondary-text);
-      background: var(--secondary-bg);
+      font-weight: 500;
+      color: var(--text-muted);
+      background: var(--surface-low);
+      border: 1px solid var(--border-subtle);
       padding: 1px 7px;
       border-radius: 6px;
       line-height: 1.35;
@@ -1872,17 +1964,44 @@
       color: var(--text-main);
     }
 
-    /* 本日出欠自動反映バナー＆開催コート欄 */
+    /* 本日出欠反映ボタン（シンプル1行表示）＆開催コート欄 */
     .today-setup-banner {
-      background: var(--surface-low);
-      border: 1.5px solid rgba(0, 69, 38, 0.3);
-      border-radius: 14px;
-      padding: 11px 12px;
-      margin-bottom: 12px;
-      font-size: 12px;
+      margin-bottom: 10px;
+    }
+    .today-sync-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+    .today-sync-select {
+      flex: 1 1 150px;
+      min-width: 0;
+      width: auto !important;
+      margin-bottom: 0 !important;
+      padding: 9px 10px !important;
+      font-size: 13px !important;
+      font-weight: 700;
+      border-radius: 12px !important;
+    }
+    .btn-today-sync-bar {
+      flex: 1 1 200px;
+      width: 100%;
+      background: var(--primary-soft);
       color: var(--primary);
-      line-height: 1.45;
-      overflow-wrap: anywhere;
+      border: 1.5px solid rgba(0, 69, 38, 0.35);
+      border-radius: 12px;
+      padding: 10px 14px;
+      font-size: 13.5px;
+      font-weight: 700;
+      line-height: 1.3;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+    .btn-today-sync-bar:active {
+      background: #cdebd9;
     }
     .select-disabled {
       background: var(--surface-container) !important;
@@ -2369,11 +2488,17 @@
   </div>
 
   <button type="button" onclick="openAttendanceModal()" class="sch-primary-cta">
-    <svg class="svg-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-      <path d="M9 11l3 3L22 4"></path>
-      <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path>
-    </svg>
-    <span>自分の出欠を入力する</span>
+    <span class="sch-cta-icon-box" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M9 11l3 3L22 4"></path>
+        <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path>
+      </svg>
+    </span>
+    <span class="sch-cta-text-col">
+      <span class="sch-cta-main">自分の出欠を入力する</span>
+      <span class="sch-cta-sub">名前を選んで ◯・△・× を回答</span>
+    </span>
+    <span class="sch-cta-go">回答 ›</span>
   </button>
 
   <div class="sch-utility-grid" aria-label="予定管理アクション">
@@ -2755,12 +2880,14 @@
   let editingMemberOldName = "";
   let historyData = {}; 
   window.editMode = {};
+  window.editScoreDraft = {};
   window.comboEditMode = {}; // v4.9.11: MATCHごとの組合せ編集モード
   const circledNums = ["①","②","③","④","⑤","⑥","⑦","⑧","⑨","⑩","⑪","⑫","⑬","⑭","⑮","⑯"];
   let matchDateStr = "";
   
   let currentEditDate = "";
   window.historyEditMode = {};
+  window.historyEditDraft = {};
 
   let roomId = "";
   window.backupSetupState = null;
@@ -3602,7 +3729,7 @@
   function resetAllMatches() {
     if(confirm("【注意】この日のスコアは実績に保存されずに消去されます。\n本当にリセットしますか？")) { 
       stopSpeech();
-      schedule=[]; showingRounds=5; window.editMode={}; window.comboEditMode={}; matchDateStr="";
+      schedule=[]; showingRounds=5; window.editMode={}; window.editScoreDraft={}; window.comboEditMode={}; matchDateStr="";
       activeMatchCourtMeta = null; activeTodayEventId = "";
       setupCourtDraft = { courtId: "", courtName: "", courtSurface: "", courtNumber: "", sourceLabel: "" };
       currentSlots = []; initSetup(false); saveData(); 
@@ -3641,7 +3768,7 @@
       historyData[dateKey] = historyData[dateKey].concat(matchesToSave);
       
       stopSpeech();
-      schedule=[]; showingRounds=5; window.editMode={}; window.comboEditMode={}; matchDateStr="";
+      schedule=[]; showingRounds=5; window.editMode={}; window.editScoreDraft={}; window.comboEditMode={}; matchDateStr="";
       activeMatchCourtMeta = null; activeTodayEventId = "";
       setupCourtDraft = { courtId: "", courtName: "", courtSurface: "", courtNumber: "", sourceLabel: "" };
       currentSlots = []; initSetup(false); saveData();
@@ -3756,6 +3883,12 @@
   };
   window.startComboEdit = function(ri) {
     if (isSpeakingMatch(ri)) stopSpeech();
+    if (schedule[ri] && Array.isArray(schedule[ri].matches)) {
+      schedule[ri].matches.forEach((_, mi) => {
+        delete window.editMode[`${ri}-${mi}`];
+        delete window.editScoreDraft[`${ri}-${mi}`];
+      });
+    }
     window.comboEditMode[ri] = true;
     renderMatches();
   };
@@ -3765,12 +3898,15 @@
     renderMatches();
   };
 
-  // v4.9.11: スコア入力欄（数字入力＋▼一覧選択）を生成
-  function buildScorePickerHtml(inputId, value, saveJs) {
+  // v4.9.11 / v5.1.00: スコア入力欄（通常は両方入力で自動確定、スコア修正時は「修正完了」押下で確定）
+  function buildScorePickerHtml(inputId, value, onChangeJs, isManualConfirm = false) {
     const opts = [0,1,2,3,4,5,6,7].map(n => `<option value="${n}">${n}</option>`).join('');
-    return `<input type="number" inputmode="numeric" id="${inputId}" class="score-input" value="${value ?? ''}" placeholder="＊" autocomplete="off" aria-label="スコア入力" onchange="${saveJs}">
+    const inputAttr = isManualConfirm
+      ? `oninput="${onChangeJs}" onchange="${onChangeJs}"`
+      : `onchange="${onChangeJs}"`;
+    return `<input type="number" inputmode="numeric" id="${inputId}" class="score-input" value="${value ?? ''}" placeholder="＊" autocomplete="off" aria-label="スコア入力" ${inputAttr}>
       <span class="score-pick"><span aria-hidden="true">▼</span>
-        <select aria-label="スコアを一覧から選択" onchange="document.getElementById('${inputId}').value=this.value; ${saveJs}; this.value='none';">
+        <select aria-label="スコアを一覧から選択" onchange="document.getElementById('${inputId}').value=this.value; ${onChangeJs}; this.value='none';">
           <option value="none" selected disabled>選択</option><option value="">＊(クリア)</option>${opts}
         </select>
       </span>`;
@@ -3794,14 +3930,72 @@
   }
 
   window.autoSaveScore = function(ri, mi) {
+    if (window.editMode[`${ri}-${mi}`]) return;
     const v0 = document.getElementById(`s-${ri}-${mi}-0`).value;
     const v1 = document.getElementById(`s-${ri}-${mi}-1`).value;
     if(v0 !== '' && v1 !== '') { 
-      schedule[ri].matches[mi].score = [parseInt(v0), parseInt(v1)];
+      schedule[ri].matches[mi].score = [parseInt(v0, 10), parseInt(v1, 10)];
       window.editMode[`${ri}-${mi}`] = false;
       saveData(); 
       renderMatches(); 
     }
+  };
+
+  window.startScoreEdit = function(ri, mi) {
+    const m = schedule[ri] && schedule[ri].matches && schedule[ri].matches[mi];
+    if (!m) return;
+    const key = `${ri}-${mi}`;
+    window.editMode[key] = true;
+    window.editScoreDraft[key] = {
+      s0: m.score[0] !== null && m.score[0] !== undefined ? String(m.score[0]) : '',
+      s1: m.score[1] !== null && m.score[1] !== undefined ? String(m.score[1]) : ''
+    };
+    renderMatches();
+  };
+
+  window.updateScoreEditDraft = function(ri, mi) {
+    const key = `${ri}-${mi}`;
+    const el0 = document.getElementById(`s-${ri}-${mi}-0`);
+    const el1 = document.getElementById(`s-${ri}-${mi}-1`);
+    window.editScoreDraft[key] = {
+      s0: el0 ? el0.value : '',
+      s1: el1 ? el1.value : ''
+    };
+  };
+
+  window.cancelScoreEdit = function(ri, mi) {
+    const key = `${ri}-${mi}`;
+    delete window.editMode[key];
+    delete window.editScoreDraft[key];
+    renderMatches();
+  };
+
+  window.confirmScoreEdit = function(ri, mi) {
+    const m = schedule[ri] && schedule[ri].matches && schedule[ri].matches[mi];
+    if (!m) return;
+    const key = `${ri}-${mi}`;
+    const el0 = document.getElementById(`s-${ri}-${mi}-0`);
+    const el1 = document.getElementById(`s-${ri}-${mi}-1`);
+    const v0 = el0 ? el0.value.trim() : '';
+    const v1 = el1 ? el1.value.trim() : '';
+    if (v0 === '' && v1 === '') {
+      m.score = [null, null];
+    } else if (v0 === '' || v1 === '') {
+      alert('両方のチームのスコアを入力してください。（未入力に戻す場合は両方ともクリアしてください）');
+      return;
+    } else {
+      const n0 = parseInt(v0, 10);
+      const n1 = parseInt(v1, 10);
+      if (isNaN(n0) || isNaN(n1) || n0 < 0 || n1 < 0) {
+        alert('有効なスコアを入力してください。');
+        return;
+      }
+      m.score = [n0, n1];
+    }
+    delete window.editMode[key];
+    delete window.editScoreDraft[key];
+    saveData();
+    renderMatches();
   };
 
   // v5.1.00: 勝利バッジ（WIN）は右側のスコア直上に配置し、選手2名の左揃えを維持
@@ -3846,7 +4040,9 @@
       if(ri >= showingRounds) return;
       const isComboEdit = !!window.comboEditMode[ri];
       const isSpeakingThisRound = isSpeakingMatch(ri);
-      const isRoundDone = r.matches.every(m => m.score[0] !== null);
+      const isAnyScoreEditing = !isComboEdit && r.matches.some((_, mi) => Boolean(window.editMode[`${ri}-${mi}`]));
+      const isRoundDone = !isAnyScoreEditing && r.matches.every(m => m.score[0] !== null);
+      const statusLabel = isAnyScoreEditing ? '修正中' : (isRoundDone ? '確定' : '入力待ち');
       const isMultiCourt = r.matches.length > 1;
       const singleCourtLocked = !isMultiCourt && !window.editMode[`${ri}-0`] && r.matches[0] && r.matches[0].score[0] !== null;
 
@@ -3854,7 +4050,7 @@
         <div class="match-head">
           <div class="match-head-left">
             <span class="match-head-title">MATCH ${ri+1}</span>
-            <span class="match-status-pill ${isRoundDone ? 'is-done' : 'is-pending'}">${isRoundDone ? '確定' : '入力待ち'}</span>
+            <span class="match-status-pill ${isRoundDone ? 'is-done' : 'is-pending'}">${statusLabel}</span>
           </div>
           <div class="match-head-actions">
             ${isComboEdit
@@ -3868,9 +4064,13 @@
           <div class="dup-warn" id="dupwarn-${ri}">⚠️ 同じ選手が重複しています</div>` : ''}`;
       
       r.matches.forEach((m, mi) => {
-        const isEdit = window.editMode[`${ri}-${mi}`];
+        const editKey = `${ri}-${mi}`;
+        const isEdit = Boolean(window.editMode[editKey]);
         const s0 = m.score[0], s1 = m.score[1], isLocked = !isEdit && s0 !== null;
         const [rc0, rc1] = isLocked ? getResultClasses(s0, s1) : ['', ''];
+        const draft = isEdit && window.editScoreDraft[editKey]
+          ? window.editScoreDraft[editKey]
+          : { s0: s0 ?? '', s1: s1 ?? '' };
         
         const renderPlayers = (teamKey) => m[teamKey].map((p, pi) => {
           if (!isComboEdit) return buildPlayerLineHtml(p);
@@ -3881,25 +4081,31 @@
         const renderScore = (si) => isLocked
           ? buildLockedScoreHtml(si === 0 ? s0 : s1, si === 0 ? rc0 : rc1)
           : isComboEdit ? ''
-          : buildScorePickerHtml(`s-${ri}-${mi}-${si}`, si === 0 ? s0 : s1, `autoSaveScore(${ri},${mi})`);
+          : isEdit
+            ? buildScorePickerHtml(`s-${ri}-${mi}-${si}`, si === 0 ? draft.s0 : draft.s1, `updateScoreEditDraft(${ri},${mi})`, true)
+            : buildScorePickerHtml(`s-${ri}-${mi}-${si}`, si === 0 ? s0 : s1, `autoSaveScore(${ri},${mi})`, false);
         const showCourtHead = isMultiCourt;
 
         roundHtml += `<div class="court-box ${isMultiCourt ? 'multi-court' : ''} ${isLocked ? 'locked' : ''}">
           ${showCourtHead ? `<div class="court-head">
             <span class="court-label">コート ${mi+1}</span>
-            ${isLocked ? `<button type="button" class="small outline" onclick="window.editMode['${ri}-${mi}']=true;renderMatches();">スコア修正</button>` : ''}
+            ${(isLocked && !isComboEdit) ? `<button type="button" class="small outline" onclick="startScoreEdit(${ri}, ${mi})">スコア修正</button>` : ''}
           </div>` : ''}
           ${buildTeamRowHtml(renderPlayers('team1'), renderScore(0), rc0)}
           <div class="vs-sep">VS</div>
           ${buildTeamRowHtml(renderPlayers('team2'), renderScore(1), rc1)}
+          ${(isEdit && !isComboEdit) ? `<div class="score-edit-actions">
+            <button type="button" class="outline score-edit-cancel-btn" onclick="cancelScoreEdit(${ri}, ${mi})">キャンセル</button>
+            <button type="button" class="score-edit-done-btn" onclick="confirmScoreEdit(${ri}, ${mi})">✓ 修正完了</button>
+          </div>` : ''}
         </div>`;
       });
       const playing = r.matches.flatMap(m => [...m.team1, ...m.team2].map(p => p.name));
       const resting = (r.roundParticipants || []).filter(n => !playing.includes(n));
-      if (resting.length > 0 || singleCourtLocked) {
+      if (resting.length > 0 || (singleCourtLocked && !isComboEdit)) {
         roundHtml += `<div class="match-footer-row">
           ${resting.length > 0 ? `<span class="match-footer-rest">休み: ${resting.map(n => escapeHtml(n)).join('、')}</span>` : '<span></span>'}
-          ${singleCourtLocked ? `<button type="button" class="btn-inline-link" onclick="window.editMode['${ri}-0']=true;renderMatches();">スコア修正</button>` : ''}
+          ${(singleCourtLocked && !isComboEdit) ? `<button type="button" class="btn-inline-link" onclick="startScoreEdit(${ri}, 0)">スコア修正</button>` : ''}
         </div>`;
       }
       area.innerHTML += roundHtml + `</div></div>`;
@@ -4269,8 +4475,61 @@
   window.editHistoryDay = function(date) {
     currentEditDate = date;
     window.historyEditMode = {};
+    window.historyEditDraft = {};
     document.getElementById('history-edit-title').textContent = `${date.replace(/-/g, '/')} のスコア`;
     showScreen('history-edit');
+  };
+
+  window.startHistoryScoreEdit = function(mi) {
+    const matches = historyData[currentEditDate] || [];
+    const m = matches[mi];
+    if (!m) return;
+    window.historyEditMode[mi] = true;
+    window.historyEditDraft[mi] = {
+      s0: m.score[0] !== null && m.score[0] !== undefined ? String(m.score[0]) : '',
+      s1: m.score[1] !== null && m.score[1] !== undefined ? String(m.score[1]) : ''
+    };
+    renderHistoryMatches();
+  };
+
+  window.updateHistoryScoreDraft = function(mi) {
+    const el0 = document.getElementById(`hs-${mi}-0`);
+    const el1 = document.getElementById(`hs-${mi}-1`);
+    window.historyEditDraft[mi] = {
+      s0: el0 ? el0.value : '',
+      s1: el1 ? el1.value : ''
+    };
+  };
+
+  window.cancelHistoryScoreEdit = function(mi) {
+    delete window.historyEditMode[mi];
+    delete window.historyEditDraft[mi];
+    renderHistoryMatches();
+  };
+
+  window.confirmHistoryScoreEdit = function(mi) {
+    const matches = historyData[currentEditDate] || [];
+    const m = matches[mi];
+    if (!m) return;
+    const el0 = document.getElementById(`hs-${mi}-0`);
+    const el1 = document.getElementById(`hs-${mi}-1`);
+    const v0 = el0 ? el0.value.trim() : '';
+    const v1 = el1 ? el1.value.trim() : '';
+    if (v0 === '' || v1 === '') {
+      alert('両方のチームのスコアを入力してください。');
+      return;
+    }
+    const n0 = parseInt(v0, 10);
+    const n1 = parseInt(v1, 10);
+    if (isNaN(n0) || isNaN(n1) || n0 < 0 || n1 < 0) {
+      alert('有効なスコアを入力してください。');
+      return;
+    }
+    m.score = [n0, n1];
+    delete window.historyEditMode[mi];
+    delete window.historyEditDraft[mi];
+    saveData();
+    renderHistoryMatches();
   };
 
   window.renderHistoryMatches = function() {
@@ -4286,39 +4545,35 @@
 
     let html = '';
     matches.forEach((m, mi) => {
-      const isEdit = window.historyEditMode[mi];
+      const isEdit = Boolean(window.historyEditMode[mi]);
       const s0 = m.score[0], s1 = m.score[1];
       const [rc0, rc1] = isEdit ? ['', ''] : getResultClasses(s0, s1);
+      const draft = isEdit && window.historyEditDraft[mi]
+        ? window.historyEditDraft[mi]
+        : { s0: s0 ?? '', s1: s1 ?? '' };
 
       const renderPlayers = (teamKey) => m[teamKey].map(p => buildPlayerLineHtml(p)).join('');
       const renderScore = (si) => isEdit
-        ? buildScorePickerHtml(`hs-${mi}-${si}`, si === 0 ? s0 : s1, `autoSaveHistoryScore(${mi})`)
+        ? buildScorePickerHtml(`hs-${mi}-${si}`, si === 0 ? draft.s0 : draft.s1, `updateHistoryScoreDraft(${mi})`, true)
         : buildLockedScoreHtml(si === 0 ? s0 : s1, si === 0 ? rc0 : rc1);
 
       html += `<div class="match-card">
           <div class="match-head">
             <span class="match-head-title">MATCH ${mi+1}</span>
-            ${isEdit ? '' : `<button type="button" class="combo-edit-btn" onclick="window.historyEditMode[${mi}]=true;renderHistoryMatches();">スコア修正</button>`}
+            ${isEdit ? '' : `<button type="button" class="combo-edit-btn" onclick="startHistoryScoreEdit(${mi})">スコア修正</button>`}
           </div>
           <div class="match-body">
             ${buildTeamRowHtml(renderPlayers('team1'), renderScore(0), rc0)}
             <div class="vs-sep">VS</div>
             ${buildTeamRowHtml(renderPlayers('team2'), renderScore(1), rc1)}
+            ${isEdit ? `<div class="score-edit-actions">
+              <button type="button" class="outline score-edit-cancel-btn" onclick="cancelHistoryScoreEdit(${mi})">キャンセル</button>
+              <button type="button" class="score-edit-done-btn" onclick="confirmHistoryScoreEdit(${mi})">✓ 修正完了</button>
+            </div>` : ''}
           </div>
         </div>`;
     });
     area.innerHTML = html;
-  };
-
-  window.autoSaveHistoryScore = function(mi) {
-    const v0 = document.getElementById(`hs-${mi}-0`).value;
-    const v1 = document.getElementById(`hs-${mi}-1`).value;
-    if(v0 !== '' && v1 !== '') {
-      historyData[currentEditDate][mi].score = [parseInt(v0), parseInt(v1)];
-      window.historyEditMode[mi] = false;
-      saveData();
-      renderHistoryMatches();
-    }
   };
 
   function formatAffinityDiff(diffVal, isPercent = true) {
@@ -5138,7 +5393,7 @@
       const timeLabel = formatTimeLabel(ev);
       const courtLabel = formatCourtLabel(ev);
       const memoText = String(ev.memo || '').trim();
-      const memoHtml = memoText ? `<span class="sch-memo" title="${escapeHtml(memoText)}">📝 ${escapeHtml(memoText)}</span>` : '';
+      const memoHtml = memoText ? `<span class="sch-memo" title="${escapeHtml(memoText)}">${escapeHtml(memoText)}</span>` : '';
 
       const cardClasses = ['sch-card'];
       if (isToday) cardClasses.push('is-today');
@@ -5159,7 +5414,7 @@
                 ${tagHtml}
                 ${timeLabel ? `<span class="sch-time">${escapeHtml(timeLabel)}</span>` : ''}
               </div>
-              <div class="sch-line2">
+              <div class="sch-line2 ${memoText ? 'has-memo' : ''}">
                 <span class="sch-court">${escapeHtml(courtLabel)}</span>${memoHtml}
               </div>
             </div>
@@ -5312,15 +5567,15 @@
       return `
         <div class="manage-event-item ${isPast ? 'is-past' : ''}">
           <div class="manage-event-info">
-            <div style="font-size:14.5px; font-weight:700; line-height:1.35; display:flex; flex-wrap:wrap; gap:3px 6px;">
+            <div style="font-size:15.5px; font-weight:700; line-height:1.35; display:flex; flex-wrap:wrap; gap:3px 7px;">
               <span class="${dowCls}">${escapeHtml(formatDisplayDate(ev.date, false))}</span>
               ${timeLabel ? `<span>${escapeHtml(timeLabel)}</span>` : ''}
             </div>
-            <div style="font-size:12.5px; color:var(--text-muted); margin-top:3px; display:flex; flex-wrap:wrap; align-items:center; gap:4px 6px;">
-              <span>🏟️ ${escapeHtml(courtLabel)}</span>
+            <div style="font-size:14px; font-weight:700; color:var(--text-main); margin-top:4px; display:flex; flex-wrap:wrap; align-items:center; gap:4px 6px;">
+              <span>${escapeHtml(courtLabel)}</span>
               ${surfaceHtml}
+              ${ev.memo ? `<span class="event-memo-inline">${escapeHtml(ev.memo)}</span>` : ''}
             </div>
-            ${ev.memo ? `<div style="margin-top:3px;"><span class="event-memo-inline">📝 ${escapeHtml(ev.memo)}</span></div>` : ''}
             <div style="font-size:11.5px; color:var(--text-muted); margin-top:4px;">回答状況：◯${bd.ok.length} ／ △${bd.maybe.length} ／ ×${bd.ng.length}</div>
           </div>
           <div class="manage-event-btns">
@@ -6514,49 +6769,24 @@
 
     const activeEv = todayEvents.find(e => e.id === activeTodayEventId) || todayEvents[0];
     activeTodayEventId = activeEv.id;
-    const bd = getEventAttendanceBreakdown(activeEv);
-    const okCount = bd.ok.length;
-    const label = `${formatTimeLabel(activeEv)} ${formatCourtLabel(activeEv)}`.trim();
 
-    let switcherHtml = '';
-    if (todayEvents.length > 1) {
-      switcherHtml = `
-        <div style="margin-top:6px;">
-          <select onchange="selectTodayEventForSetup(this.value)" style="margin-bottom:0; padding:6px 8px; font-size:12px;">
-            ${todayEvents.map(e => {
-              const cnt = getEventAttendanceBreakdown(e).ok.length;
-              return `<option value="${e.id}" ${e.id === activeEv.id ? 'selected' : ''}>${escapeHtml(formatTimeLabel(e))} ${escapeHtml(formatCourtLabel(e))} (◯${cnt}人)</option>`;
-            }).join('')}
-          </select>
-        </div>
-      `;
-    }
+    const switcherHtml = todayEvents.length > 1
+      ? `<select class="today-sync-select" onchange="selectTodayEventForSetup(this.value)" aria-label="本日の予定を選択">
+          ${todayEvents.map(e => `<option value="${e.id}" ${e.id === activeEv.id ? 'selected' : ''}>${escapeHtml(`${formatTimeLabel(e)} ${formatCourtLabel(e)}`.trim() || '本日の予定')}</option>`).join('')}
+        </select>`
+      : '';
 
-    const todaySyncBtnHtml = `<button type="button" class="btn-today-sync" onclick="reloadTodayAttendanceToSetup()"><span class="btn-today-sync-main">📥 当日情報取得</span><span class="btn-today-sync-sub">（コート・参加者）</span></button>`;
+    const syncBtnHtml = `<button type="button" class="btn-today-sync-bar" onclick="reloadTodayAttendanceToSetup()">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+        <polyline points="7 10 12 15 17 10"></polyline>
+        <line x1="12" y1="15" x2="12" y2="3"></line>
+      </svg>
+      <span>当日情報取得（コート・参加者）</span>
+    </button>`;
 
-    if (okCount > 0) {
-      const extraNote = okCount > 16 ? `（上限16名まで反映）` : (okCount < 4 ? `（最低4名枠のため空枠あり）` : '');
-      banner.style.display = 'block';
-      banner.innerHTML = `
-        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:6px;">
-          <div style="flex:1; min-width:0;">
-            📅 <strong>本日の予定（${escapeHtml(label)}）</strong>の「◯」<strong>${okCount}名</strong>が登録されています${extraNote}<br>
-            <span style="font-size:11px;">※△は無視しています。タップで自由に修正できます。</span>
-          </div>
-          ${todaySyncBtnHtml}
-        </div>
-        ${switcherHtml}
-      `;
-    } else {
-      banner.style.display = 'block';
-      banner.innerHTML = `
-        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:6px;">
-          <div style="flex:1; min-width:0;">📅 本日の予定（${escapeHtml(label)}）は登録されていますが、「◯」の回答がまだ0名です。手動でメンバーを選択してください。</div>
-          ${todaySyncBtnHtml}
-        </div>
-        ${switcherHtml}
-      `;
-    }
+    banner.style.display = 'block';
+    banner.innerHTML = `<div class="today-sync-row">${switcherHtml}${syncBtnHtml}</div>`;
   }
 
   function extractCourtMetaFromEvent(ev) {
