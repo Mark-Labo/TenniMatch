@@ -567,48 +567,240 @@
       box-shadow: 0 1px 4px rgba(0, 69, 38, 0.1);
     }
 
-    /* 組合せ設定（スロット・メンバープール） */
-    .slot-list { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
-    .slot-item {
+    /* 組合せ設定（案2ベース：カード外トップバー＋2カード分離＋空欄4列・入力時可変幅スロット） */
+    .setup-top-bar {
       display: flex;
       align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+      padding: 0 2px;
+    }
+    .setup-top-title {
+      margin: 0;
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--text-main);
+      line-height: 1.25;
+    }
+    .setup-top-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-left: auto;
+    }
+    .btn-today-sync-compact {
+      background: var(--primary-soft);
+      color: var(--primary);
+      border: 1.5px solid rgba(0, 69, 38, 0.35);
+      border-radius: 12px;
+      padding: 5px 10px;
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
       justify-content: center;
+      gap: 1px;
+      line-height: 1.2;
+      text-align: center;
+      white-space: nowrap;
+    }
+    .btn-today-sync-compact:active { background: #cdebd9; }
+    .btn-today-sync-compact-main { font-size: 12px; font-weight: 700; }
+    .btn-today-sync-compact-sub { font-size: 10px; font-weight: 600; opacity: 0.9; }
+    .btn-setup-reset {
+      background: var(--surface);
+      color: var(--text-muted);
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 9px 11px;
+      font-size: 12px;
+      font-weight: 700;
+      line-height: 1.2;
+      white-space: nowrap;
+    }
+    .btn-setup-reset:active { background: var(--surface-low); }
+
+    .setup-card {
+      background: var(--surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 14px 15px;
+      margin-bottom: 12px;
+      box-shadow: var(--shadow-card);
+    }
+    .setup-court-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px 8px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--surface-container);
+    }
+    .setup-court-change-btn {
+      margin-left: auto;
+      background: transparent;
+      border: none;
+      color: var(--primary);
+      font-size: 13px;
+      font-weight: 700;
+      padding: 4px 6px;
+      border-radius: 8px;
+      white-space: nowrap;
+    }
+    .setup-controls-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      padding-top: 12px;
+    }
+    .court-seg {
+      display: inline-grid;
+      grid-template-columns: 1fr 1fr;
+      background: var(--surface-low);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 3px;
+      gap: 3px;
+    }
+    .court-seg-btn {
+      background: transparent;
+      color: var(--text-muted);
+      border: none;
+      border-radius: 9px;
+      padding: 8px 14px;
+      font-size: 13.5px;
+      font-weight: 700;
+      line-height: 1.2;
+      white-space: nowrap;
+    }
+    .court-seg-btn.active {
+      background: var(--primary);
+      color: #ffffff;
+      box-shadow: 0 1px 4px rgba(0, 69, 38, 0.22);
+    }
+    .player-stepper {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 3px;
+      margin-left: auto;
+    }
+    .stepper-btn {
+      width: 34px;
+      height: 34px;
+      padding: 0;
+      border-radius: 9px;
+      background: var(--surface-low);
+      color: var(--text-main);
+      border: none;
+      font-size: 18px;
+      font-weight: 700;
+      line-height: 1;
+    }
+    .stepper-btn:disabled {
+      opacity: 0.35;
+      cursor: not-allowed;
+      transform: none;
+    }
+    .stepper-val {
+      min-width: 50px;
+      text-align: center;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text-main);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .setup-members-head {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 11px;
+    }
+    .setup-members-head h3 {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+    .setup-count-pill {
+      display: inline-block;
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .slot-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+    .slot-item {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
       background: var(--surface);
       border: 1px solid var(--border);
-      padding: 8px;
-      border-radius: 12px;
-      font-size: 14px;
+      border-radius: 11px;
+      font-size: 13px;
       cursor: pointer;
       transition: 0.15s;
+      min-height: 36px;
     }
     .slot-item.empty {
-      width: calc(33.333% - 6px);
+      flex: 0 0 calc((100% - 18px) / 4);
+      padding: 6px 4px;
       color: var(--text-muted);
       background: var(--surface-low);
       border-style: dashed;
+      border-color: var(--border);
+      font-size: 12.5px;
       font-weight: 700;
+      white-space: nowrap;
+    }
+    .slot-empty-sub {
+      font-size: 11px;
+      font-weight: 500;
+      opacity: 0.72;
     }
     .slot-item.filled {
+      flex: 0 1 auto;
+      min-width: calc((100% - 18px) / 4);
+      max-width: 100%;
       background: var(--primary-soft);
       color: var(--primary);
-      border-color: rgba(0, 69, 38, 0.38);
+      border-color: rgba(0, 69, 38, 0.35);
       font-weight: 700;
-      padding: 8px 12px;
-      max-width: 100%;
-      min-width: 0;
+      font-size: 13.5px;
+      padding: 6px 10px;
       height: auto;
-      min-height: 36px;
       line-height: 1.35;
       overflow-wrap: anywhere;
       word-break: normal;
     }
-    .member-pool { display: flex; flex-wrap: wrap; gap: 8px; }
+    .member-pool { display: flex; flex-wrap: wrap; gap: 7px; }
     .member-btn {
       background: var(--surface);
       border: 1.5px solid var(--border);
       border-radius: 999px;
-      padding: 9px 14px;
-      font-size: 14px;
+      padding: 8px 13px;
+      font-size: 13.5px;
       color: var(--text-main);
       font-weight: 600;
       max-width: 100%;
@@ -2554,17 +2746,22 @@
     </div>
   </div>
 
-  <div class="card">
-    <div class="setup-header-row">
-      <h3>参加メンバー選択</h3>
-      <button type="button" class="btn-reset-slots" onclick="clearAllSlots()">選択をリセット</button>
+  <!-- カード外トップバー：開催設定 ＋ 当日情報取得（2行） ＋ リセット（コート・メンバー両方に作用） -->
+  <div class="setup-top-bar">
+    <h2 class="setup-top-title">開催設定</h2>
+    <div class="setup-top-actions">
+      <span id="todayScheduleBanner" style="display:none;"></span>
+      <button type="button" class="btn-setup-reset" onclick="clearAllSlots()">リセット</button>
     </div>
-    <div id="todayScheduleBanner" class="today-setup-banner" style="display:none;"></div>
-    <div id="setupCourtBox" class="setup-court-box">
-      <div class="setup-court-summary-row">
-        <span class="setup-court-label">開催コート</span>
+  </div>
+  <div id="todayEventSwitcherWrap" style="display:none; margin-bottom:10px;"></div>
+
+  <!-- カード1：コート・面数・人数 -->
+  <div class="setup-card">
+    <div id="setupCourtBox">
+      <div class="setup-court-row">
         <div id="setupCourtSummaryVal" class="setup-court-summary-val"></div>
-        <button type="button" id="btnToggleSetupCourtEdit" class="small outline setup-court-edit-toggle" onclick="toggleSetupCourtEdit()">編集</button>
+        <button type="button" id="btnToggleSetupCourtEdit" class="setup-court-change-btn" onclick="toggleSetupCourtEdit()">変更</button>
       </div>
       <div id="setupCourtEditPanel" class="setup-court-edit-panel" style="display:none;">
         <div class="court-surface-row">
@@ -2575,14 +2772,32 @@
         <div id="setupCourtSourceHint" style="font-size:11px; color:var(--text-muted); margin-top:6px; display:none;"></div>
       </div>
     </div>
-    <div style="display: flex; gap: 10px; margin-bottom: 12px;">
-      <div style="flex:1;"><label style="display:block; font-size:12px; font-weight:700; color:var(--text-muted); margin-bottom:5px;">コート面数</label><select id="courtCount" onchange="updateCourtLimit(true)"><option value="1">1面</option><option value="2">2面</option></select></div>
-      <div style="flex:1.5;"><label style="display:block; font-size:12px; font-weight:700; color:var(--text-muted); margin-bottom:5px;">人数</label><select id="playerCount" onchange="initSetup(true)"></select></div>
+
+    <div class="setup-controls-row">
+      <div class="court-seg" role="group" aria-label="コート面数">
+        <button type="button" id="btnCourtSeg1" class="court-seg-btn active" onclick="selectSetupCourtCount('1')">1面</button>
+        <button type="button" id="btnCourtSeg2" class="court-seg-btn" onclick="selectSetupCourtCount('2')">2面</button>
+      </div>
+      <div class="player-stepper" role="group" aria-label="参加人数">
+        <button type="button" id="btnPlayerMinus" class="stepper-btn" onclick="stepPlayerCount(-1)" aria-label="人数を減らす">−</button>
+        <span id="playerCountDisplay" class="stepper-val">4人</span>
+        <button type="button" id="btnPlayerPlus" class="stepper-btn" onclick="stepPlayerCount(1)" aria-label="人数を増やす">＋</button>
+      </div>
+      <select id="courtCount" onchange="updateCourtLimit(true)" style="display:none;" aria-hidden="true"><option value="1">1面</option><option value="2">2面</option></select>
+      <select id="playerCount" onchange="initSetup(true)" style="display:none;" aria-hidden="true"></select>
+    </div>
+  </div>
+
+  <!-- カード2：参加メンバー選択＆生成 -->
+  <div class="setup-card">
+    <div class="setup-members-head">
+      <h3>参加メンバー</h3>
+      <span id="setupSlotCountPill" class="setup-count-pill">0 / 4人選択</span>
     </div>
     <div id="guestArea" class="slot-list"></div>
-    <p style="font-size:12px; color:var(--text-muted); font-weight:700; margin:14px 0 8px;">登録メンバー（タップで追加・解除）:</p>
+    <p style="font-size:12px; color:var(--text-muted); font-weight:700; margin:2px 0 8px;">登録メンバー（タップで追加・解除）</p>
     <div id="memberButtons" class="member-pool"></div>
-    <div style="display: flex; flex-direction: column; gap: 10px; margin-top: 22px;">
+    <div style="display: flex; flex-direction: column; gap: 10px; margin-top: 18px;">
       <button type="button" onclick="generate('reset')">組合せを最初から生成</button>
       <button type="button" id="btnContinueGenerate" onclick="generate('continue')" class="secondary" style="display:none;">続きから再生成（途中参加/退出）</button>
       <button type="button" id="btnCancelSetup" onclick="cancelSetupChanges()" class="muted" style="display:none;">変更せずに試合へ戻る</button>
@@ -3309,12 +3524,56 @@
   function updateCourtLimit(isUserAction = false) {
     const courts = document.getElementById('courtCount').value;
     const pc = document.getElementById('playerCount');
-    const oldVal = pc.value;
+    const oldVal = parseInt(pc.value || String(currentSlots.length || 4), 10);
+    const minP = courts === "1" ? 4 : 8;
+    const maxP = courts === "1" ? 11 : 16;
     pc.innerHTML = '';
-    if(courts === "1") { for(let i=4; i<=11; i++) pc.innerHTML += `<option value="${i}">${i}人</option>`; }
-    else { for(let i=8; i<=16; i++) pc.innerHTML += `<option value="${i}">${i}人</option>`; }
-    if(oldVal) pc.value = oldVal;
+    for (let i = minP; i <= maxP; i++) pc.innerHTML += `<option value="${i}">${i}人</option>`;
+    const clamped = Math.min(maxP, Math.max(minP, isNaN(oldVal) ? minP : oldVal));
+    pc.value = String(clamped);
     initSetup(isUserAction);
+  }
+
+  window.selectSetupCourtCount = function(val) {
+    const courtSelect = document.getElementById('courtCount');
+    if (!courtSelect || courtSelect.value === val) return;
+    courtSelect.value = val;
+    updateCourtLimit(true);
+  };
+
+  window.stepPlayerCount = function(delta) {
+    const courtSelect = document.getElementById('courtCount');
+    const pc = document.getElementById('playerCount');
+    if (!courtSelect || !pc) return;
+    const minP = courtSelect.value === "1" ? 4 : 8;
+    const maxP = courtSelect.value === "1" ? 11 : 16;
+    const cur = parseInt(pc.value || String(currentSlots.length || minP), 10);
+    const next = Math.min(maxP, Math.max(minP, cur + delta));
+    if (next === cur) return;
+    pc.value = String(next);
+    initSetup(true);
+  };
+
+  function syncSetupControlsUI() {
+    const courtSelect = document.getElementById('courtCount');
+    const pc = document.getElementById('playerCount');
+    if (!courtSelect || !pc) return;
+    const courts = courtSelect.value || '1';
+    const minP = courts === '1' ? 4 : 8;
+    const maxP = courts === '1' ? 11 : 16;
+    const curP = parseInt(pc.value || String(currentSlots.length || minP), 10);
+
+    const b1 = document.getElementById('btnCourtSeg1');
+    const b2 = document.getElementById('btnCourtSeg2');
+    if (b1) b1.classList.toggle('active', courts === '1');
+    if (b2) b2.classList.toggle('active', courts === '2');
+
+    const disp = document.getElementById('playerCountDisplay');
+    if (disp) disp.textContent = `${curP}人`;
+    const minus = document.getElementById('btnPlayerMinus');
+    const plus = document.getElementById('btnPlayerPlus');
+    if (minus) minus.disabled = curP <= minP;
+    if (plus) plus.disabled = curP >= maxP;
   }
 
   function showScreen(id) {
@@ -3664,7 +3923,13 @@
         const droppedPlayers = actualPlayers.slice(newCount);
         const msg = `変更により ${droppedPlayers.join('、')} さんが退出扱いになります。\nよろしいですか？`;
         if (!confirm(msg)) {
-          selectEl.value = oldCount;
+          if (oldCount > 11) {
+            document.getElementById('courtCount').value = "2";
+            selectEl.innerHTML = '';
+            for (let i = 8; i <= 16; i++) selectEl.innerHTML += `<option value="${i}">${i}人</option>`;
+          }
+          selectEl.value = String(oldCount);
+          syncSetupControlsUI();
           return;
         }
       }
@@ -3697,12 +3962,19 @@
     const area = document.getElementById('guestArea');
     if(!area) return;
     area.innerHTML = currentSlots.map((name, i) => {
+      const numLabel = circledNums[i] || `${i + 1}`;
       if (name) {
-        return `<div class="slot-item filled" onclick="removeSlot(${i})">${i+1}. ${name}</div>`;
+        return `<div class="slot-item filled" onclick="removeSlot(${i})"><span>${numLabel}</span><span>${escapeHtml(name)}</span></div>`;
       } else {
-        return `<div class="slot-item empty">${i+1}</div>`;
+        return `<div class="slot-item empty"><span>${numLabel}</span><span class="slot-empty-sub">未定</span></div>`;
       }
     }).join('');
+    const filledCount = currentSlots.filter(s => s !== null).length;
+    const countPill = document.getElementById('setupSlotCountPill');
+    if (countPill) {
+      countPill.textContent = `${filledCount} / ${currentSlots.length}人選択`;
+    }
+    syncSetupControlsUI();
     renderMemberButtons();
   }
 
@@ -6756,37 +7028,42 @@
 
   function renderTodayScheduleBanner() {
     const banner = document.getElementById('todayScheduleBanner');
+    const switcherWrap = document.getElementById('todayEventSwitcherWrap');
     if (!banner) return;
     if (schedule.length > 0) {
       banner.style.display = 'none';
+      banner.innerHTML = '';
+      if (switcherWrap) { switcherWrap.style.display = 'none'; switcherWrap.innerHTML = ''; }
       return;
     }
     const todayEvents = getTodayEvents();
     if (!todayEvents.length) {
       banner.style.display = 'none';
+      banner.innerHTML = '';
+      if (switcherWrap) { switcherWrap.style.display = 'none'; switcherWrap.innerHTML = ''; }
       return;
     }
 
     const activeEv = todayEvents.find(e => e.id === activeTodayEventId) || todayEvents[0];
     activeTodayEventId = activeEv.id;
 
-    const switcherHtml = todayEvents.length > 1
-      ? `<select class="today-sync-select" onchange="selectTodayEventForSetup(this.value)" aria-label="本日の予定を選択">
-          ${todayEvents.map(e => `<option value="${e.id}" ${e.id === activeEv.id ? 'selected' : ''}>${escapeHtml(`${formatTimeLabel(e)} ${formatCourtLabel(e)}`.trim() || '本日の予定')}</option>`).join('')}
-        </select>`
-      : '';
-
-    const syncBtnHtml = `<button type="button" class="btn-today-sync-bar" onclick="reloadTodayAttendanceToSetup()">
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
-        <polyline points="7 10 12 15 17 10"></polyline>
-        <line x1="12" y1="15" x2="12" y2="3"></line>
-      </svg>
-      <span>当日情報取得（コート・参加者）</span>
+    banner.style.display = 'inline-flex';
+    banner.innerHTML = `<button type="button" class="btn-today-sync-compact" onclick="reloadTodayAttendanceToSetup()">
+      <span class="btn-today-sync-compact-main">当日情報取得</span>
+      <span class="btn-today-sync-compact-sub">（参加者・コート）</span>
     </button>`;
 
-    banner.style.display = 'block';
-    banner.innerHTML = `<div class="today-sync-row">${switcherHtml}${syncBtnHtml}</div>`;
+    if (switcherWrap) {
+      if (todayEvents.length > 1) {
+        switcherWrap.style.display = 'block';
+        switcherWrap.innerHTML = `<select class="today-sync-select" onchange="selectTodayEventForSetup(this.value)" aria-label="本日の予定を選択" style="width:100% !important;">
+          ${todayEvents.map(e => `<option value="${e.id}" ${e.id === activeEv.id ? 'selected' : ''}>${escapeHtml(`${formatTimeLabel(e)} ${formatCourtLabel(e)}`.trim() || '本日の予定')}</option>`).join('')}
+        </select>`;
+      } else {
+        switcherWrap.style.display = 'none';
+        switcherWrap.innerHTML = '';
+      }
+    }
   }
 
   function extractCourtMetaFromEvent(ev) {
@@ -6880,7 +7157,7 @@
 
       const parts = [];
       if (courtText) parts.push(`<span>${escapeHtml(courtText)}</span>`);
-      else parts.push('<span class="setup-court-unset">未設定</span>');
+      else parts.push('<span class="setup-court-unset">開催コート未設定</span>');
       if (cleanSurface) parts.push(getSurfaceBadgeHtml(cleanSurface));
       summaryEl.innerHTML = parts.join('');
     }
@@ -6888,8 +7165,7 @@
       panelEl.style.display = isSetupCourtEditing ? 'block' : 'none';
     }
     if (toggleBtn) {
-      toggleBtn.textContent = isSetupCourtEditing ? '完了' : '編集';
-      toggleBtn.classList.toggle('outline', !isSetupCourtEditing);
+      toggleBtn.textContent = isSetupCourtEditing ? '完了' : '変更';
     }
   }
 
